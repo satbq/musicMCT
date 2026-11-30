@@ -17,7 +17,7 @@ as "brightness graphs" which visualize these properties.
 
 Useful links:
 
-- <https://satbq.github.io/musicMCT/>
+- <https://musicmct.paulsherrill.net/>
 
 - <https://github.com/satbq/musicMCT>
 
