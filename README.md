@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# musicMCT <a href="https://satbq.github.io/musicMCT/"><img src="man/figures/logo.png" align="right" height="138" alt="musicMCT website" /></a>
+# musicMCT <a href="https://musicmct.paulsherrill.net"><img src="man/figures/logo.png" align="right" height="138" alt="musicMCT website" /></a>
 
 <!-- badges: start -->
 
@@ -13,7 +13,8 @@ coverage](https://codecov.io/gh/satbq/musicMCT/graph/badge.svg)](https://app.cod
 <!-- badges: end -->
 
 The “MCT” in musicMCT stands for **Modal Color Theory**, a theory of
-musical scale structure developed by Paul Sherrill, [“Modal Color
+musical scale structure developed by [Paul
+Sherrill](https://www.paulsherrill.net) in the article [“Modal Color
 Theory,”](https://doi.org/10.1215/00222909-11595194) *Journal of Music
 Theory* 69/1 (2025): 1-49. The goal of this package is to give musicians
 and music scholars computational tools that make it easier to work with
@@ -83,7 +84,7 @@ color_adjacencies <- readRDS("color_adjacencies.rds")
 
 For a detailed introduction to using this package, please see the
 [introductory
-vignette](https://satbq.github.io/musicMCT/articles/musicMCT.html).
+vignette](https://musicmct.paulsherrill.net/articles/musicMCT.html).
 
 As a very quick example, let’s define the most common “just intonation”
 version of the major scale and run a few tests on it:
@@ -91,12 +92,12 @@ version of the major scale and run a few tests on it:
 ``` r
 library(musicMCT)
 just_dia_frequency_ratios <- c(1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8)
-just_dia <- 12 * log2(just_dia_frequency_ratios)
+just_dia <- z(just_dia_frequency_ratios)
 
 # This definition of the just diatonic explicitly derives it from the 
 # frequency ratios, which I've done to model that process for you. However,
 # musicMCT also has a convenience function that will give us the 
-# same result much faster: try out j(dia) or j(1,2,3,4,5,6,7) for yourself.
+# same result much faster: try out j(dia) or j(1, 2, 3, 4, 5, 6, 7) for yourself.
 
 # The modes of the scale are displayed as the columns in this matrix:
 sim(just_dia)

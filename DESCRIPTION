@@ -34,6 +34,6 @@ Suggests:
     vdiffr,
     withr,
 VignetteBuilder: knitr
-URL: https://satbq.github.io/musicMCT/, https://github.com/satbq/musicMCT
+URL: https://musicmct.paulsherrill.net/, https://github.com/satbq/musicMCT
 BugReports: https://github.com/satbq/musicMCT/issues
 Config/testthat/edition: 3

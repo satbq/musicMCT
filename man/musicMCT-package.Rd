@@ -13,7 +13,7 @@ Analysis of musical scales (& modes, grooves, etc.) in the vein of Sherrill 2025
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://satbq.github.io/musicMCT/}
+  \item \url{https://musicmct.paulsherrill.net/}
   \item \url{https://github.com/satbq/musicMCT}
   \item Report bugs at \url{https://github.com/satbq/musicMCT/issues}
 }
