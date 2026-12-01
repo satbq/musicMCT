@@ -159,8 +159,8 @@ ineqsym_index(just_major)
 #> 1 1 0 FALSE
 just_major
 #> [1] 0.000000 3.863137 7.019550
-ineqsym(just_major, a=2, b=2) # This was a symmetry of equal-tempered major
-#> [1] -0.980450  3.863137  8.000000
+ineqsym(just_major, a=2, b=1) # This was a symmetry of equal-tempered major
+#> [1] -0.1368629  4.0000000  7.0195500
 
 # It nonetheless still has the same symmetries as (0, 4, 7) as a color:
 ineqsym_index(just_major, type="color")
