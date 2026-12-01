@@ -85,7 +85,7 @@
 #' just_major <- j(1, 3, 5)
 #' ineqsym_index(just_major)
 #' just_major
-#' ineqsym(just_major, a=2, b=2) # This was a symmetry of equal-tempered major
+#' ineqsym(just_major, a=2, b=1) # This was a symmetry of equal-tempered major
 #'
 #' # It nonetheless still has the same symmetries as (0, 4, 7) as a color:
 #' ineqsym_index(just_major, type="color")
