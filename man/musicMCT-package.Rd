@@ -22,5 +22,10 @@ Useful links:
 \author{
 \strong{Maintainer}: Paul Sherrill \email{paul.sherrill@utah.edu} (\href{https://orcid.org/0009-0002-3617-016X}{ORCID}) [copyright holder]
 
+Authors:
+\itemize{
+  \item Paul Sherrill \email{paul.sherrill@utah.edu} (\href{https://orcid.org/0009-0002-3617-016X}{ORCID}) [copyright holder]
+}
+
 }
 \keyword{internal}
