@@ -8,7 +8,7 @@ returns `NA`s and throws a warning. This function exists mostly for the
 sake of calculations about a hyperplane arrangement itself, not for
 musical applications: its results are often not very scale-like (e.g.,
 they often fail
-[`optc_test()`](https://satbq.github.io/musicMCT/reference/OPTC_test.md)).
+[`optc_test()`](https://satbq.github.io/musicMCT/reference/optc_test.md)).
 
 ## Usage
 

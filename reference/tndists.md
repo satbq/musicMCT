@@ -18,7 +18,7 @@ under the Euclidean metric but \\T\_{\pm 5}\\ under the taxicab metric.
 This function allows us to visualize such relationships by plotting the
 minimal voice leading distance from a set to transpositions of its goal
 in continuous pc-space. (In spirit, it is like a continuous version of
-[`vl_rolodex()`](https://satbq.github.io/musicMCT/reference/VL_rolodex.md)
+[`vl_rolodex()`](https://satbq.github.io/musicMCT/reference/vl_rolodex.md)
 except that it visualizes a voice-leading distance rather than reporting
 the specific motions of the set's individual voices.) The main intended
 use of the function is the plot that it produces, which represents many

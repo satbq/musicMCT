@@ -27,3 +27,8 @@ Useful links:
 
 **Maintainer**: Paul Sherrill <paul.sherrill@utah.edu>
 ([ORCID](https://orcid.org/0009-0002-3617-016X)) \[copyright holder\]
+
+Authors:
+
+- Paul Sherrill <paul.sherrill@utah.edu>
+  ([ORCID](https://orcid.org/0009-0002-3617-016X)) \[copyright holder\]

@@ -249,7 +249,7 @@ MCT.
   [`has_contradiction()`](https://satbq.github.io/musicMCT/reference/isproper.md)
   [`strictly_proper()`](https://satbq.github.io/musicMCT/reference/isproper.md)
   : Rothenberg propriety
-- [`optc_test()`](https://satbq.github.io/musicMCT/reference/OPTC_test.md)
+- [`optc_test()`](https://satbq.github.io/musicMCT/reference/optc_test.md)
   : Does a scale lie in the canonical fundamental domain for OPTC
   symmetries?
 
@@ -379,7 +379,7 @@ Tools for studying how sets are connected by voice leadings
   How far apart are two scales?
 - [`vl_generators()`](https://satbq.github.io/musicMCT/reference/vl_generators.md)
   : Which transpositions give elementary voice leadings?
-- [`vl_rolodex()`](https://satbq.github.io/musicMCT/reference/VL_rolodex.md)
+- [`vl_rolodex()`](https://satbq.github.io/musicMCT/reference/vl_rolodex.md)
   : Minimal voice leadings to all transpositions of some Tn-type mod k
 - [`vlsig()`](https://satbq.github.io/musicMCT/reference/vlsig.md)
   [`inter_vlsig()`](https://satbq.github.io/musicMCT/reference/vlsig.md)

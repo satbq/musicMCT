@@ -90,7 +90,7 @@ elementary voice leadings.
 
 Note that the voice leadings determined by `vlsig()` can be different
 from the corresponding ones at the same \\T_n\\ level in
-[`vl_rolodex()`](https://satbq.github.io/musicMCT/reference/VL_rolodex.md).
+[`vl_rolodex()`](https://satbq.github.io/musicMCT/reference/vl_rolodex.md).
 The latter function prioritizes minimal voice leadings, whereas
 `vlsig()` prioritizes *elementary* voice leadings derived from a set's
 [`brightnessgraph()`](https://satbq.github.io/musicMCT/reference/brightnessgraph.md).

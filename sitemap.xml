@@ -10,8 +10,6 @@
 <url><loc>https://satbq.github.io/musicMCT/authors.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/index.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/news/index.html</loc></url>
-<url><loc>https://satbq.github.io/musicMCT/reference/OPTC_test.html</loc></url>
-<url><loc>https://satbq.github.io/musicMCT/reference/VL_rolodex.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/anazero_fingerprint.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/asword.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/brightness_comparisons.html</loc></url>
@@ -62,6 +60,7 @@
 <url><loc>https://satbq.github.io/musicMCT/reference/move_to_hyperplane.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/musicMCT-package.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/normal_form.html</loc></url>
+<url><loc>https://satbq.github.io/musicMCT/reference/optc_test.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/point_on_flat.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/populate_flat.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/primary_hue.html</loc></url>
@@ -98,6 +97,7 @@
 <url><loc>https://satbq.github.io/musicMCT/reference/tsym.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/vl_dist.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/vl_generators.html</loc></url>
+<url><loc>https://satbq.github.io/musicMCT/reference/vl_rolodex.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/vlsig.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/whichmodebest.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/whichsvzeroes.html</loc></url>

@@ -2,7 +2,7 @@
 
 When considering an n-note set's potential voice leadings to
 transpositions of a goal (along the lines of
-[`vl_rolodex()`](https://satbq.github.io/musicMCT/reference/VL_rolodex.md)
+[`vl_rolodex()`](https://satbq.github.io/musicMCT/reference/vl_rolodex.md)
 and
 [`tndists()`](https://satbq.github.io/musicMCT/reference/tndists.md)),
 there will always be some transposition in continuous pc-space for which

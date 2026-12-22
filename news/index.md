@@ -144,7 +144,7 @@ CRAN release: 2025-11-03
   of `set` fixed.
 - [`vl_generators()`](https://satbq.github.io/musicMCT/reference/vl_generators.md)
   now gives correct results for sets which fail
-  [`optc_test()`](https://satbq.github.io/musicMCT/reference/OPTC_test.md).
+  [`optc_test()`](https://satbq.github.io/musicMCT/reference/optc_test.md).
 - [`vlsig()`](https://satbq.github.io/musicMCT/reference/vlsig.md)
   parameter `index` now defaults to `NULL`, returning a matrix of all
   elementary voice-leadings.
