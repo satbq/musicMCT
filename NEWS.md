@@ -10,6 +10,7 @@
 * New `make_ultraviolet_ineqmat()` adds another family of hyperplane arrangements for studying voice leadings
   in the spirit of `make_infrared_ineqmat()`. The `ineqmat` parameter for all other functions now accepts
   `"ultraviolet"` as a choice.
+* New `chroma()` calculates the differences between intervals of the same generic size in a scale.
 
 # musicMCT 0.5.0
 * New vignette (mct_symmetries.Rmd) explains the use of `ineqsym()` and related functions.

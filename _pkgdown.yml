@@ -13,6 +13,7 @@ reference:
   desc: Gather information about individual scales
 - contents:
   - brightnessgraph
+  - chroma
   - colornum
   - eps
   - howfree
