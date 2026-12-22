@@ -90,7 +90,8 @@ same_hue <- function(set_1, set_2, edo=12, rounder=10) {
     return(set_1_is_white && set_2_is_white)
   }
 
-  central_sets <- apply(cbind(set_1, set_2), 2, coord_to_edo, edo=edo)
+  zeroed_sets <- apply(cbind(set_1, set_2), 2, startzero, optic="", edo=edo, rounder=rounder)
+  central_sets <- apply(zeroed_sets, 2, coord_to_edo, edo=edo)
   rank_of_pair <- qr(central_sets)$rank
   if (rank_of_pair != 1) {
     return(FALSE)

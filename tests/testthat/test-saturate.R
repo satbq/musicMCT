@@ -17,4 +17,8 @@ test_that("same_hue works", {
 
   expect_error(same_hue(c(0, 2, 7), c(0, 3, 5, 8)))
   expect_error(same_hue(integer(0), edoo(4)))
+
+  weitz_1 <- coord_from_edo(c(0, -1, -1, -1, -1))
+  weitz_2 <- coord_from_edo(c(1, 0, 0, 0, 0))
+  expect_true(same_hue(weitz_1, weitz_2))
 })
