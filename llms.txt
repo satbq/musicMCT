@@ -139,6 +139,8 @@ Gather information about individual scales
 
 - [`brightnessgraph()`](https://satbq.github.io/musicMCT/reference/brightnessgraph.md)
   : Visualize brightness relationships among modes of a scale
+- [`chroma()`](https://satbq.github.io/musicMCT/reference/chroma.md) :
+  Measure variation within generic intervals
 - [`colornum()`](https://satbq.github.io/musicMCT/reference/colornum.md)
   : Reference numbers for scale structures
 - [`eps()`](https://satbq.github.io/musicMCT/reference/eps.md)

@@ -29,6 +29,9 @@
   [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md).
   The `ineqmat` parameter for all other functions now accepts
   `"ultraviolet"` as a choice.
+- New [`chroma()`](https://satbq.github.io/musicMCT/reference/chroma.md)
+  calculates the differences between intervals of the same generic size
+  in a scale.
 
 ## musicMCT 0.5.0
 
