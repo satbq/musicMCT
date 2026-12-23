@@ -37,15 +37,12 @@ vl_rolodex <- function(source,
   if (is.null(goal_type)) { 
     goal_type <- source 
   }
-  goals <- sapply(1:edo, tn, set=goal_type, edo=edo)
+  goals <- lapply(1:edo, tn, set=goal_type, edo=edo)
 
   tiny <- 10^(-1*rounder)
   method <- match.arg(method)
 
-  res <- apply(goals, 2, minimize_vl, source=source, method=method, edo=edo, no_ties=no_ties)
-  if (inherits(res, "matrix")) { 
-    res <- as.list(as.data.frame(res)) 
-  }
+  res <- lapply(goals, minimize_vl, source=source, method=method, edo=edo, no_ties=no_ties)
   names(res) <- 1:edo
   names(res)[edo] <- 0
 
