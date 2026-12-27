@@ -33,6 +33,13 @@
   calculates the differences between intervals of the same generic size
   in a scale.
 
+### Bug fixes
+
+- [`vl_rolodex()`](https://satbq.github.io/musicMCT/reference/vl_rolodex.md)
+  now returns matrices when ties happen at every transposition level
+  ([@M-Colley](https://github.com/M-Colley),
+  [\#5](https://github.com/satbq/musicMCT/issues/5)).
+
 ## musicMCT 0.5.0
 
 CRAN release: 2026-06-21
