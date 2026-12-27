@@ -15,7 +15,7 @@
 #' tunings of the diatonic scale.) Therefore, chromas are very relevant to functions such as `vlsig()`
 #' and `clampitt_q()`. The maximum number of distinct chromas that an n-note scale can have is
 #' simply the number of hyperplanes in the MCT hyperplane arrangement for n-note
-#' scales given by `makeineqmat()`.
+#' scales given by `makearrangement()`.
 #'
 #' A g-chroma is a chroma formed from the difference of two intervals of generic size g in the scale.
 #' For instance, 1-chromas are the differences between step sizes in a scale. The 1-chromas for 

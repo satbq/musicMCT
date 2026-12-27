@@ -15,15 +15,15 @@
 #' degrees of freedom that are universal to the given hyperplane arrangement.
 #' For instance, the set `(0, 4, 8)` has absolutely no room for variation in
 #' the black arrangement, as none of its pitches can move at all. Unsurprisingly,
-#' `howfree(c(0, 4, 8), ineqmat="black")` returns `0`. But if we use the 
-#' modal color theory arrangement, i.e. `howfree(c(0, 4, 8), ineqmat="mct")`,
+#' `howfree(c(0, 4, 8), arrangement="black")` returns `0`. But if we use the 
+#' modal color theory arrangement, i.e. `howfree(c(0, 4, 8), arrangement="mct")`,
 #' the result is still `0` even though for this arrangement we could transpose
 #' the augmented triad to start on any pitch without altering its scalar structure.
 #' For the MCT arrangement, chromatic transposition offers a degree of freedom
 #' that is essentially invisible to the arrangement, so `howfree()` doesn't
 #' report it in the value it returns for that arrangement. Similarly, the 
-#' anaglyph arrangements (see [make_anaglyph_ineqmat()]) factor out transposition
-#' of each set individually, so `howfree(..., inemqat="anaglyph")` ignores two
+#' anaglyph arrangements (see [make_anaglyph_arrangement()]) factor out transposition
+#' of each set individually, so `howfree(..., arrangement="anaglyph")` ignores two
 #' degrees of freedom.
 #' 
 #' @inheritParams signvector
@@ -39,25 +39,25 @@
 #' howfree(just_diatonic)
 #'
 #' howfree(c(0, 4, 7))
-#' howfree(c(0, 4, 7), ineqmat="white")
+#' howfree(c(0, 4, 7), arrangement="white")
 #'
-#' howfree(c(0, 2, 6), ineqmat="mct")
-#' howfree(c(0, 2, 6), ineqmat="roth")
+#' howfree(c(0, 2, 6), arrangement="mct")
+#' howfree(c(0, 2, 6), arrangement="roth")
 #'
 #' @export
-howfree <- function(set, ineqmat=NULL, edo=12, rounder=10) {
+howfree <- function(set, arrangement=NULL, edo=12, rounder=10) {
   card <- length(set)
   if (card < 2) { 
     return(0) 
   }
 
-  ineqmat <- choose_ineqmat(set, ineqmat)
+  arrangement <- choose_arrangement(set, arrangement)
 
-  zeroesflat <- ineqmat[whichsvzeroes(set, ineqmat, edo, rounder), ]
+  zeroesflat <- arrangement[whichsvzeroes(set, arrangement, edo, rounder), ]
   rank <- qr(zeroesflat)$rank
 
-  scale_degree_matrix <- ineqmat[, 1:card]
-  ineqmat_rank <- qr(scale_degree_matrix)$rank
+  scale_degree_matrix <- arrangement[, 1:card]
+  arrangement_rank <- qr(scale_degree_matrix)$rank
 
-  ineqmat_rank - rank
+  arrangement_rank - rank
 }

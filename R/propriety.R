@@ -33,7 +33,7 @@ get_adjacent_sizes <- function(set, edo=12) {
 #' @returns Boolean which answers whether the input satisfies the property named by the 
 #'   function
 #' @seealso
-#' [make_roth_ineqmat()] creates an `ineqmat` for a hyperplane arrangement
+#' [make_roth_arrangement()] creates an `arrangement` matrix for a hyperplane arrangement
 #'   that lets you explore propriety-related issues in finer detail.
 #'
 #' @examples
@@ -90,14 +90,14 @@ strictly_proper <- function(set, edo=12, rounder=10) {
 #' propriety is a scalar feature (like modal "color") which is defined by a scale's position in 
 #' the geometry of continuous pc-set space. That is, propriety, contradictions, and ambiguities are
 #' all determined by a scale's relationship to a hyperplane arrangement, but the arrangements which
-#' define these properties are different from the ones of Modal Color Theory. `make_roth_ineqmat()`
-#' creates the `ineqmats` needed to study those arrangements, similar to what [makeineqmat()] does 
-#' for MCT arrangements. `make_rosy_ineqmat()` creates the combination of Rothenberg and MCT arrangements.
+#' define these properties are different from the ones of Modal Color Theory. `make_roth_arrangement()`
+#' creates the `arrangement` matrices needed to study those arrangements, similar to what [makearrangement()] does 
+#' for MCT arrangements. `make_rosy_arrangement()` creates the combination of Rothenberg and MCT arrangements.
 #' (The name puns on the "Roth" of Rothenberg meaning "red," lending a reddish
 #' or rosy tint to the "colors" of the MCT arrangement.)
 #'
-#' Each row of a Rothenberg `ineqmat` represents a hyperplane, just like the rows produced by
-#' [makeineqmat()]. The rows are normalized so that their first non-zero entry is either `1` or `-1`,
+#' Each row of a Rothenberg `arrangement` matrix represents a hyperplane, just like the rows produced by
+#' [makearrangement()]. The rows are normalized so that their first non-zero entry is either `1` or `-1`,
 #' and their orientations are assigned so that a strictly proper set will return only `-1`s for its
 #' sign vector relative to the Rothenberg arrangement. A `0` in a Rothenberg sign vector represents
 #' an ambiguity. Note that the Rothenberg arrangements are never "central," which means that the 
@@ -106,26 +106,26 @@ strictly_proper <- function(set, edo=12, rounder=10) {
 #' much faster than the MCT arrangements do: for tetrachords, MCT arrangements have 8 hyperplanes while
 #' Rothenberg arrangements have 22. For heptachords, those numbers increase to 42 and 259, respectively.
 #' Thus, this function runs slowly when called on cardinalities of only modest size (e.g. 12-24). Matrices
-#' for cardinalities up through 24 have been precomputed and are stored in `roth_ineqmats`; `get_roth_ineqmat()`
+#' for cardinalities up through 24 have been precomputed and are stored in `roth_arrangements`; `get_roth_arrangement()`
 #' attempts to access them from that file rather than generating them from scratch.
 #'
-#' @inheritParams makeineqmat
+#' @inheritParams makearrangement
 #'
 #' @returns A matrix with `card+1` columns and k rows, where k is the number of hyperplanes
 #'   in the arrangement.
 #'
 #' @examples
 #' c_major <- c(0, 2, 4, 5, 7, 9, 11)
-#' hepta_roth_ineqmat <- make_roth_ineqmat(7)
+#' hepta_roth_arrangement <- make_roth_arrangement(7)
 #' isproper(c_major)
-#' cmaj_roth_sv <- signvector(c_major, ineqmat=hepta_roth_ineqmat)
+#' cmaj_roth_sv <- signvector(c_major, arrangement=hepta_roth_arrangement)
 #' table(cmaj_roth_sv)
-#' hepta_roth_ineqmat[which(cmaj_roth_sv==0),] 
+#' hepta_roth_arrangement[which(cmaj_roth_sv==0),] 
 #' # This reveals that c_major has one ambiguity, which results from
 #' # the interval from 4 to 7 being exactly half an octave.
 #'
 #' @export
-make_roth_ineqmat <- function(card) {
+make_roth_arrangement <- function(card) {
   if (card < 3) {
     return(integer(0))
   }
@@ -181,23 +181,23 @@ make_roth_ineqmat <- function(card) {
   unique(res, MARGIN=1)
 }
 
-if(getRversion() >= "2.15.1")  utils::globalVariables(c("roth_ineqmats"))
+if(getRversion() >= "2.15.1")  utils::globalVariables(c("roth_arrangements"))
 
-#' @rdname make_roth_ineqmat
+#' @rdname make_roth_arrangement
 #' @export
-get_roth_ineqmat <- function(card) {
-  if (exists("roth_ineqmats")) {
-    if (card <= length(roth_ineqmats)) {
-      return(roth_ineqmats[[card]])
+get_roth_arrangement <- function(card) {
+  if (exists("roth_arrangements")) {
+    if (card <= length(roth_arrangements)) {
+      return(roth_arrangements[[card]])
     }
   } 
-  make_roth_ineqmat(card)
+  make_roth_arrangement(card)
 }
 
 
-#' @rdname make_roth_ineqmat
+#' @rdname make_roth_arrangement
 #' @export
-make_rosy_ineqmat <- function(card) {
-  rbind(getineqmat(card), get_roth_ineqmat(card))
+make_rosy_arrangement <- function(card) {
+  rbind(getarrangement(card), get_roth_arrangement(card))
 }
 

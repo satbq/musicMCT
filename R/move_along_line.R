@@ -2,20 +2,20 @@
 #'
 #' @description
 #' Navigate scale space by finding the point where a given line intersects with
-#' a given hyperplane. Hyperplanes are specified by the `row` and `ineqmat` parameters.
-#' That is, the hyperplane is given by the `row`th row of the specified `ineqmat`. An
+#' a given hyperplane. Hyperplanes are specified by the `row` and `arrangement` parameters.
+#' That is, the hyperplane is given by the `row`th row of the specified `arrangement`. An
 #' arbitrary hyperplane can be specified by entering `row=1` with the desired hyperplane
-#' as a 1-row matrix as the input to `ineqmat`.
+#' as a 1-row matrix as the input to `arrangement`.
 #' 
 #' For the line, two different use cases are available. In the first, `set` is specified.
 #' In this case, the line in question is the given `set`'s "hue" (i.e., the line which runs
 #' from [edoo()] to `set`). This is useful when exploring non-central arrangements such as
-#' the Rothenberg arrangements ([make_roth_ineqmat()]); for an arrangement centered on [edoo()],
+#' the Rothenberg arrangements ([make_roth_arrangement()]); for an arrangement centered on [edoo()],
 #' it will simply return [edoo()]. In the second, `set` is left `NULL` and both `point` and
 #' `direction` must be specified. Here, the given line is the one which runs through `point` parallel
 #' to the vector specified by `direction`.
 #'
-#' @param row Integer specifying the hyperplane to be intersected as a row of `ineqmat`.
+#' @param row Integer specifying the hyperplane to be intersected as a row of `arrangement`.
 #' @param set Numeric vector representing a scale. Defaults to `NULL`; if specified, will 
 #'   give the intersecting line as the scale's "hue."
 #' @param point Numeric vector representing a point on the line. Overridden by `set`.
@@ -39,13 +39,13 @@
 #' @examples
 #' major_triad <- c(0, 4, 7)
 #' # Let's find where the major triad's hue first intersects a Rothenberg hyperplane:
-#' move_to_hyperplane(3, set=major_triad, ineqmat="roth")
+#' move_to_hyperplane(3, set=major_triad, arrangement="roth")
 #' same_hue(major_triad, c(0, 4, 6))
 #' strictly_proper(major_triad)
 #' strictly_proper(c(0, 4, 6))
 #'
 #' # But the major triad's hue intersects every MCT hyperplane at the center of the space:
-#' move_to_hyperplane(3, set=major_triad, ineqmat="mct")
+#' move_to_hyperplane(3, set=major_triad, arrangement="mct")
 #'
 #' # Let's move away from the major triad in other directions than its hue:
 #' lower_third <- c(0, -1, 0)
@@ -58,7 +58,7 @@ move_to_hyperplane <- function(row,
                                set=NULL, 
                                point=NULL, 
                                direction=NULL, 
-                               ineqmat=NULL, 
+                               arrangement=NULL, 
                                method = c("taxicab", "euclidean", "chebyshev", "hamming"),
                                edo=12, 
                                rounder=10) {
@@ -77,11 +77,11 @@ move_to_hyperplane <- function(row,
 
   tiny <- 10^(-1 * rounder)
 
-  ineqmat <- choose_ineqmat(point, ineqmat)
-  ineq_dim <- dim(ineqmat)[2] - 1
+  arrangement <- choose_arrangement(point, arrangement)
+  arrangement_dim <- dim(arrangement)[2] - 1
 
-  normal_vec <- ineqmat[row, 1:ineq_dim]
-  hyperplane_constant <- ineqmat[row, ineq_dim+1] * edo
+  normal_vec <- arrangement[row, 1:arrangement_dim]
+  hyperplane_constant <- arrangement[row, arrangement_dim+1] * edo
 
   denom_prod <- as.numeric(direction %*% normal_vec)
   numerator_prod <- as.numeric(normal_vec %*% point)

@@ -1,7 +1,7 @@
 #' Generate one point on arbitrary combination of hyperplanes
 #'
-#' Given a hyperplane arrangement (specified by `ineqmat`) and a subset
-#' of those hyperplanes (specified numerically as the `rows` of `ineqmat`),
+#' Given a hyperplane arrangement (specified by `arrangement`) and a subset
+#' of those hyperplanes (specified numerically as the `rows` of `arrangement`),
 #' determine some point that lies on the intersection of those hyperplanes.
 #' If the chosen hyperplanes do not all intersect in at least one point,
 #' returns `NA`s and throws a warning. This function exists mostly for the
@@ -9,7 +9,7 @@
 #' musical applications: its results are often not very scale-like (e.g.,
 #' they often fail [optc_test()]).
 #'
-#' @param rows Integer vector: which rows of `ineqmat` should be taken
+#' @param rows Integer vector: which rows of `arrangement` should be taken
 #'   as hyperplanes defining the target flat?
 #' @inheritParams set_from_signvector
 #'
@@ -29,25 +29,25 @@
 #' signvector(generated_point)
 #'
 #' # Works for other hyperplane arrangements:
-#' point_on_flat(c(2, 3, 6), card=3, ineqmat="roth")
-#' point_on_flat(c(2, 4), card=4, ineqmat="black")
+#' point_on_flat(c(2, 3, 6), card=3, arrangement="roth")
+#' point_on_flat(c(2, 4), card=4, arrangement="black")
 #'
 #' # Not all combinations of hyperplanes admit a solution:
-#' try(point_on_flat(c(1, 2, 3), card=3, ineqmat="roth"))
+#' try(point_on_flat(c(1, 2, 3), card=3, arrangement="roth"))
 #'
 #' @seealso [match_flat()] and [populate_flat()] are intended for more 
 #'   concretely musical applications, returning a set on the chosen flat
 #'   which is similar to an input set.
 #' @export
-point_on_flat <- function(rows, card, ineqmat=NULL, edo=12, rounder=10) {
+point_on_flat <- function(rows, card, arrangement=NULL, edo=12, rounder=10) {
   num_rows <- length(rows)
   if (num_rows==0) {
     return(stats::runif(card, 0, edo))
   }
   single_row <- num_rows == 1
 
-  ineqmat <- choose_ineqmat(edoo(card, edo=edo), ineqmat)
-  chosen_matrix <- ineqmat[rows, ]
+  arrangement <- choose_arrangement(edoo(card, edo=edo), arrangement)
+  chosen_matrix <- arrangement[rows, ]
   if (single_row) chosen_matrix <- matrix(chosen_matrix, nrow=1)
 
   flat_matrix <- chosen_matrix[, 1:card]
@@ -108,7 +108,7 @@ point_on_flat <- function(rows, card, ineqmat=NULL, edo=12, rounder=10) {
 #'
 #' Projects a scale onto the nearest point that lies on a target flat
 #' of the hyperplane arrangement. `project_onto()` determines the target  
-#' flat from a list of linearly independent rows in `ineqmat` which define 
+#' flat from a list of linearly independent rows in `arrangement` which define 
 #' the flat. `match_flat()` determines the target by extrapolating from a 
 #' given scale on that flat. Note that while the projection lies on
 #' the desired flat (i.e. it will have all of the necessary `0`s in its
@@ -119,7 +119,7 @@ point_on_flat <- function(rows, card, ineqmat=NULL, edo=12, rounder=10) {
 #' @inheritParams tnprime
 #' @inheritParams signvector
 #' @param target_rows An integer vector: each integer specifies a row
-#'   of `ineqmat` which helps to determine the target flat. The
+#'   of `arrangement` which helps to determine the target flat. The
 #'   rows must be linearly independent.
 #' @param start_zero Boolean: should the result be transposed so that its pitch
 #'   initial is zero? Defaults to `TRUE`.
@@ -148,7 +148,7 @@ point_on_flat <- function(rows, card, ineqmat=NULL, edo=12, rounder=10) {
 #' @export
 project_onto <- function(set, 
                          target_rows, 
-                         ineqmat=NULL, 
+                         arrangement=NULL, 
                          start_zero=TRUE,
                          edo=12, 
                          rounder=10) {
@@ -156,11 +156,11 @@ project_onto <- function(set,
         return(set)
     }
     card <- length(set)
-    ineqmat <- choose_ineqmat(set, ineqmat)
+    arrangement <- choose_arrangement(set, arrangement)
 
     offset_vector <- point_on_flat(rows=target_rows, 
                                    card=card, 
-                                   ineqmat=ineqmat, 
+                                   arrangement=arrangement, 
                                    edo=edo, 
                                    rounder=rounder)
     if (is.na(sum(offset_vector))) {
@@ -169,7 +169,7 @@ project_onto <- function(set,
 
     displaced_set <- set - offset_vector
 
-    A <- t(ineqmat[target_rows, 1:card])
+    A <- t(arrangement[target_rows, 1:card])
     if (dim(A)[1] == 1) 
         A <- t(A)
     projection_matrix <- solve(t(A) %*% A)
@@ -196,14 +196,14 @@ project_onto <- function(set,
 #'
 #' @param zeroes Integer vector identifying all the "zeroes" in a sign
 #'   vector that lies on the flat (i.e. all the normal vectors to the flat)
-#'   by which row they are in `ineqmat`.
-#' @param ineqmat The matrix of normal vectors defining the hyperplane
+#'   by which row they are in `arrangement`.
+#' @param arrangement The matrix of normal vectors defining the hyperplane
 #'   arrangement you're working in.
 #'
 #' @returns A subset of `zeroes` which is a basis for the flat defined
 #'   by all the vectors in `zeroes`.
 #' @noRd
-independent_normals <- function(zeroes, ineqmat) {
+independent_normals <- function(zeroes, arrangement) {
   if (length(zeroes)==0) { 
     return(integer(0))
   }
@@ -212,8 +212,8 @@ independent_normals <- function(zeroes, ineqmat) {
     return(zeroes)
   }
 
-  getrank <- function(vec, ineqmat) qr(ineqmat[vec,])$rank
-  goal_rank <- getrank(zeroes, ineqmat)
+  getrank <- function(vec, arrangement) qr(arrangement[vec,])$rank
+  goal_rank <- getrank(zeroes, arrangement)
   if (goal_rank == 2) {
     return(zeroes[1:2])
   }
@@ -223,7 +223,7 @@ independent_normals <- function(zeroes, ineqmat) {
   attempts <- rbind(rep(zeroes[1], num_attempts), attempts)
 
   for (i in 1:num_attempts) {
-    if (getrank(attempts[,i], ineqmat) == goal_rank) {
+    if (getrank(attempts[,i], arrangement) == goal_rank) {
       return(attempts[,i])
     } 
   }
@@ -234,22 +234,22 @@ independent_normals <- function(zeroes, ineqmat) {
 match_flat <- function(set, 
                        target_scale, 
                        start_zero=TRUE,
-                       ineqmat=NULL, 
+                       arrangement=NULL, 
                        edo=12, 
                        rounder=10) {
   card <- length(set)
-  ineqmat <- choose_ineqmat(set, ineqmat)
+  arrangement <- choose_arrangement(set, arrangement)
   
   if (length(target_scale) != card) {
     stop("set and target_scale must have the same number of notes!")
   }
 
-  target_zeroes <- whichsvzeroes(target_scale, ineqmat=ineqmat, edo=edo, rounder=rounder)
-  independent_zeroes <- independent_normals(target_zeroes, ineqmat)
+  target_zeroes <- whichsvzeroes(target_scale, arrangement=arrangement, edo=edo, rounder=rounder)
+  independent_zeroes <- independent_normals(target_zeroes, arrangement)
   project_onto(set, 
                independent_zeroes,
                start_zero=start_zero, 
-               ineqmat=ineqmat,  
+               arrangement=arrangement,  
                edo=edo, 
                rounder=rounder)  
 }
@@ -313,13 +313,13 @@ populate_flat <- function(set,
                           target_scale=NULL, 
                           target_rows=NULL,
                           start_zero=TRUE, 
-                          ineqmat=NULL,
+                          arrangement=NULL,
                           edo=12, 
                           rounder=10, 
                           magnitude=2,
                           distance=1) {
   card <- length(set)
-  ineqmat <- choose_ineqmat(set, ineqmat)
+  arrangement <- choose_arrangement(set, arrangement)
   vary_distance <- FALSE
   if (is.null(target_scale) && is.null(target_rows)) {
     target_scale <- set
@@ -333,7 +333,7 @@ populate_flat <- function(set,
       project_onto(set, 
                    target_rows, 
                    start_zero=start_zero,
-                   ineqmat=ineqmat, 
+                   arrangement=arrangement, 
                    edo=edo, 
                    rounder=rounder)
     } 
@@ -342,7 +342,7 @@ populate_flat <- function(set,
       match_flat(set, 
                  target_scale, 
                  start_zero=start_zero,
-                 ineqmat=ineqmat, 
+                 arrangement=arrangement, 
                  edo=edo, 
                  rounder=rounder)
     }

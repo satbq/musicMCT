@@ -34,7 +34,7 @@ writeSCL <- function(x,
                      path, 
                      filename, 
                      period=2, 
-                     ineqmat=NULL, 
+                     arrangement=NULL, 
                      edo=12, 
                      rounder=10) {
   if (missing(path)) {
@@ -60,7 +60,7 @@ writeSCL <- function(x,
   # Scale description
   card <- length(x)
   freedom <- howfree(x)
-  svzeroes <- countsvzeroes(x, ineqmat=ineqmat, edo=edo, rounder=rounder)
+  svzeroes <- countsvzeroes(x, arrangement=arrangement, edo=edo, rounder=rounder)
   scaleratio <- round(ratio(x, edo=edo, rounder=rounder),3)
   how_even <- round(evenness(x, edo=edo), 3)
 
@@ -68,7 +68,7 @@ writeSCL <- function(x,
   if (exists("representative_signvectors")) {
     if (card <= length(get("representative_signvectors"))) {
       color <- colornum(x,
-                        ineqmat=ineqmat, 
+                        arrangement=arrangement, 
                         edo=edo, 
                         rounder=rounder,
                         signvector_list=NULL)

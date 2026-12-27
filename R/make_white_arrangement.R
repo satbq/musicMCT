@@ -10,13 +10,13 @@
 #' \eqn{x = g \cdot \frac{edo}{n}}? This may be relevant, for instance, because
 #' two modes have identical sum brightnesses when the interval that separates
 #' their tonics is "white" in this way. Mostly you will want to use these
-#' matrices as inputs to functions with an `ineqmat` parameter.
+#' matrices as inputs to functions with an `arrangement` parameter.
 #'
-#' In many cases, it is desirable to use a combination of the MCT `ineqmat` from
-#' [makeineqmat()] and the quasi-white `ineqmat` from `make_white_ineqmat()`. Generally
+#' In many cases, it is desirable to use a combination of the MCT `arrangement` from
+#' [makearrangement()] and the quasi-white `arrangement` from `make_white_arrangement()`. Generally
 #' these are distinct, but they do have some shared hyperplanes in even cardinalities
 #' related to formal tritones (intervals that divide the scale exactly in half).
-#' Therefore, the function `make_pastel_ineqmat()` exists to give the result of combining
+#' Therefore, the function `make_pastel_arrangement()` exists to give the result of combining
 #' them with duplicates removed. (The moniker "pastel" is
 #' meant to suggest combining the colors of MCT arrangements with a white pigment
 #' from white arrangements.)
@@ -32,19 +32,19 @@
 #' The files are hosted at the [modalcolortheory repo](https://github.com/satbq/modalcolortheory)
 #' like representative_scales because they are too large to include in musicMCT.
 #'
-#' @inheritParams makeineqmat
+#' @inheritParams makearrangement
 #'
 #' @returns A matrix with `card+1` columns and k rows, where k is the nth triangular number
 #'
 #' @examples
 #' major_triad <- c(0, 4, 7)
 #' howfree(major_triad)
-#' howfree(major_triad, ineqmat=make_white_ineqmat(3))
+#' howfree(major_triad, arrangement=make_white_arrangement(3))
 #' # Because it's now constrained to preserve its step of exactly 1/3 the octave.
 #'
 #' just_major_triad <- j(1, 3, 5)
 #' howfree(just_major_triad)
-#' howfree(just_major_triad, ineqmat=make_white_ineqmat(3))
+#' howfree(just_major_triad, arrangement=make_white_arrangement(3))
 #' # Because this triad's major third isn't identical to 400 cents which equally
 #' # divide the octave.
 #'
@@ -53,12 +53,12 @@
 #' # quantize_color() doesn't match (0146) exactly because it's only looking for
 #' # any set in the same 3-dimensional color as 0146.
 #'
-#' quantize_color(ait1, ineqmat=make_white_ineqmat(4), reconvert=TRUE)
+#' quantize_color(ait1, arrangement=make_white_arrangement(4), reconvert=TRUE)
 #' # Now that it's constrained to respect ait1's minor third from 1 to 4, the set 0146
 #' # is now the first satisfactory result that quantize_color() finds.
 #'
 #' @export
-make_white_ineqmat <- function(card) {
+make_white_arrangement <- function(card) {
   if (card < 2) {
     return(integer(0))
   }
@@ -75,18 +75,18 @@ make_white_ineqmat <- function(card) {
     res
   }
 
-  ineqmat <- t(apply(pairs_and_sizes, 2, generate_row))
+  arrangement <- t(apply(pairs_and_sizes, 2, generate_row))
 
   # Scale each row so the constant column is -1
-  # for comparison with original makeineqmat() results.
-  ineqmat/-ineqmat[,card+1]  
+  # for comparison with original makearrangement() results.
+  arrangement/-arrangement[,card+1]  
 }
 
-#' @rdname make_white_ineqmat
+#' @rdname make_white_arrangement
 #' @export
-make_pastel_ineqmat <- function(card) {
-  new_ineqmat <- rbind(getineqmat(card), make_white_ineqmat(card))
-  unique(new_ineqmat, MARGIN=1)
+make_pastel_arrangement <- function(card) {
+  new_arrangement <- rbind(getarrangement(card), make_white_arrangement(card))
+  unique(new_arrangement, MARGIN=1)
 }
 
 #' Define hyperplanes for transposition-sensitive arrangements
@@ -99,32 +99,32 @@ make_pastel_ineqmat <- function(card) {
 #' is useful to relax that assumption. Sum class (Straus 2018, 
 #' \doi{doi:10.1215/00222909-7127694}) is a natural way to track
 #' this information, but the "black" arrangements do so qualitatively
-#' in the spirit of modal color theory. `make_black_ineqmat()` returns only
-#' the inequality matrix for the "black" arrangement, while `make_gray_ineqmat()`
-#' for convenience combines the results of [make_white_ineqmat()] and `make_black_ineqmat()`.
+#' in the spirit of modal color theory. `make_black_arrangement()` returns only
+#' the defining matrix for the "black" arrangement, while `make_gray_arrangement()`
+#' for convenience combines the results of [make_white_arrangement()] and `make_black_arrangement()`.
 #'
-#' @inheritParams makeineqmat
+#' @inheritParams makearrangement
 #'
-#' @returns A `card` by `card+1` inequality matrix (for `make_black_ineqmat()`) or
-#'   the result of combining white and black inequality matrices (in that order) for
-#'   `make_gray_ineqmat()`.
+#' @returns A `card` by `card+1` matrix (for `make_black_arrangement()`) or
+#'   the result of combining white and black matrices (in that order) for
+#'   `make_gray_arrangement()`.
 #'
 #' @examples
 #' # The set (1, 4, 7)'s elements are respectively below, equal to, and
 #' # above the pitches of edoo(3).
 #' test_set <- c(1, 4, 7)
-#' signvector(test_set, ineqmat=make_black_ineqmat(3))
+#' signvector(test_set, arrangement=make_black_arrangement(3))
 #'
 #' # The result changes if you transpose test_set down a semitone:
-#' signvector(test_set - 1, ineqmat=make_black_ineqmat(3))
+#' signvector(test_set - 1, arrangement=make_black_arrangement(3))
 #'
-#' # The results from signvector(..., ineqmat=make_black_ineqmat) can
+#' # The results from signvector(..., arrangement=make_black_arrangement) can
 #' # also be calculated with coord_to_edo():
 #' sign(coord_to_edo(test_set))
 #' sign(coord_to_edo(test_set - 1))
-#' @seealso [make_white_ineqmat()]
+#' @seealso [make_white_arrangement()]
 #' @export
-make_black_ineqmat <- function(card) {
+make_black_arrangement <- function(card) {
   if (card < 1) {
     return(integer(0))
   }
@@ -135,8 +135,8 @@ make_black_ineqmat <- function(card) {
   res
 }
 
-#' @rdname make_black_ineqmat
+#' @rdname make_black_arrangement
 #' @export
-make_gray_ineqmat <- function(card) {
-  rbind(make_white_ineqmat(card), make_black_ineqmat(card))
+make_gray_arrangement <- function(card) {
+  rbind(make_white_arrangement(card), make_black_arrangement(card))
 }

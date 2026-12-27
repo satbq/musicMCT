@@ -21,7 +21,7 @@ try_scale_from_word <- function(signvec,
                                 word, 
                                 nmax=12, 
                                 reconvert=FALSE, 
-                                ineqmat=NULL, 
+                                arrangement=NULL, 
                                 target_edo=NULL,
                                 edo=12, 
                                 rounder=10) {
@@ -42,7 +42,7 @@ try_scale_from_word <- function(signvec,
   }
 
   current_set <- cumsum(c(0,word))[1:card]
-  cur_signvec <- signvector(current_set, ineqmat=ineqmat, edo=startedo, rounder=rounder)
+  cur_signvec <- signvector(current_set, arrangement=arrangement, edo=startedo, rounder=rounder)
 
   if (isTRUE(all.equal(cur_signvec, signvec)) && 
       (is.null(target_edo) || startedo == target_edo)) {
@@ -81,7 +81,7 @@ try_scale_from_word <- function(signvec,
     current_edo <- sum(res)
     current_set <- cumsum(c(0,res))[1:card]
 
-    current_signvec <- signvector(current_set, ineqmat=ineqmat, edo=current_edo, rounder=rounder)
+    current_signvec <- signvector(current_set, arrangement=arrangement, edo=current_edo, rounder=rounder)
 
     if (isTRUE(all.equal(current_signvec, signvec))) {
           result_list <- list(set=current_set, edo=current_edo)
@@ -140,11 +140,11 @@ try_scale_from_word <- function(signvec,
 quantize_color <- function(set, 
                            nmax=12, 
                            reconvert=FALSE, 
-                           ineqmat=NULL, 
+                           arrangement=NULL, 
                            target_edo=NULL,
                            edo=12, 
                            rounder=10) {
-  signvec <- signvector(set, ineqmat=ineqmat, edo=edo, rounder=rounder)
+  signvec <- signvector(set, arrangement=arrangement, edo=edo, rounder=rounder)
 
   word <- asword(set, edo, rounder)
 
@@ -152,7 +152,7 @@ quantize_color <- function(set,
                       word=word, 
                       nmax=nmax, 
                       reconvert=reconvert, 
-                      ineqmat=ineqmat, 
+                      arrangement=arrangement, 
                       target_edo=target_edo,
                       edo=edo, 
                       rounder=rounder)
@@ -168,14 +168,14 @@ quantize_color <- function(set,
 #' @param vec A vector with 2 entries: integers which identify the scale degrees to compare
 #' @param central_set A vector that represents the scale in terms of the coord_to_edo() coordinates
 #'
-#' @returns A vector representing a hyperplane normal for a custom ineqmat
+#' @returns A vector representing a hyperplane normal for a custom arrangement
 #'
 #' @noRd
-ineq_from_sdpair <- function(vec, central_set) {
-  ineq <- rep(0, length(central_set)+1)
-  ineq[vec[1]] <- -central_set[vec[2]]
-  ineq[vec[2]] <- central_set[vec[1]]
-  ineq
+arr_from_sdpair <- function(vec, central_set) {
+  arr <- rep(0, length(central_set)+1)
+  arr[vec[1]] <- -central_set[vec[2]]
+  arr[vec[2]] <- central_set[vec[1]]
+  arr
 }
 
 #' Find a scale mod k that matches a given hue
@@ -228,38 +228,38 @@ quantize_hue <- function(set,
   if (length(white_sds) > 1) use_white <- TRUE
   if (length(colorful_sds) > 1) use_colorful <- TRUE
 
-  hue_ineqmat <- matrix(rep(0,card+1), nrow=1)
+  hue_arrangement <- matrix(rep(0,card+1), nrow=1)
 
   if (use_white) {
-    whole_white_ineqmat <- make_white_ineqmat(card)
-    white_svzeroes <- whichsvzeroes(set, ineqmat=whole_white_ineqmat, edo=edo, rounder=rounder)
-    white_ineqmat <- whole_white_ineqmat[white_svzeroes, ]
-    hue_ineqmat <- rbind(hue_ineqmat, white_ineqmat)
+    whole_white_arrangement <- make_white_arrangement(card)
+    white_svzeroes <- whichsvzeroes(set, arrangement=whole_white_arrangement, edo=edo, rounder=rounder)
+    white_arrangement <- whole_white_arrangement[white_svzeroes, ]
+    hue_arrangement <- rbind(hue_arrangement, white_arrangement)
   }
 
   if (use_colorful) {
     sd_pairs <- utils::combn(colorful_sds, 2)
-    colorful_ineqmat <- t(apply(sd_pairs, 2, ineq_from_sdpair, central_set=central_set))
+    colorful_arrangement <- t(apply(sd_pairs, 2, arr_from_sdpair, central_set=central_set))
     
     origin <- c(edoo(card, edo=edo), edo)
-    offsets <- colorful_ineqmat %*% origin 
+    offsets <- colorful_arrangement %*% origin 
     offsets <- (-1 * offsets) / edo
-    colorful_ineqmat[, card+1] <- offsets
+    colorful_arrangement[, card+1] <- offsets
 
-    hue_ineqmat <- rbind(hue_ineqmat, colorful_ineqmat)
+    hue_arrangement <- rbind(hue_arrangement, colorful_arrangement)
   }
   
-  hue_ineqmat <- hue_ineqmat[-1, ]
-  if (!inherits(hue_ineqmat, "matrix")) hue_ineqmat <- t(hue_ineqmat)
+  hue_arrangement <- hue_arrangement[-1, ]
+  if (!inherits(hue_arrangement, "matrix")) hue_arrangement <- t(hue_arrangement)
 
-  signvec <- signvector(set, ineqmat=hue_ineqmat, edo=edo, rounder=rounder)
+  signvec <- signvector(set, arrangement=hue_arrangement, edo=edo, rounder=rounder)
   word <- asword(set, edo=edo, rounder=rounder)
 
   try_scale_from_word(signvec=signvec, 
                       word=word, 
                       nmax=nmax, 
                       reconvert=reconvert, 
-                      ineqmat=hue_ineqmat, 
+                      arrangement=hue_arrangement, 
                       target_edo=target_edo,
                       edo=edo, 
                       rounder=rounder

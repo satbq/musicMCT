@@ -3,7 +3,7 @@
 #' @description
 #' Voice leadings between members of a single set class are 
 #' well characterized by the Modal Color Theory arrangements
-#' of [makeineqmat()]. Those arrangements do not tell the whole
+#' of [makearrangement()]. Those arrangements do not tell the whole
 #' story for relationships between inequivalent sets. (For instance,
 #' under what circumstances are two [brightnessgraph()] structures
 #' equivalent when `set` and `goal` belong to different set classes?)
@@ -17,7 +17,7 @@
 #' Note that, unlike for most other hyperplane arrangements, for
 #' anaglyph arrangements `card` is only half the size of the data you're
 #' working with, since anaglyph arrangements compare *two* sets of size 
-#' `card`. In general, when using anaglyph ineqmats with other functions,
+#' `card`. In general, when using anaglyph arrangements with other functions,
 #' such as [signvector()] or [howfree()], you should enter the two sets
 #' to be compared as a single vector, i.e. `c(set, goal)`. See the use of
 #' [howfree()] in the example.
@@ -36,20 +36,20 @@
 #' just_maj7 <- j(1, 3, 5, 7)
 #' 
 #' # The 12tet and just pairs have the same anaglyph signvector:
-#' anaglyph_tetrachords <- make_anaglyph_ineqmat(4)
-#' signvector(c(min7, maj7), ineqmat=anaglyph_tetrachords)
-#' signvector(c(just_min7, just_maj7), ineqmat=anaglyph_tetrachords)
+#' anaglyph_tetrachords <- make_anaglyph_arrangement(4)
+#' signvector(c(min7, maj7), arrangement=anaglyph_tetrachords)
+#' signvector(c(just_min7, just_maj7), arrangement=anaglyph_tetrachords)
 #'
 #' # They therefore have equivalent brightness graphs:
 #' brightnessgraph(min7, maj7)
 #' brightnessgraph(just_min7, just_maj7)
 #'
 #' # The pair is able to vary along two dimensions in anaglyph space:
-#' howfree(c(min7, maj7), ineqmat="anaglyph")
+#' howfree(c(min7, maj7), arrangement="anaglyph")
 #'
 #' @export
-make_anaglyph_ineqmat <- function(card) {
-  colorful_mat <- getineqmat(card)
+make_anaglyph_arrangement <- function(card) {
+  colorful_mat <- getarrangement(card)
   if (card==1) {
     return(colorful_mat)
   }
@@ -135,18 +135,18 @@ make_anaglyph_ineqmat <- function(card) {
 #' # graph:
 #' brightnessgraph(maj, sus2)
 #'
-#' @seealso [make_anaglyph_ineqmat()], [svzero_fingerprint()]
+#' @seealso [make_anaglyph_arrangement()], [svzero_fingerprint()]
 #' @export
 anazero_fingerprint <- function(set, edo=12, rounder=10) {
   card <- length(set)/2
-  mct_size <- dim(getineqmat(card))[1]
-  anaineq <- make_anaglyph_ineqmat(card)
+  mct_size <- dim(getarrangement(card))[1]
+  anaineq <- make_anaglyph_arrangement(card)
   ana_size <- dim(anaineq)[1]
   A <- anaineq[1:mct_size, ]
   B <- anaineq[(mct_size+1):(2*mct_size), ]
   C <- anaineq[(2*mct_size + 1 ):ana_size, ]
-  c(countsvzeroes(set, ineqmat=A, edo=edo, rounder=rounder),
-    countsvzeroes(set, ineqmat=B, edo=edo, rounder=rounder),
-    countsvzeroes(set, ineqmat=C, edo=edo, rounder=rounder))
+  c(countsvzeroes(set, arrangement=A, edo=edo, rounder=rounder),
+    countsvzeroes(set, arrangement=B, edo=edo, rounder=rounder),
+    countsvzeroes(set, arrangement=C, edo=edo, rounder=rounder))
 }
 

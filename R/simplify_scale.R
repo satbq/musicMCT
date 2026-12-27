@@ -98,7 +98,7 @@
 #' @export
 simplify_scale <- function(set,
                            start_zero=TRUE, 
-                           ineqmat=NULL,
+                           arrangement=NULL,
                            scales=NULL,
                            signvector_list=NULL, 
                            adjlist=NULL,
@@ -129,15 +129,15 @@ simplify_scale <- function(set,
   }
 
   card <- length(set)
-  ineqmat <- choose_ineqmat(set, ineqmat)
+  arrangement <- choose_arrangement(set, arrangement)
 
   set_colornum <- colornum(set, 
-                           ineqmat=ineqmat, 
+                           arrangement=arrangement, 
                            signvector_list=signvector_list, 
                            edo=edo,
                            rounder=rounder)
-  set_freedom <- howfree(set, ineqmat=ineqmat, edo=edo, rounder=rounder)
-  set_zerocount <- countsvzeroes(set, ineqmat=ineqmat, edo=edo, rounder=rounder) 
+  set_freedom <- howfree(set, arrangement=arrangement, edo=edo, rounder=rounder)
+  set_zerocount <- countsvzeroes(set, arrangement=arrangement, edo=edo, rounder=rounder) 
 
   set_neighbors <- scales[[card]][, adjlist[[card]][[set_colornum]]]
 
@@ -145,7 +145,7 @@ simplify_scale <- function(set,
     set_neighbors <- apply(set_neighbors, 2, convert, edo1=12, edo2=edo)
   }
 
-  nei_free <- apply(set_neighbors, 2, howfree, ineqmat=ineqmat, edo=edo, rounder=rounder)
+  nei_free <- apply(set_neighbors, 2, howfree, arrangement=arrangement, edo=edo, rounder=rounder)
   useful_neighbors <- which(nei_free < set_freedom)
 
   set_neighbors <- set_neighbors[,useful_neighbors]
@@ -156,7 +156,7 @@ simplify_scale <- function(set,
   nei_colornums <- apply(set_neighbors, 
                          2, 
                          colornum, 
-                         ineqmat=ineqmat,
+                         arrangement=arrangement,
                          signvector_list=signvector_list, 
                          edo=edo, 
                          rounder=rounder)
@@ -166,14 +166,14 @@ simplify_scale <- function(set,
                        match_flat,
                        set=set,
                        start_zero=FALSE, # NB must always be false!
-                       ineqmat=ineqmat,
+                       arrangement=arrangement,
                        edo=edo,
                        rounder=rounder)
 
   proj_nums <- apply(projections, 
                      2, 
                      colornum, 
-                     ineqmat=ineqmat, 
+                     arrangement=arrangement, 
                      signvector_list=signvector_list,
                      edo=edo,
                      rounder=rounder)
@@ -184,7 +184,7 @@ simplify_scale <- function(set,
 
   get_costs <- function(set1) {
     distance <- vl_dist(set1, set_2=set, method=method, rounder=rounder)
-    new_0s <- countsvzeroes(set1, ineqmat=ineqmat, edo=edo, rounder=rounder)-set_zerocount
+    new_0s <- countsvzeroes(set1, arrangement=arrangement, edo=edo, rounder=rounder)-set_zerocount
     cost_per_0 <- distance / new_0s
 
     c(distance, new_0s, cost_per_0)
@@ -199,7 +199,7 @@ simplify_scale <- function(set,
 
   proj_nums <- proj_nums[accepted_index]
   nei_free <- nei_free[accepted_index]
-  scores <- (all_costs[3,]^(-1)) / dim(ineqmat)[1]
+  scores <- (all_costs[3,]^(-1)) / dim(arrangement)[1]
   res <- rbind(projections, proj_nums, nei_free, all_costs, scores) 
 
   sd_names <- cbind(rep("sd", card), 1:card)
