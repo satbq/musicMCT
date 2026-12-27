@@ -12,6 +12,9 @@
   `"ultraviolet"` as a choice.
 * New `chroma()` calculates the differences between intervals of the same generic size in a scale.
 
+## Bug fixes
+* `vl_rolodex()` now returns matrices when ties happen at every transposition level (@M-Colley, #5).
+
 # musicMCT 0.5.0
 * New vignette (mct_symmetries.Rmd) explains the use of `ineqsym()` and related functions.
 * `ineqsym()` now returns the correct permutation matrix when `involution=TRUE`. Previously, the
