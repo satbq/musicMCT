@@ -11,6 +11,7 @@
   in the spirit of `make_infrared_ineqmat()`. The `ineqmat` parameter for all other functions now accepts
   `"ultraviolet"` as a choice.
 * New `chroma()` calculates the differences between intervals of the same generic size in a scale.
+* Significant refactor, replacing `ineqmat` with `arrangement` across the package.
 
 ## Bug fixes
 * `vl_rolodex()` now returns matrices when ties happen at every transposition level (@M-Colley, #5).
