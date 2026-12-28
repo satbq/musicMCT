@@ -1,4 +1,17 @@
 # musicMCT (development version)
+## Breaking changes
+* Throughout the package, `ineqmat` parameters have been renamed to `arrangement`. This is hopefully significantly
+  more transparent about what this crucial parameter does. Updates throughout vignettes and tests to accompany the change.
+  Additionally, several functions have been renamed, as itemized below.
+* `ineqsym()` renamed to `colorsym()`. Similarly, `ineqsym_index()` and `ineqsym_degree()` are now renamed to
+  `colorsym_index()` and `colorsym_degree()`.
+* All functions that make matrices defining the arrangements have been renamed. Thus, `makeineqmat()` is now `makearrangement()`;
+  `getineqmat()` is now `getarrangement()`; and so on. The other affected functions are `make_white_ineqmat()`, `get_roth_ineqmat()`,
+  `make_roth_ineqmat()`, `make_pastel_ineqmat()`, `make_rosy_ineqmat()`, `make_black_ineqmat()`, `make_gray_ineqmat()`, `make_infrared_ineqmat()`,
+  `make_anaglyph_ineqmat()`, `make_ultraviolet_ineqmat()`, and `make_offset_ineqmat()`.
+* The data files ineqmats.rda and roth_ineqmats.rda in data/ have been replaced by arrangements.rda and roth_arrangements.rda.
+
+## Unsorted
 * New `sum_brightness()` is convenience function for computing total pitch height of scale degrees above tonic.
 * New `phi()` is a synonym for `coord_to_edo()`.
 * New vignette (note_brightness.Rmd) explains how to use musicMCT functions to explore the concepts of 
@@ -11,7 +24,6 @@
   in the spirit of `make_infrared_ineqmat()`. The `ineqmat` parameter for all other functions now accepts
   `"ultraviolet"` as a choice.
 * New `chroma()` calculates the differences between intervals of the same generic size in a scale.
-* Significant refactor, replacing `ineqmat` with `arrangement` across the package.
 
 ## Bug fixes
 * `vl_rolodex()` now returns matrices when ties happen at every transposition level (@M-Colley, #5).
