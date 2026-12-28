@@ -7,7 +7,7 @@ test_that("step_signvector works", {
                c(0, -1, -1, 0, 0, 1, -1, -1, 0, -1))
 
 
-  custom_ineqmat <- matrix(c(-4, 4, 0, 0, -1,
+  custom_arrangement <- matrix(c(-4, 4, 0, 0, -1,
                              -2, 0, 2, 0, -1,
                              -4/3, 0, 0, 4/3, -1,
                              0, -4, 4, 0, -1,
@@ -15,5 +15,5 @@ test_that("step_signvector works", {
                              0, 0, -4, 4, -1), 
                            nrow=6, byrow=TRUE)
   expect_equal(step_signvector(c(0, 3, 5, 8)), c(1, 0, -1, -1, -1, -1))
-  expect_equal(step_signvector(c(0, 3, 5, 8), ineqmat=custom_ineqmat), c(0, -1, -1, 0))
+  expect_equal(step_signvector(c(0, 3, 5, 8), arrangement=custom_arrangement), c(0, -1, -1, 0))
 })

@@ -1,7 +1,7 @@
-test_that("anaglyph ineqmat works", {
-  expect_equal(make_anaglyph_ineqmat(1), integer(0))
-  expect_snapshot(make_anaglyph_ineqmat(2))
-  expect_snapshot(make_anaglyph_ineqmat(4))
+test_that("anaglyph arrangement works", {
+  expect_equal(make_anaglyph_arrangement(1), integer(0))
+  expect_snapshot(make_anaglyph_arrangement(2))
+  expect_snapshot(make_anaglyph_arrangement(4))
 })
 
 test_that("anazero_fingerprint works", {
