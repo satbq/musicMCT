@@ -48,9 +48,9 @@ the function
 
 ## See also
 
-[`make_roth_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md)
-creates an `ineqmat` for a hyperplane arrangement that lets you explore
-propriety-related issues in finer detail.
+[`make_roth_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md)
+creates an `arrangement` matrix for a hyperplane arrangement that lets
+you explore propriety-related issues in finer detail.
 
 ## Examples
 

@@ -2,10 +2,10 @@
 
 Navigate scale space by finding the point where a given line intersects
 with a given hyperplane. Hyperplanes are specified by the `row` and
-`ineqmat` parameters. That is, the hyperplane is given by the `row`th
-row of the specified `ineqmat`. An arbitrary hyperplane can be specified
-by entering `row=1` with the desired hyperplane as a 1-row matrix as the
-input to `ineqmat`.
+`arrangement` parameters. That is, the hyperplane is given by the
+`row`th row of the specified `arrangement`. An arbitrary hyperplane can
+be specified by entering `row=1` with the desired hyperplane as a 1-row
+matrix as the input to `arrangement`.
 
 For the line, two different use cases are available. In the first, `set`
 is specified. In this case, the line in question is the given `set`'s
@@ -13,7 +13,7 @@ is specified. In this case, the line in question is the given `set`'s
 [`edoo()`](https://satbq.github.io/musicMCT/reference/edoo.md) to
 `set`). This is useful when exploring non-central arrangements such as
 the Rothenberg arrangements
-([`make_roth_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md));
+([`make_roth_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md));
 for an arrangement centered on
 [`edoo()`](https://satbq.github.io/musicMCT/reference/edoo.md), it will
 simply return
@@ -30,7 +30,7 @@ move_to_hyperplane(
   set = NULL,
   point = NULL,
   direction = NULL,
-  ineqmat = NULL,
+  arrangement = NULL,
   method = c("taxicab", "euclidean", "chebyshev", "hamming"),
   edo = 12,
   rounder = 10
@@ -42,7 +42,7 @@ move_to_hyperplane(
 - row:
 
   Integer specifying the hyperplane to be intersected as a row of
-  `ineqmat`.
+  `arrangement`.
 
 - set:
 
@@ -58,26 +58,26 @@ move_to_hyperplane(
   Numeric vector representing the direction of the line. Overridden by
   `set`.
 
-- ineqmat:
+- arrangement:
 
   Specifies which hyperplane arrangement to consider. By default (or by
   explicitly entering "mct") it supplies the standard "Modal Color
   Theory" arrangements of
-  [`getineqmat()`](https://satbq.github.io/musicMCT/reference/makeineqmat.md),
+  [`getarrangement()`](https://satbq.github.io/musicMCT/reference/makearrangement.md),
   but can be set to strings "white," "black", "gray", "roth",
   "infrared", "pastel", "rosy", "infrared", "ultraviolet," or
-  "anaglyph", giving the `ineqmat`s of
-  [`make_white_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_black_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_gray_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_roth_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_pastel_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_rosy_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_ultraviolet_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_ineqmat.md),
+  "anaglyph", giving the `arrangement`s of
+  [`make_white_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_black_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_gray_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_roth_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_pastel_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_rosy_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_ultraviolet_arrangement()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_arrangement.md),
   or
-  [`make_anaglyph_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_ineqmat.md).
+  [`make_anaglyph_arrangement()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_arrangement.md).
   For other arrangements, this parameter accepts explicit matrices.
 
 - method:
@@ -117,7 +117,7 @@ same length as the input `set` or `point`; `dist` is `Inf` and `sign` is
 ``` r
 major_triad <- c(0, 4, 7)
 # Let's find where the major triad's hue first intersects a Rothenberg hyperplane:
-move_to_hyperplane(3, set=major_triad, ineqmat="roth")
+move_to_hyperplane(3, set=major_triad, arrangement="roth")
 #> $set
 #> [1] 0 4 6
 #> 
@@ -135,7 +135,7 @@ strictly_proper(c(0, 4, 6))
 #> [1] FALSE
 
 # But the major triad's hue intersects every MCT hyperplane at the center of the space:
-move_to_hyperplane(3, set=major_triad, ineqmat="mct")
+move_to_hyperplane(3, set=major_triad, arrangement="mct")
 #> $set
 #> [1] 0 4 8
 #> 

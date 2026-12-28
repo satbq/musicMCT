@@ -40,7 +40,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/duality.html">Chord-Voice Leading Duality</a></li>
-    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and ineqsym()</a></li>
+    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and colorsym()</a></li>
     <li><a class="dropdown-item" href="../articles/note_brightness.html">Bright notes, dark scales, and musicMCT</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing_higher_dimensions.html">Visualizing Higher Dimensions</a></li>
   </ul>
@@ -321,10 +321,12 @@ other). MCT breaks this down into individual comparisons: is the step
 <p>How long before we have exhausted all the potential comparisons that
 we could make? Each comparison corresponds to a hyperplane in the
 geometry, and musicMCT offers a complete list of all the hyperplanes in
-a matrix called an <code>ineqmat</code> (for “inequality matrix”). The
-relevant matrix for four-note scales looks like this:</p>
+a matrix. (In early versions of the package, such a matrix used to be
+called an <code>ineqmat</code>, short for “inequality matrix.” Now, such
+a matrix is called simply an <code>arrangement</code>.) The relevant
+matrix for four-note scales looks like this:</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/makeineqmat.html">getineqmat</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/makearrangement.html">getarrangement</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      [,1] [,2] [,3] [,4] [,5]</span></span>
 <span><span class="co">#&gt; [1,]   -1    2   -1    0    0</span></span>
 <span><span class="co">#&gt; [2,]   -1    1    1   -1    0</span></span>
@@ -350,8 +352,8 @@ Here are their sign vectors:</p>
 <p>These vectors are the same, so MCT considers the tetrachords to have
 the same scalar structure. For instance, both start with two identical
 steps (0-1-2 and 0-2-4) and then have a larger leap (2-7 and 4-8).</p>
-<p>For heptachords, the relevant <code>ineqmat</code> has 42 rows, so
-the space of scale structures is considerably more complicated.
+<p>For heptachords, the relevant <code>arrangement</code> has 42 rows,
+so the space of scale structures is considerably more complicated.
 Generally you wouldn’t learn a lot from trying to read sign vectors
 directly; musicMCT has more human-readable functions that will help you
 interpret them. Still, in this case, let’s take a look at the sign
@@ -391,20 +393,20 @@ is smaller than the previous, so it makes sense that the
 <code>overtone_scale</code> would have a lot of intervallic variety. If
 anything, it’s surprising that it repeats <em>any</em> intervals.</p>
 <p>We can learn what interval it does repeat by putting together the
-information from the sign vector with the <code>ineqmat</code> for
+information from the sign vector with the <code>arrangement</code> for
 heptachords. We could manually count which entry of the sign vector is a
 0, but musicMCT also has a function for that:</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/whichsvzeroes.html">whichsvzeroes</a></span><span class="op">(</span><span class="va">overtone_scale</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 38</span></span></code></pre></div>
-<p>We can now look at the row of the heptachordal <code>ineqmat</code>
-to see what interval comparison it defines:</p>
+<p>We can now look at the row of the heptachordal
+<code>arrangement</code> to see what interval comparison it defines:</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/makeineqmat.html">getineqmat</a></span><span class="op">(</span><span class="fl">7</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="../reference/whichsvzeroes.html">whichsvzeroes</a></span><span class="op">(</span><span class="va">overtone_scale</span><span class="op">)</span>,<span class="op">]</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/makearrangement.html">getarrangement</a></span><span class="op">(</span><span class="fl">7</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="../reference/whichsvzeroes.html">whichsvzeroes</a></span><span class="op">(</span><span class="va">overtone_scale</span><span class="op">)</span>,<span class="op">]</span></span>
 <span><span class="co">#&gt; [1] -1 -1  0  0  2  0  0 -1</span></span></code></pre></div>
 <p>This tells us that the fourth above <span class="math inline">\(\hat{5}\)</span> equals the fourth below <span class="math inline">\(\hat{5}\)</span> in size. (See page 43 of “Modal
 Color Theory” for a discussion of how to read the rows of an
-<code>ineqmat</code> like this.) And, sure enough, this is true:</p>
+<code>arrangement</code> like this.) And, sure enough, this is true:</p>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/signed_interval_class.html">signed_interval_class</a></span><span class="op">(</span><span class="va">overtone_scale</span><span class="op">[</span><span class="fl">5</span><span class="op">]</span><span class="op">-</span><span class="va">overtone_scale</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] -4.98045</span></span>

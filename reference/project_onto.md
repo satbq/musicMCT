@@ -2,13 +2,13 @@
 
 Projects a scale onto the nearest point that lies on a target flat of
 the hyperplane arrangement. `project_onto()` determines the target flat
-from a list of linearly independent rows in `ineqmat` which define the
-flat. `match_flat()` determines the target by extrapolating from a given
-scale on that flat. Note that while the projection lies on the desired
-flat (i.e. it will have all of the necessary `0`s in its sign vector),
-it will not necessarily belong to any particular *color*. (That is,
-projection doesn't give you control over the `1`s and `-1`s of the sign
-vector.)
+from a list of linearly independent rows in `arrangement` which define
+the flat. `match_flat()` determines the target by extrapolating from a
+given scale on that flat. Note that while the projection lies on the
+desired flat (i.e. it will have all of the necessary `0`s in its sign
+vector), it will not necessarily belong to any particular *color*. (That
+is, projection doesn't give you control over the `1`s and `-1`s of the
+sign vector.)
 
 ## Usage
 
@@ -16,7 +16,7 @@ vector.)
 project_onto(
   set,
   target_rows,
-  ineqmat = NULL,
+  arrangement = NULL,
   start_zero = TRUE,
   edo = 12,
   rounder = 10
@@ -26,7 +26,7 @@ match_flat(
   set,
   target_scale,
   start_zero = TRUE,
-  ineqmat = NULL,
+  arrangement = NULL,
   edo = 12,
   rounder = 10
 )
@@ -40,30 +40,30 @@ match_flat(
 
 - target_rows:
 
-  An integer vector: each integer specifies a row of `ineqmat` which
+  An integer vector: each integer specifies a row of `arrangement` which
   helps to determine the target flat. The rows must be linearly
   independent.
 
-- ineqmat:
+- arrangement:
 
   Specifies which hyperplane arrangement to consider. By default (or by
   explicitly entering "mct") it supplies the standard "Modal Color
   Theory" arrangements of
-  [`getineqmat()`](https://satbq.github.io/musicMCT/reference/makeineqmat.md),
+  [`getarrangement()`](https://satbq.github.io/musicMCT/reference/makearrangement.md),
   but can be set to strings "white," "black", "gray", "roth",
   "infrared", "pastel", "rosy", "infrared", "ultraviolet," or
-  "anaglyph", giving the `ineqmat`s of
-  [`make_white_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_black_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_gray_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_roth_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_pastel_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_rosy_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_ultraviolet_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_ineqmat.md),
+  "anaglyph", giving the `arrangement`s of
+  [`make_white_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_black_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_gray_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_roth_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_pastel_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_rosy_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_ultraviolet_arrangement()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_arrangement.md),
   or
-  [`make_anaglyph_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_ineqmat.md).
+  [`make_anaglyph_arrangement()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_arrangement.md).
   For other arrangements, this parameter accepts explicit matrices.
 
 - start_zero:

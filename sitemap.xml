@@ -11,6 +11,7 @@
 <url><loc>https://satbq.github.io/musicMCT/index.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/news/index.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/anazero_fingerprint.html</loc></url>
+<url><loc>https://satbq.github.io/musicMCT/reference/arrangements.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/asword.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/brightness_comparisons.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/brightnessgraph.html</loc></url>
@@ -19,6 +20,7 @@
 <url><loc>https://satbq.github.io/musicMCT/reference/clampitt_q.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/clockface.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/colornum.html</loc></url>
+<url><loc>https://satbq.github.io/musicMCT/reference/colorsym.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/comparesignvecs.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/convert.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/coord_to_edo.html</loc></url>
@@ -37,8 +39,6 @@
 <url><loc>https://satbq.github.io/musicMCT/reference/ianring.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/ifunc.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/index.html</loc></url>
-<url><loc>https://satbq.github.io/musicMCT/reference/ineqmats.html</loc></url>
-<url><loc>https://satbq.github.io/musicMCT/reference/ineqsym.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/intervalspectrum.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/isgwf.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/isproper.html</loc></url>
@@ -46,14 +46,14 @@
 <url><loc>https://satbq.github.io/musicMCT/reference/isym.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/ivec.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/j.html</loc></url>
-<url><loc>https://satbq.github.io/musicMCT/reference/make_anaglyph_ineqmat.html</loc></url>
-<url><loc>https://satbq.github.io/musicMCT/reference/make_black_ineqmat.html</loc></url>
-<url><loc>https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.html</loc></url>
-<url><loc>https://satbq.github.io/musicMCT/reference/make_offset_ineqmat.html</loc></url>
-<url><loc>https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.html</loc></url>
-<url><loc>https://satbq.github.io/musicMCT/reference/make_ultraviolet_ineqmat.html</loc></url>
-<url><loc>https://satbq.github.io/musicMCT/reference/make_white_ineqmat.html</loc></url>
-<url><loc>https://satbq.github.io/musicMCT/reference/makeineqmat.html</loc></url>
+<url><loc>https://satbq.github.io/musicMCT/reference/make_anaglyph_arrangement.html</loc></url>
+<url><loc>https://satbq.github.io/musicMCT/reference/make_black_arrangement.html</loc></url>
+<url><loc>https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.html</loc></url>
+<url><loc>https://satbq.github.io/musicMCT/reference/make_offset_arrangement.html</loc></url>
+<url><loc>https://satbq.github.io/musicMCT/reference/make_roth_arrangement.html</loc></url>
+<url><loc>https://satbq.github.io/musicMCT/reference/make_ultraviolet_arrangement.html</loc></url>
+<url><loc>https://satbq.github.io/musicMCT/reference/make_white_arrangement.html</loc></url>
+<url><loc>https://satbq.github.io/musicMCT/reference/makearrangement.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/maxeven.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/meantone_fifth.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/minimize_vl.html</loc></url>
@@ -72,7 +72,7 @@
 <url><loc>https://satbq.github.io/musicMCT/reference/readSCL.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/realize_stepword.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/rotate.html</loc></url>
-<url><loc>https://satbq.github.io/musicMCT/reference/roth_ineqmats.html</loc></url>
+<url><loc>https://satbq.github.io/musicMCT/reference/roth_arrangements.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/same_hue.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/saturate.html</loc></url>
 <url><loc>https://satbq.github.io/musicMCT/reference/sc.html</loc></url>

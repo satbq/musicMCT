@@ -2,6 +2,34 @@
 
 ## musicMCT (development version)
 
+### Breaking changes
+
+- Throughout the package, `ineqmat` parameters have been renamed to
+  `arrangement`. This is hopefully significantly more transparent about
+  what this crucial parameter does. Updates throughout vignettes and
+  tests to accompany the change. Additionally, several functions have
+  been renamed, as itemized below.
+- `ineqsym()` renamed to
+  [`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md).
+  Similarly, `ineqsym_index()` and `ineqsym_degree()` are now renamed to
+  [`colorsym_index()`](https://satbq.github.io/musicMCT/reference/colorsym.md)
+  and
+  [`colorsym_degree()`](https://satbq.github.io/musicMCT/reference/colorsym.md).
+- All functions that make matrices defining the arrangements have been
+  renamed. Thus, `makeineqmat()` is now
+  [`makearrangement()`](https://satbq.github.io/musicMCT/reference/makearrangement.md);
+  `getineqmat()` is now
+  [`getarrangement()`](https://satbq.github.io/musicMCT/reference/makearrangement.md);
+  and so on. The other affected functions are `make_white_ineqmat()`,
+  `get_roth_ineqmat()`, `make_roth_ineqmat()`, `make_pastel_ineqmat()`,
+  `make_rosy_ineqmat()`, `make_black_ineqmat()`, `make_gray_ineqmat()`,
+  `make_infrared_ineqmat()`, `make_anaglyph_ineqmat()`,
+  `make_ultraviolet_ineqmat()`, and `make_offset_ineqmat()`.
+- The data files ineqmats.rda and roth_ineqmats.rda in data/ have been
+  replaced by arrangements.rda and roth_arrangements.rda.
+
+### Unsorted
+
 - New
   [`sum_brightness()`](https://satbq.github.io/musicMCT/reference/sum_brightness.md)
   is convenience function for computing total pitch height of scale
@@ -15,20 +43,12 @@
   scales, and Debussy’s *La fille aux cheveux de lin*.”
 - New vignette (duality.Rmd) explains how to use musicMCT to implement
   ideas from the conference paper “Chord-Voice Leading Duality.”
-- New
-  [`ineqsym_index()`](https://satbq.github.io/musicMCT/reference/ineqsym.md)
-  and
-  [`ineqsym_degree()`](https://satbq.github.io/musicMCT/reference/ineqsym.md)
-  find which (or how many) symmetries a scale or color has under the
-  action of
-  [`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md).
-- New
-  [`make_ultraviolet_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_ineqmat.md)
-  adds another family of hyperplane arrangements for studying voice
-  leadings in the spirit of
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md).
-  The `ineqmat` parameter for all other functions now accepts
-  `"ultraviolet"` as a choice.
+- New `ineqsym_index()` and `ineqsym_degree()` find which (or how many)
+  symmetries a scale or color has under the action of `ineqsym()`.
+- New `make_ultraviolet_ineqmat()` adds another family of hyperplane
+  arrangements for studying voice leadings in the spirit of
+  `make_infrared_ineqmat()`. The `ineqmat` parameter for all other
+  functions now accepts `"ultraviolet"` as a choice.
 - New [`chroma()`](https://satbq.github.io/musicMCT/reference/chroma.md)
   calculates the differences between intervals of the same generic size
   in a scale.
@@ -44,16 +64,13 @@
 
 CRAN release: 2026-06-21
 
-- New vignette (mct_symmetries.Rmd) explains the use of
-  [`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md)
-  and related functions.
-- [`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md)
-  now returns the correct permutation matrix when `involution=TRUE`.
-  Previously, the `involution` parameter affected returned sets but not
-  returned permutation matrices.
-- [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md)
-  now defaults to `TRUE` rather than `FALSE` for its
-  `include_wraparound` argument.
+- New vignette (mct_symmetries.Rmd) explains the use of `ineqsym()` and
+  related functions.
+- `ineqsym()` now returns the correct permutation matrix when
+  `involution=TRUE`. Previously, the `involution` parameter affected
+  returned sets but not returned permutation matrices.
+- `make_infrared_ineqmat()` now defaults to `TRUE` rather than `FALSE`
+  for its `include_wraparound` argument.
 - New
   [`monochrome_vl()`](https://satbq.github.io/musicMCT/reference/monochrome_vl.md)
   detects instances where the voice leading between two modes of a scale
@@ -105,10 +122,7 @@ CRAN release: 2026-02-27
   browser during tests).
 - [`project_onto()`](https://satbq.github.io/musicMCT/reference/project_onto.md)
   now works for hyperplane arrangements that are not central, such as
-  those from
-  [`make_roth_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md)
-  and
-  [`make_rosy_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md).
+  those from `make_roth_ineqmat()` and `make_rosy_ineqmat()`.
 - [`scale_palette()`](https://satbq.github.io/musicMCT/reference/scale_palette.md)
   gains an `ineqmat` parameter, which improves completeness of results
   for arrangements other than the modal color theory arrangement.
@@ -135,10 +149,8 @@ CRAN release: 2025-11-03
 - New
   [`inter_vlsig()`](https://satbq.github.io/musicMCT/reference/vlsig.md)
   finds elementary voice leadings between sets of different Tn-types.
-- New
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md)
-  adds a new family of hyperplane arrangements for studying voice
-  leading.
+- New `make_infrared_ineqmat()` adds a new family of hyperplane
+  arrangements for studying voice leading.
 - [`minimize_vl()`](https://satbq.github.io/musicMCT/reference/minimize_vl.md)
   now returns better results when `method="hamming"` by allowing for
   voice crossings ([\#4](https://github.com/satbq/musicMCT/issues/4)).
@@ -174,11 +186,9 @@ CRAN release: 2025-11-03
 
 ### Anaglyph Arrangements
 
-- New
-  [`make_anaglyph_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_ineqmat.md)
-  allows construction of a new family of hyperplane arrangements
-  (anaglyph arrangements) which study voice leadings between sets of
-  different set classes.
+- New `make_anaglyph_ineqmat()` allows construction of a new family of
+  hyperplane arrangements (anaglyph arrangements) which study voice
+  leadings between sets of different set classes.
 - New
   [`anazero_fingerprint()`](https://satbq.github.io/musicMCT/reference/anazero_fingerprint.md)
   provides granular information about the types of hyperplanes that a
@@ -195,34 +205,24 @@ CRAN release: 2025-07-21
 
 ### New ineqmat features
 
-- New
-  [`make_black_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md)
-  and
-  [`make_gray_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md)
-  allow new transposition-sensitive hyperplane arrangements to be
-  studied; ineqmat parameter for other functions (e.g. 
+- New `make_black_ineqmat()` and `make_gray_ineqmat()` allow new
+  transposition-sensitive hyperplane arrangements to be studied; ineqmat
+  parameter for other functions (e.g. 
   [`signvector()`](https://satbq.github.io/musicMCT/reference/signvector.md)
   now accepts “black” and “gray” as options.
-- New
-  [`make_offset_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_offset_ineqmat.md)
-  creates version of standard ineqmats (MCT, white, black, etc.) which
-  have been translated to be centered on an arbitrary set.
-- Creation functions for ineqmats
-  ([`makeineqmat()`](https://satbq.github.io/musicMCT/reference/makeineqmat.md),
-  [`make_black_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_white_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_roth_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md))
+- New `make_offset_ineqmat()` creates version of standard ineqmats (MCT,
+  white, black, etc.) which have been translated to be centered on an
+  arbitrary set.
+- Creation functions for ineqmats (`makeineqmat()`,
+  `make_black_ineqmat()`, `make_white_ineqmat()`, `make_roth_ineqmat()`)
   now return a consistent value (`integer(0)`) rather than various
   errors when `card` is small.
 - New data set `roth_ineqmats.rda` with precomputed results from
-  [`make_roth_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md);
-  accessed with new
-  [`get_roth_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md).
+  `make_roth_ineqmat()`; accessed with new `get_roth_ineqmat()`.
 - New data sets for pastel and white arrangements (for cardinalities
   \<= 6) uploaded to [modalcolortheory
   repository](https://github.com/satbq/modalcolortheory) and linked in
-  the documentation for
-  [`make_white_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md).
+  the documentation for `make_white_ineqmat()`.
 
 ### New behaviors for quantization functions
 

@@ -26,7 +26,7 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/duality.html">Chord-Voice Leading Duality</a></li>
-    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and ineqsym()</a></li>
+    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and colorsym()</a></li>
     <li><a class="dropdown-item" href="../articles/note_brightness.html">Bright notes, dark scales, and musicMCT</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing_higher_dimensions.html">Visualizing Higher Dimensions</a></li>
   </ul></li>
@@ -82,6 +82,13 @@
 
         <dt>
 
+          <code><a href="colorsym.html">colorsym()</a></code> <code><a href="colorsym.html">colorsym_index()</a></code> <code><a href="colorsym.html">colorsym_degree()</a></code>
+
+        </dt>
+        <dd>Symmetries of hyperplane arrangements define equivalent scales</dd>
+
+        <dt>
+
           <code><a href="eps.html">eps()</a></code> <code><a href="eps.html">delta()</a></code> <code><a href="eps.html">ratio()</a></code>
 
         </dt>
@@ -93,13 +100,6 @@
 
         </dt>
         <dd>Count a scale's degrees of freedom</dd>
-
-        <dt>
-
-          <code><a href="ineqsym.html">ineqsym()</a></code> <code><a href="ineqsym.html">ineqsym_index()</a></code> <code><a href="ineqsym.html">ineqsym_degree()</a></code>
-
-        </dt>
-        <dd>Symmetries of hyperplane arrangements define equivalent scales</dd>
 
         <dt>
 
@@ -182,63 +182,63 @@
 
         <dt>
 
-          <code><a href="ineqmats.html">ineqmats</a></code>
+          <code><a href="arrangements.html">arrangements</a></code>
 
         </dt>
         <dd>Hyperplane arrangements for MCT spaces</dd>
 
         <dt>
 
-          <code><a href="make_anaglyph_ineqmat.html">make_anaglyph_ineqmat()</a></code>
+          <code><a href="make_anaglyph_arrangement.html">make_anaglyph_arrangement()</a></code>
 
         </dt>
         <dd>Define hyperplanes for cross-type voice leadings</dd>
 
         <dt>
 
-          <code><a href="make_black_ineqmat.html">make_black_ineqmat()</a></code> <code><a href="make_black_ineqmat.html">make_gray_ineqmat()</a></code>
+          <code><a href="make_black_arrangement.html">make_black_arrangement()</a></code> <code><a href="make_black_arrangement.html">make_gray_arrangement()</a></code>
 
         </dt>
         <dd>Define hyperplanes for transposition-sensitive arrangements</dd>
 
         <dt>
 
-          <code><a href="make_infrared_ineqmat.html">make_infrared_ineqmat()</a></code>
+          <code><a href="make_infrared_arrangement.html">make_infrared_arrangement()</a></code>
 
         </dt>
         <dd>Define hyperplanes for infrared arrangements</dd>
 
         <dt>
 
-          <code><a href="make_offset_ineqmat.html">make_offset_ineqmat()</a></code>
+          <code><a href="make_offset_arrangement.html">make_offset_arrangement()</a></code>
 
         </dt>
         <dd>Translate a hyperplane arrangement to a new center</dd>
 
         <dt>
 
-          <code><a href="make_roth_ineqmat.html">make_roth_ineqmat()</a></code> <code><a href="make_roth_ineqmat.html">get_roth_ineqmat()</a></code> <code><a href="make_roth_ineqmat.html">make_rosy_ineqmat()</a></code>
+          <code><a href="make_roth_arrangement.html">make_roth_arrangement()</a></code> <code><a href="make_roth_arrangement.html">get_roth_arrangement()</a></code> <code><a href="make_roth_arrangement.html">make_rosy_arrangement()</a></code>
 
         </dt>
         <dd>Define hyperplanes for Rothenberg arrangements</dd>
 
         <dt>
 
-          <code><a href="make_ultraviolet_ineqmat.html">make_ultraviolet_ineqmat()</a></code>
+          <code><a href="make_ultraviolet_arrangement.html">make_ultraviolet_arrangement()</a></code>
 
         </dt>
         <dd>Define hyperplanes for ultraviolet arrangements</dd>
 
         <dt>
 
-          <code><a href="make_white_ineqmat.html">make_white_ineqmat()</a></code> <code><a href="make_white_ineqmat.html">make_pastel_ineqmat()</a></code>
+          <code><a href="make_white_arrangement.html">make_white_arrangement()</a></code> <code><a href="make_white_arrangement.html">make_pastel_arrangement()</a></code>
 
         </dt>
         <dd>Define hyperplanes for white arrangements</dd>
 
         <dt>
 
-          <code><a href="makeineqmat.html">makeineqmat()</a></code> <code><a href="makeineqmat.html">getineqmat()</a></code>
+          <code><a href="makearrangement.html">makearrangement()</a></code> <code><a href="makearrangement.html">getarrangement()</a></code>
 
         </dt>
         <dd>Define hyperplanes for the Modal Color Theory arrangements</dd>
@@ -273,7 +273,7 @@
 
         <dt>
 
-          <code><a href="roth_ineqmats.html">roth_ineqmats</a></code>
+          <code><a href="roth_arrangements.html">roth_arrangements</a></code>
 
         </dt>
         <dd>Hyperplane arrangements for Rothenberg arrangements</dd>

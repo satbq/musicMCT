@@ -9,13 +9,13 @@ given a family of scales, such as the collection of modes or a
 we can define the "primary color" of the family as the one that comes
 first when the scales' sign vectors are ordered lexicographically.
 `primary_hue()` uses
-[`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md) to
-return a specific representative of the primary color which belongs to
-the same palette of hues as the input. Because `primary_hue()` focuses
-on hues rather than colors, it may not highlight the fact that two
-scales have the same primary color. Thus, for information about broader
-families, `primary_colornum()` returns the color number of the primary
-color, `primary_signvector()` returns the sign vector, and
+[`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md)
+to return a specific representative of the primary color which belongs
+to the same palette of hues as the input. Because `primary_hue()`
+focuses on hues rather than colors, it may not highlight the fact that
+two scales have the same primary color. Thus, for information about
+broader families, `primary_colornum()` returns the color number of the
+primary color, `primary_signvector()` returns the sign vector, and
 `primary_color()` itself uses
 [`quantize_color()`](https://satbq.github.io/musicMCT/reference/quantize_color.md)
 to return a consistent representative of each color.
@@ -26,7 +26,7 @@ to return a consistent representative of each color.
 primary_hue(
   set,
   type = c("all", "half_palette", "modes"),
-  ineqmat = NULL,
+  arrangement = NULL,
   edo = 12,
   rounder = 10
 )
@@ -59,26 +59,26 @@ primary_color(set, type = "all", nmax = 12, reconvert = FALSE, ...)
 
   - "modes" uses only the n modes of `set`
 
-- ineqmat:
+- arrangement:
 
   Specifies which hyperplane arrangement to consider. By default (or by
   explicitly entering "mct") it supplies the standard "Modal Color
   Theory" arrangements of
-  [`getineqmat()`](https://satbq.github.io/musicMCT/reference/makeineqmat.md),
+  [`getarrangement()`](https://satbq.github.io/musicMCT/reference/makearrangement.md),
   but can be set to strings "white," "black", "gray", "roth",
   "infrared", "pastel", "rosy", "infrared", "ultraviolet," or
-  "anaglyph", giving the `ineqmat`s of
-  [`make_white_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_black_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_gray_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_roth_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_pastel_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_rosy_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_ultraviolet_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_ineqmat.md),
+  "anaglyph", giving the `arrangement`s of
+  [`make_white_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_black_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_gray_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_roth_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_pastel_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_rosy_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_ultraviolet_arrangement()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_arrangement.md),
   or
-  [`make_anaglyph_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_ineqmat.md).
+  [`make_anaglyph_arrangement()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_arrangement.md).
   For other arrangements, this parameter accepts explicit matrices.
 
 - edo:
@@ -95,11 +95,11 @@ primary_color(set, type = "all", nmax = 12, reconvert = FALSE, ...)
   A list of signvectors to use as the reference by which `colornum`
   assigns a value. Defaults to `NULL` and will attempt to use
   `representative_signvectors`, which needs to be downloaded and
-  assigned separately from the package musicMCT. (If a named `ineqmat`
-  other than "mct" is chosen, the function attempts to replace a `NULL`
-  signvector list with a corresponding object in the global environment.
-  For instance, if `ineqmat="pastel"` then the function tries to use
-  `pastel_signvectors` for `signvector_list`.)
+  assigned separately from the package musicMCT. (If a named
+  `arrangement` other than "mct" is chosen, the function attempts to
+  replace a `NULL` signvector list with a corresponding object in the
+  global environment. For instance, if `arrangement="pastel"` then the
+  function tries to use `pastel_signvectors` for `signvector_list`.)
 
 - ...:
 

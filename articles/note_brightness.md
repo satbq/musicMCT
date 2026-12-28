@@ -204,11 +204,11 @@ voice-leading brightness in “Modal Color Theory.” In musicMCT, the
 “braid” arrangement \\\mathcal{B}\_n\\ that describes note brightness is
 called the “white” hyperplane arrangement. The augmented matrix defining
 the hyperplanes themselves can be created with
-[`make_white_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md):
+[`make_white_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md):
 
 ``` r
 
-make_white_ineqmat(3)
+make_white_arrangement(3)
 #>      [,1] [,2] [,3] [,4]
 #> [1,] -3.0    3  0.0   -1
 #> [2,] -1.5    0  1.5   -1
@@ -220,7 +220,7 @@ However, we often want to work with more human-readable functions like
 and
 [`howfree()`](https://satbq.github.io/musicMCT/reference/howfree.md). In
 this case, you can specify that musicMCT should use the white
-arrangement (rather than the MCT arrangement) with the `ineqmat`
+arrangement (rather than the MCT arrangement) with the `arrangement`
 parameter of many functions.
 
 For instance, consider the trichords described in the last paragraph of
@@ -240,14 +240,14 @@ phi(B)
 phi(B_prime)
 #> [1]  0 -3 -1
 
-signvector(A, ineqmat="white")
+signvector(A, arrangement="white")
 #> [1] -1 -1 -1
-signvector(B, ineqmat="white")
+signvector(B, arrangement="white")
 #> [1] -1 -1  1
-signvector(B_prime, ineqmat="white")
+signvector(B_prime, arrangement="white")
 #> [1] -1 -1  1
 
-signvector(A) # equivalent to signvector(A, ineqmat="mct")
+signvector(A) # equivalent to signvector(A, arrangement="mct")
 #> [1] -1 -1 -1
 signvector(B)
 #> [1] -1 -1 -1

@@ -17,7 +17,7 @@ information from
 `countsvzeroes` returns this **count** of the number of
 **s**ign-**v**ector **zeroes**, while `whichsvzeroes` gives a list of
 the specific hyperplanes the scale lines on (numbered according to their
-position on the given `ineqmat`). The specific information in
+position on the given `arrangement`). The specific information in
 `whichsvzeroes` can be useful because it determines the "flat" of the
 hyperplane arrangement that the scale lies on, which is a more general
 kind of scalar structure than color (as determined by the entire sign
@@ -26,9 +26,9 @@ vector).
 ## Usage
 
 ``` r
-whichsvzeroes(set, ineqmat = NULL, edo = 12, rounder = 10)
+whichsvzeroes(set, arrangement = NULL, edo = 12, rounder = 10)
 
-countsvzeroes(set, ineqmat = NULL, edo = 12, rounder = 10)
+countsvzeroes(set, arrangement = NULL, edo = 12, rounder = 10)
 ```
 
 ## Arguments
@@ -37,26 +37,26 @@ countsvzeroes(set, ineqmat = NULL, edo = 12, rounder = 10)
 
   Numeric vector of pitch-classes in the set
 
-- ineqmat:
+- arrangement:
 
   Specifies which hyperplane arrangement to consider. By default (or by
   explicitly entering "mct") it supplies the standard "Modal Color
   Theory" arrangements of
-  [`getineqmat()`](https://satbq.github.io/musicMCT/reference/makeineqmat.md),
+  [`getarrangement()`](https://satbq.github.io/musicMCT/reference/makearrangement.md),
   but can be set to strings "white," "black", "gray", "roth",
   "infrared", "pastel", "rosy", "infrared", "ultraviolet," or
-  "anaglyph", giving the `ineqmat`s of
-  [`make_white_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_black_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_gray_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_roth_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_pastel_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_rosy_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_ultraviolet_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_ineqmat.md),
+  "anaglyph", giving the `arrangement`s of
+  [`make_white_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_black_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_gray_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_roth_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_pastel_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_rosy_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_ultraviolet_arrangement()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_arrangement.md),
   or
-  [`make_anaglyph_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_ineqmat.md).
+  [`make_anaglyph_arrangement()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_arrangement.md).
   For other arrangements, this parameter accepts explicit matrices.
 
 - edo:

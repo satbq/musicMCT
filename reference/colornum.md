@@ -17,7 +17,13 @@ notes.
 ## Usage
 
 ``` r
-colornum(set, ineqmat = NULL, signvector_list = NULL, edo = 12, rounder = 10)
+colornum(
+  set,
+  arrangement = NULL,
+  signvector_list = NULL,
+  edo = 12,
+  rounder = 10
+)
 ```
 
 ## Arguments
@@ -26,26 +32,26 @@ colornum(set, ineqmat = NULL, signvector_list = NULL, edo = 12, rounder = 10)
 
   Numeric vector of pitch-classes in the set
 
-- ineqmat:
+- arrangement:
 
   Specifies which hyperplane arrangement to consider. By default (or by
   explicitly entering "mct") it supplies the standard "Modal Color
   Theory" arrangements of
-  [`getineqmat()`](https://satbq.github.io/musicMCT/reference/makeineqmat.md),
+  [`getarrangement()`](https://satbq.github.io/musicMCT/reference/makearrangement.md),
   but can be set to strings "white," "black", "gray", "roth",
   "infrared", "pastel", "rosy", "infrared", "ultraviolet," or
-  "anaglyph", giving the `ineqmat`s of
-  [`make_white_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_black_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_gray_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_roth_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_pastel_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_rosy_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_ultraviolet_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_ineqmat.md),
+  "anaglyph", giving the `arrangement`s of
+  [`make_white_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_black_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_gray_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_roth_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_pastel_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_rosy_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_ultraviolet_arrangement()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_arrangement.md),
   or
-  [`make_anaglyph_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_ineqmat.md).
+  [`make_anaglyph_arrangement()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_arrangement.md).
   For other arrangements, this parameter accepts explicit matrices.
 
 - signvector_list:
@@ -53,11 +59,11 @@ colornum(set, ineqmat = NULL, signvector_list = NULL, edo = 12, rounder = 10)
   A list of signvectors to use as the reference by which `colornum`
   assigns a value. Defaults to `NULL` and will attempt to use
   `representative_signvectors`, which needs to be downloaded and
-  assigned separately from the package musicMCT. (If a named `ineqmat`
-  other than "mct" is chosen, the function attempts to replace a `NULL`
-  signvector list with a corresponding object in the global environment.
-  For instance, if `ineqmat="pastel"` then the function tries to use
-  `pastel_signvectors` for `signvector_list`.)
+  assigned separately from the package musicMCT. (If a named
+  `arrangement` other than "mct" is chosen, the function attempts to
+  replace a `NULL` signvector list with a corresponding object in the
+  global environment. For instance, if `arrangement="pastel"` then the
+  function tries to use `pastel_signvectors` for `signvector_list`.)
 
 - edo:
 

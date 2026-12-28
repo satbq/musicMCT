@@ -40,7 +40,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/duality.html">Chord-Voice Leading Duality</a></li>
-    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and ineqsym()</a></li>
+    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and colorsym()</a></li>
     <li><a class="dropdown-item" href="../articles/note_brightness.html">Bright notes, dark scales, and musicMCT</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing_higher_dimensions.html">Visualizing Higher Dimensions</a></li>
   </ul>
@@ -119,12 +119,10 @@ arrangement was used to compute the sign vectors. Musically, this is
 equivalent to knowing what specific questions we asked about the voice
 leadings. The default hyperplane arrangement, for voice leadings, is
 what I call the “infrared” hyperplane arrangement (see
-<code><a href="../reference/make_infrared_ineqmat.html">make_infrared_ineqmat()</a></code>). We can get information about the
-specific hyperplanes where <span class="math inline">\(\alpha\)</span>
-and <span class="math inline">\(\beta\)</span> differ with the
-following.</p>
+<code><a href="../reference/make_infrared_arrangement.html">make_infrared_arrangement()</a></code>). We can get information about
+the specific hyperplanes where <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span> differ with the following.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">tetrachord_arrangement</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/make_infrared_ineqmat.html">make_infrared_ineqmat</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">tetrachord_arrangement</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/make_infrared_arrangement.html">make_infrared_arrangement</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
 <span><span class="va">tetrachord_arrangement</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">7</span>, <span class="fl">17</span><span class="op">)</span>, <span class="op">]</span></span>
 <span><span class="co">#&gt;           [,1]      [,2]     [,3] [,4] [,5]</span></span>
 <span><span class="co">#&gt; [1,]  0.000000 -1.000000 2.000000   -1    0</span></span>
@@ -171,26 +169,26 @@ behavior described by questions of type (2). If you only want to know
 about the two-voice contrapuntal motions of (1), these are described by
 what I call the “white” hyperplane arrangement. The white arrangements
 themselves are created by the function
-<code><a href="../reference/make_white_ineqmat.html">make_white_ineqmat()</a></code>, but they can be specified in calls to
-other functions directly. For instance, we can compute the sign vectors
-for <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span> using <em>only</em> the white
+<code><a href="../reference/make_white_arrangement.html">make_white_arrangement()</a></code>, but they can be specified in
+calls to other functions directly. For instance, we can compute the sign
+vectors for <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span> using <em>only</em> the white
 hyperplanes as follows:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">alpha</span>, ineqmat<span class="op">=</span><span class="st">"white"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">alpha</span>, arrangement<span class="op">=</span><span class="st">"white"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] -1  0  1  1  1  1</span></span>
-<span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">beta</span>, ineqmat<span class="op">=</span><span class="st">"white"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">beta</span>, arrangement<span class="op">=</span><span class="st">"white"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] -1  1  1  1  1  1</span></span></code></pre></div>
 <p>The parameter in musicMCT functions that specifies which hyperplane
-arrangement to use is the <code>ineqmat</code> parameter as in the code
-block above.</p>
+arrangement to use is the <code>arrangement</code> parameter as in the
+code block above.</p>
 <p>Instead of asking about relative motions as in the white
 arrangements, you might simply want to know whether each voice moves up
 or down. Those properties are capture by the “black” arrangements
-(<code><a href="../reference/make_black_ineqmat.html">make_black_ineqmat()</a></code>):</p>
+(<code><a href="../reference/make_black_arrangement.html">make_black_arrangement()</a></code>):</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">alpha</span>, ineqmat<span class="op">=</span><span class="st">"black"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">alpha</span>, arrangement<span class="op">=</span><span class="st">"black"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] -1 -1 -1  1</span></span>
-<span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">beta</span>, ineqmat<span class="op">=</span><span class="st">"black"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">beta</span>, arrangement<span class="op">=</span><span class="st">"black"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] -1 -1  1  1</span></span></code></pre></div>
 <p>The black signvector for <span class="math inline">\(\alpha\)</span>
 starts with three <span class="math inline">\(-1\)</span>s because the
@@ -207,9 +205,9 @@ perfectly balanced contrary motion. For instance, one hyperplane of the
 ultraviolet arrangement reads out a <span class="math inline">\(0\)</span> if the bass and soprano move in
 opposite directions by the same amount. Let’s look at <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span> through this lens:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">alpha</span>, ineqmat<span class="op">=</span><span class="st">"ultraviolet"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">alpha</span>, arrangement<span class="op">=</span><span class="st">"ultraviolet"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] -1 -1  1 -1  0  1</span></span>
-<span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">beta</span>, ineqmat<span class="op">=</span><span class="st">"ultraviolet"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">beta</span>, arrangement<span class="op">=</span><span class="st">"ultraviolet"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] -1  0  1 -1  1  1</span></span></code></pre></div>
 <p>Each has one zero in its sign vector, which means that each has
 exactly one pair of voices moving in balanced contrary motion. In <span class="math inline">\(\alpha\)</span>, that pair is the tenor and
@@ -224,9 +222,9 @@ hyperplanes). For some combinations of hyperplane arrangements, musicMCT
 has pre-defined names for them. For instance, the combination of black
 and white arrangements is called the gray arrangement:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">alpha</span>, ineqmat<span class="op">=</span><span class="st">"gray"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">alpha</span>, arrangement<span class="op">=</span><span class="st">"gray"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] -1  0  1  1  1  1 -1 -1 -1  1</span></span>
-<span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">beta</span>, ineqmat<span class="op">=</span><span class="st">"gray"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">beta</span>, arrangement<span class="op">=</span><span class="st">"gray"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] -1  1  1  1  1  1 -1 -1  1  1</span></span></code></pre></div>
 <p>In other cases, the specific combination you want may not be
 pre-programmed. In this case, you can define your own arrangement by
@@ -234,19 +232,19 @@ manually creating its matrix. Here, for instance, is how you could find
 the sign vector for infrared and ultraviolet arrangements at the same
 time:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">tetrachord_infrared</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/make_infrared_ineqmat.html">make_infrared_ineqmat</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
-<span><span class="va">tetrachord_ultraviolet</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/make_ultraviolet_ineqmat.html">make_ultraviolet_ineqmat</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">tetrachord_infrared</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/make_infrared_arrangement.html">make_infrared_arrangement</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
+<span><span class="va">tetrachord_ultraviolet</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/make_ultraviolet_arrangement.html">make_ultraviolet_arrangement</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
 <span><span class="va">ir_uv_spectrum</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="va">tetrachord_infrared</span>, <span class="va">tetrachord_ultraviolet</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">alpha</span>, ineqmat<span class="op">=</span><span class="va">ir_uv_spectrum</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">alpha</span>, arrangement<span class="op">=</span><span class="va">ir_uv_spectrum</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] -1 -1 -1  1  1  1  0  1 -1  1  1  1 -1  1  1  1 -1  1  1  1  1 -1 -1  1 -1</span></span>
 <span><span class="co">#&gt; [26]  0  1</span></span>
-<span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">beta</span>, ineqmat<span class="op">=</span><span class="va">ir_uv_spectrum</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/signvector.html">vl_signvector</a></span><span class="op">(</span><span class="va">beta</span>, arrangement<span class="op">=</span><span class="va">ir_uv_spectrum</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] -1 -1  0  1  1  1  1  1 -1  1  1  1 -1  1  1  1  1  1  1  1  1 -1  0  1 -1</span></span>
 <span><span class="co">#&gt; [26]  1  1</span></span></code></pre></div>
 <p>Notice that, in this case where I have defined a hyperplane
-arrangement manually with a matrix, the <code>ineqmat</code> parameter
-takes a variable name without quotation marks
+arrangement manually with a matrix, the <code>arrangement</code>
+parameter takes a variable name without quotation marks
 (<code>ir_uv_spectrum</code>) unlike in the earlier examples, which
 named a general category of arrangements (such as <code>"white"</code>
 or <code>"black"</code>) as a string in quotation marks.</p>
@@ -287,9 +285,9 @@ be interested in how many independent ways <span class="math inline">\(\beta\)</
 qualitative identity. The right answer here is <span class="math inline">\(2\)</span>, but we won’t get that if we forget to
 use the right coordinate system:</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/howfree.html">howfree</a></span><span class="op">(</span><span class="va">beta</span>, ineqmat<span class="op">=</span><span class="st">"infrared"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/howfree.html">howfree</a></span><span class="op">(</span><span class="va">beta</span>, arrangement<span class="op">=</span><span class="st">"infrared"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 1</span></span>
-<span><span class="fu"><a href="../reference/howfree.html">howfree</a></span><span class="op">(</span><span class="fu"><a href="../reference/coord_to_edo.html">coord_from_edo</a></span><span class="op">(</span><span class="va">beta</span><span class="op">)</span>, ineqmat<span class="op">=</span><span class="st">"infrared"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/howfree.html">howfree</a></span><span class="op">(</span><span class="fu"><a href="../reference/coord_to_edo.html">coord_from_edo</a></span><span class="op">(</span><span class="va">beta</span><span class="op">)</span>, arrangement<span class="op">=</span><span class="st">"infrared"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 2</span></span></code></pre></div>
 <p>In the above example, not too that we had to explicitly specify that
 <code><a href="../reference/howfree.html">howfree()</a></code> should use the infrared hyperplane arrangement.

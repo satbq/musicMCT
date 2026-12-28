@@ -26,7 +26,7 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/duality.html">Chord-Voice Leading Duality</a></li>
-    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and ineqsym()</a></li>
+    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and colorsym()</a></li>
     <li><a class="dropdown-item" href="../articles/note_brightness.html">Bright notes, dark scales, and musicMCT</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing_higher_dimensions.html">Visualizing Higher Dimensions</a></li>
   </ul></li>
@@ -47,14 +47,25 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="musicmct-development-version">musicMCT (development version)<a class="anchor" aria-label="anchor" href="#musicmct-development-version"></a></h2>
+<div class="section level3">
+<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<ul><li>Throughout the package, <code>ineqmat</code> parameters have been renamed to <code>arrangement</code>. This is hopefully significantly more transparent about what this crucial parameter does. Updates throughout vignettes and tests to accompany the change. Additionally, several functions have been renamed, as itemized below.</li>
+<li>
+<code>ineqsym()</code> renamed to <code><a href="../reference/colorsym.html">colorsym()</a></code>. Similarly, <code>ineqsym_index()</code> and <code>ineqsym_degree()</code> are now renamed to <code><a href="../reference/colorsym.html">colorsym_index()</a></code> and <code><a href="../reference/colorsym.html">colorsym_degree()</a></code>.</li>
+<li>All functions that make matrices defining the arrangements have been renamed. Thus, <code>makeineqmat()</code> is now <code><a href="../reference/makearrangement.html">makearrangement()</a></code>; <code>getineqmat()</code> is now <code><a href="../reference/makearrangement.html">getarrangement()</a></code>; and so on. The other affected functions are <code>make_white_ineqmat()</code>, <code>get_roth_ineqmat()</code>, <code>make_roth_ineqmat()</code>, <code>make_pastel_ineqmat()</code>, <code>make_rosy_ineqmat()</code>, <code>make_black_ineqmat()</code>, <code>make_gray_ineqmat()</code>, <code>make_infrared_ineqmat()</code>, <code>make_anaglyph_ineqmat()</code>, <code>make_ultraviolet_ineqmat()</code>, and <code>make_offset_ineqmat()</code>.</li>
+<li>The data files ineqmats.rda and roth_ineqmats.rda in data/ have been replaced by arrangements.rda and roth_arrangements.rda.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="unsorted-development-version">Unsorted<a class="anchor" aria-label="anchor" href="#unsorted-development-version"></a></h3>
 <ul><li>New <code><a href="../reference/sum_brightness.html">sum_brightness()</a></code> is convenience function for computing total pitch height of scale degrees above tonic.</li>
 <li>New <code><a href="../reference/coord_to_edo.html">phi()</a></code> is a synonym for <code><a href="../reference/coord_to_edo.html">coord_to_edo()</a></code>.</li>
 <li>New vignette (note_brightness.Rmd) explains how to use musicMCT functions to explore the concepts of the article “Dark notes, bright scales, and Debussy’s <em>La fille aux cheveux de lin</em>.”</li>
 <li>New vignette (duality.Rmd) explains how to use musicMCT to implement ideas from the conference paper “Chord-Voice Leading Duality.”</li>
-<li>New <code><a href="../reference/ineqsym.html">ineqsym_index()</a></code> and <code><a href="../reference/ineqsym.html">ineqsym_degree()</a></code> find which (or how many) symmetries a scale or color has under the action of <code><a href="../reference/ineqsym.html">ineqsym()</a></code>.</li>
-<li>New <code><a href="../reference/make_ultraviolet_ineqmat.html">make_ultraviolet_ineqmat()</a></code> adds another family of hyperplane arrangements for studying voice leadings in the spirit of <code><a href="../reference/make_infrared_ineqmat.html">make_infrared_ineqmat()</a></code>. The <code>ineqmat</code> parameter for all other functions now accepts <code>"ultraviolet"</code> as a choice.</li>
+<li>New <code>ineqsym_index()</code> and <code>ineqsym_degree()</code> find which (or how many) symmetries a scale or color has under the action of <code>ineqsym()</code>.</li>
+<li>New <code>make_ultraviolet_ineqmat()</code> adds another family of hyperplane arrangements for studying voice leadings in the spirit of <code>make_infrared_ineqmat()</code>. The <code>ineqmat</code> parameter for all other functions now accepts <code>"ultraviolet"</code> as a choice.</li>
 <li>New <code><a href="../reference/chroma.html">chroma()</a></code> calculates the differences between intervals of the same generic size in a scale.</li>
-</ul><div class="section level3">
+</ul></div>
+<div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
 <ul><li>
 <code><a href="../reference/vl_rolodex.html">vl_rolodex()</a></code> now returns matrices when ties happen at every transposition level (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/satbq/musicMCT/issues/5" class="external-link">#5</a>).</li>
@@ -62,11 +73,11 @@
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.0" id="musicmct-050">musicMCT 0.5.0<a class="anchor" aria-label="anchor" href="#musicmct-050"></a></h2><p class="text-muted">CRAN release: 2026-06-21</p>
-<ul><li>New vignette (mct_symmetries.Rmd) explains the use of <code><a href="../reference/ineqsym.html">ineqsym()</a></code> and related functions.</li>
+<ul><li>New vignette (mct_symmetries.Rmd) explains the use of <code>ineqsym()</code> and related functions.</li>
 <li>
-<code><a href="../reference/ineqsym.html">ineqsym()</a></code> now returns the correct permutation matrix when <code>involution=TRUE</code>. Previously, the <code>involution</code> parameter affected returned sets but not returned permutation matrices.</li>
+<code>ineqsym()</code> now returns the correct permutation matrix when <code>involution=TRUE</code>. Previously, the <code>involution</code> parameter affected returned sets but not returned permutation matrices.</li>
 <li>
-<code><a href="../reference/make_infrared_ineqmat.html">make_infrared_ineqmat()</a></code> now defaults to <code>TRUE</code> rather than <code>FALSE</code> for its <code>include_wraparound</code> argument.</li>
+<code>make_infrared_ineqmat()</code> now defaults to <code>TRUE</code> rather than <code>FALSE</code> for its <code>include_wraparound</code> argument.</li>
 <li>New <code><a href="../reference/monochrome_vl.html">monochrome_vl()</a></code> detects instances where the voice leading between two modes of a scale cannot be decomposed by passing through some mode of a given contrasting scale.</li>
 <li>New <code><a href="../reference/signvector.html">vl_signvector()</a></code> is a wrapper for <code><a href="../reference/signvector.html">signvector()</a></code> that interprets inputs as voice leadings rather than scales.</li>
 </ul></div>
@@ -91,7 +102,7 @@
 <li>
 <code><a href="../reference/ianring.html">ianring()</a></code> gains <code>is_interactive</code> parameter which allows explicit control over whether the function opens a browser window (mainly to disable the browser during tests).</li>
 <li>
-<code><a href="../reference/project_onto.html">project_onto()</a></code> now works for hyperplane arrangements that are not central, such as those from <code><a href="../reference/make_roth_ineqmat.html">make_roth_ineqmat()</a></code> and <code><a href="../reference/make_roth_ineqmat.html">make_rosy_ineqmat()</a></code>.</li>
+<code><a href="../reference/project_onto.html">project_onto()</a></code> now works for hyperplane arrangements that are not central, such as those from <code>make_roth_ineqmat()</code> and <code>make_rosy_ineqmat()</code>.</li>
 <li>
 <code><a href="../reference/scale_palette.html">scale_palette()</a></code> gains an <code>ineqmat</code> parameter, which improves completeness of results for arrangements other than the modal color theory arrangement.</li>
 </ul></div>
@@ -105,7 +116,7 @@
 <code><a href="../reference/colornum.html">colornum()</a></code> now tries to automatically match a signvector list to the specified <code>ineqmat</code> when the parameter <code>signvector_list</code> is <code>NULL</code>. (For instance, <code>colornum(set, ineqmat="pastel")</code> searches the global environment for <code>pastel_signvectors</code>.)</li>
 <li>New <code><a href="../reference/fpmod.html">fpmod()</a></code> allows for safer modulo division in contexts with octave equivalence.</li>
 <li>New <code><a href="../reference/vlsig.html">inter_vlsig()</a></code> finds elementary voice leadings between sets of different Tn-types.</li>
-<li>New <code><a href="../reference/make_infrared_ineqmat.html">make_infrared_ineqmat()</a></code> adds a new family of hyperplane arrangements for studying voice leading.</li>
+<li>New <code>make_infrared_ineqmat()</code> adds a new family of hyperplane arrangements for studying voice leading.</li>
 <li>
 <code><a href="../reference/minimize_vl.html">minimize_vl()</a></code> now returns better results when <code>method="hamming"</code> by allowing for voice crossings (<a href="https://github.com/satbq/musicMCT/issues/4" class="external-link">#4</a>).</li>
 <li>
@@ -122,7 +133,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="anaglyph-arrangements-0-3-0">Anaglyph Arrangements<a class="anchor" aria-label="anchor" href="#anaglyph-arrangements-0-3-0"></a></h3>
-<ul><li>New <code><a href="../reference/make_anaglyph_ineqmat.html">make_anaglyph_ineqmat()</a></code> allows construction of a new family of hyperplane arrangements (anaglyph arrangements) which study voice leadings between sets of different set classes.</li>
+<ul><li>New <code>make_anaglyph_ineqmat()</code> allows construction of a new family of hyperplane arrangements (anaglyph arrangements) which study voice leadings between sets of different set classes.</li>
 <li>New <code><a href="../reference/anazero_fingerprint.html">anazero_fingerprint()</a></code> provides granular information about the types of hyperplanes that a pair of sets lie on in the anaglyph arrangement.</li>
 <li>New behavior for <code><a href="../reference/howfree.html">howfree()</a></code> and <code><a href="../reference/colornum.html">colornum()</a></code> because anaglyph arrangements require special handling.</li>
 </ul></div>
@@ -131,11 +142,11 @@
 <h2 class="pkg-version" data-toc-text="0.2.0" id="musicmct-020">musicMCT 0.2.0<a class="anchor" aria-label="anchor" href="#musicmct-020"></a></h2><p class="text-muted">CRAN release: 2025-07-21</p>
 <div class="section level3">
 <h3 id="new-ineqmat-features-0-2-0">New ineqmat features<a class="anchor" aria-label="anchor" href="#new-ineqmat-features-0-2-0"></a></h3>
-<ul><li>New <code><a href="../reference/make_black_ineqmat.html">make_black_ineqmat()</a></code> and <code><a href="../reference/make_black_ineqmat.html">make_gray_ineqmat()</a></code> allow new transposition-sensitive hyperplane arrangements to be studied; ineqmat parameter for other functions (e.g.  <code><a href="../reference/signvector.html">signvector()</a></code> now accepts “black” and “gray” as options.</li>
-<li>New <code><a href="../reference/make_offset_ineqmat.html">make_offset_ineqmat()</a></code> creates version of standard ineqmats (MCT, white, black, etc.) which have been translated to be centered on an arbitrary set.</li>
-<li>Creation functions for ineqmats (<code><a href="../reference/makeineqmat.html">makeineqmat()</a></code>, <code><a href="../reference/make_black_ineqmat.html">make_black_ineqmat()</a></code>, <code><a href="../reference/make_white_ineqmat.html">make_white_ineqmat()</a></code>, <code><a href="../reference/make_roth_ineqmat.html">make_roth_ineqmat()</a></code>) now return a consistent value (<code>integer(0)</code>) rather than various errors when <code>card</code> is small.</li>
-<li>New data set <code>roth_ineqmats.rda</code> with precomputed results from <code><a href="../reference/make_roth_ineqmat.html">make_roth_ineqmat()</a></code>; accessed with new <code><a href="../reference/make_roth_ineqmat.html">get_roth_ineqmat()</a></code>.</li>
-<li>New data sets for pastel and white arrangements (for cardinalities &lt;= 6) uploaded to <a href="https://github.com/satbq/modalcolortheory" class="external-link">modalcolortheory repository</a> and linked in the documentation for <code><a href="../reference/make_white_ineqmat.html">make_white_ineqmat()</a></code>.</li>
+<ul><li>New <code>make_black_ineqmat()</code> and <code>make_gray_ineqmat()</code> allow new transposition-sensitive hyperplane arrangements to be studied; ineqmat parameter for other functions (e.g.  <code><a href="../reference/signvector.html">signvector()</a></code> now accepts “black” and “gray” as options.</li>
+<li>New <code>make_offset_ineqmat()</code> creates version of standard ineqmats (MCT, white, black, etc.) which have been translated to be centered on an arbitrary set.</li>
+<li>Creation functions for ineqmats (<code>makeineqmat()</code>, <code>make_black_ineqmat()</code>, <code>make_white_ineqmat()</code>, <code>make_roth_ineqmat()</code>) now return a consistent value (<code>integer(0)</code>) rather than various errors when <code>card</code> is small.</li>
+<li>New data set <code>roth_ineqmats.rda</code> with precomputed results from <code>make_roth_ineqmat()</code>; accessed with new <code>get_roth_ineqmat()</code>.</li>
+<li>New data sets for pastel and white arrangements (for cardinalities &lt;= 6) uploaded to <a href="https://github.com/satbq/modalcolortheory" class="external-link">modalcolortheory repository</a> and linked in the documentation for <code>make_white_ineqmat()</code>.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="new-behaviors-for-quantization-functions-0-2-0">New behaviors for quantization functions<a class="anchor" aria-label="anchor" href="#new-behaviors-for-quantization-functions-0-2-0"></a></h3>

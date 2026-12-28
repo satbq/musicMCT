@@ -35,7 +35,7 @@ regularities in the second set, and regularities between them.
 
 ## See also
 
-[`make_anaglyph_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_ineqmat.md),
+[`make_anaglyph_arrangement()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_arrangement.md),
 [`svzero_fingerprint()`](https://satbq.github.io/musicMCT/reference/svzero_fingerprint.md)
 
 ## Examples

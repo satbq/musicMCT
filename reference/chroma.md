@@ -24,7 +24,7 @@ chromas are very relevant to functions such as
 The maximum number of distinct chromas that an n-note scale can have is
 simply the number of hyperplanes in the MCT hyperplane arrangement for
 n-note scales given by
-[`makeineqmat()`](https://satbq.github.io/musicMCT/reference/makeineqmat.md).
+[`makearrangement()`](https://satbq.github.io/musicMCT/reference/makearrangement.md).
 
 A g-chroma is a chroma formed from the difference of two intervals of
 generic size g in the scale. For instance, 1-chromas are the differences

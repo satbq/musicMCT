@@ -297,13 +297,15 @@ smaller than the skip \\\hat{3}\\-\\\hat{5}\\? And so on.
 
 How long before we have exhausted all the potential comparisons that we
 could make? Each comparison corresponds to a hyperplane in the geometry,
-and musicMCT offers a complete list of all the hyperplanes in a matrix
-called an `ineqmat` (for “inequality matrix”). The relevant matrix for
-four-note scales looks like this:
+and musicMCT offers a complete list of all the hyperplanes in a matrix.
+(In early versions of the package, such a matrix used to be called an
+`ineqmat`, short for “inequality matrix.” Now, such a matrix is called
+simply an `arrangement`.) The relevant matrix for four-note scales looks
+like this:
 
 ``` r
 
-getineqmat(4)
+getarrangement(4)
 #>      [,1] [,2] [,3] [,4] [,5]
 #> [1,]   -1    2   -1    0    0
 #> [2,]   -1    1    1   -1    0
@@ -337,7 +339,7 @@ These vectors are the same, so MCT considers the tetrachords to have the
 same scalar structure. For instance, both start with two identical steps
 (0-1-2 and 0-2-4) and then have a larger leap (2-7 and 4-8).
 
-For heptachords, the relevant `ineqmat` has 42 rows, so the space of
+For heptachords, the relevant `arrangement` has 42 rows, so the space of
 scale structures is considerably more complicated. Generally you
 wouldn’t learn a lot from trying to read sign vectors directly; musicMCT
 has more human-readable functions that will help you interpret them.
@@ -383,9 +385,9 @@ would have a lot of intervallic variety. If anything, it’s surprising
 that it repeats *any* intervals.
 
 We can learn what interval it does repeat by putting together the
-information from the sign vector with the `ineqmat` for heptachords. We
-could manually count which entry of the sign vector is a 0, but musicMCT
-also has a function for that:
+information from the sign vector with the `arrangement` for heptachords.
+We could manually count which entry of the sign vector is a 0, but
+musicMCT also has a function for that:
 
 ``` r
 
@@ -393,19 +395,19 @@ whichsvzeroes(overtone_scale)
 #> [1] 38
 ```
 
-We can now look at the row of the heptachordal `ineqmat` to see what
+We can now look at the row of the heptachordal `arrangement` to see what
 interval comparison it defines:
 
 ``` r
 
-getineqmat(7)[whichsvzeroes(overtone_scale),]
+getarrangement(7)[whichsvzeroes(overtone_scale),]
 #> [1] -1 -1  0  0  2  0  0 -1
 ```
 
 This tells us that the fourth above \\\hat{5}\\ equals the fourth below
 \\\hat{5}\\ in size. (See page 43 of “Modal Color Theory” for a
-discussion of how to read the rows of an `ineqmat` like this.) And, sure
-enough, this is true:
+discussion of how to read the rows of an `arrangement` like this.) And,
+sure enough, this is true:
 
 ``` r
 

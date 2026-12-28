@@ -1,4 +1,4 @@
-# Symmetries of Hyperplane Arrangements and ineqsym()
+# Symmetries of Hyperplane Arrangements and colorsym()
 
 ``` r
 
@@ -133,19 +133,13 @@ that, in R, scale degrees start from \\\hat{1}\\ rather than
 
 For a given \\n\\, the hyperplane arrangement \\\mathcal{M}\_n\\
 described by Definition 6 can be accessed in R via the function
-[`getineqmat()`](https://satbq.github.io/musicMCT/reference/makeineqmat.md).
-The “ineqmat” in the function’s name abbreviates the phrase
-**ineq**uality **mat**rix. The hyperplanes of \\\mathcal{M}\_n\\ are
-generally referred to as “inequalities” or `ineq`s in musicMCT because
-they are thought of as representing inequalities in the sizes of scalar
-intervals, as described on pp. 17–19 of “Modal Color Theory.”
-
+[`getarrangement()`](https://satbq.github.io/musicMCT/reference/makearrangement.md).
 For instance, the tetrachordal arrangement \\\mathcal{M}\_4\\ is defined
 by the following matrix:
 
 ``` r
 
-tetrachord_arrangement <- getineqmat(4)
+tetrachord_arrangement <- getarrangement(4)
 print(tetrachord_arrangement)
 #>      [,1] [,2] [,3] [,4] [,5]
 #> [1,]   -1    2   -1    0    0
@@ -223,19 +217,21 @@ signvector(c_major)[23]
 
 The symmetries of \\\mathcal{M}\_n\\ described in this section are
 realized by the function
-[`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md).
-The function’s name is an abbreviation of **ineq**uality-matrix
-**sym**metry.
+[`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md).
+The function’s name abbreviates the fact that it allows us to use the
+**sym**metries of the **color**ful arrangements (as opposed to other
+hyperplane arrangements like as the Rothenberg arrangements created by
+[`make_roth_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md)).
 
 For given \\a\\, \\b\\, and \\n\\, we can use
-[`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md) to
-realize the linear transformations defined in Definition 8. The value
+[`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md)
+to realize the linear transformations defined in Definition 8. The value
 \\n\\ is specified for
-[`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md) by
-the argument `card`, since it determines the **card**inality of the
+[`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md)
+by the argument `card`, since it determines the **card**inality of the
 scales to be considered. Given inputs for its arguments `a`, `b`, and
 `card`,
-[`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md)
+[`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md)
 will return the permutation matrix \\P\_{\pi}\\ corresponding to the
 linear transformation \\\Pi\\. For instance, here are the permutation
 matrices from Example 6:
@@ -243,7 +239,7 @@ matrices from Example 6:
 ``` r
 
 # P_theta:
-ineqsym(a=2, b=0, card=5)
+colorsym(a=2, b=0, card=5)
 #>      [,1] [,2] [,3] [,4] [,5]
 #> [1,]    1    0    0    0    0
 #> [2,]    0    0    0    1    0
@@ -252,7 +248,7 @@ ineqsym(a=2, b=0, card=5)
 #> [5,]    0    0    1    0    0
 
 # P_psi:
-ineqsym(a=2, b=1, card=5)
+colorsym(a=2, b=1, card=5)
 #>      [,1] [,2] [,3] [,4] [,5]
 #> [1,]    0    0    1    0    0
 #> [2,]    1    0    0    0    0
@@ -262,29 +258,29 @@ ineqsym(a=2, b=1, card=5)
 ```
 
 In general, we do not need to work directly with such matrices in R.
-[`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md) can
-also take a scale directly as an input, with the argument `set`,
+[`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md)
+can also take a scale directly as an input, with the argument `set`,
 returning the image of the scale under \\\Pi\\. For instance, here are
 the transformations of the pentatonic scale from Example 6:
 
 ``` r
 
 # Using the transformation Theta:
-ineqsym(set=blackkey_pentatonic, a=2, b=0)
+colorsym(set=blackkey_pentatonic, a=2, b=0)
 #> [1] 0.0 2.2 4.4 6.6 8.8
 
 # Using the transformation Psi:
-ineqsym(set=blackkey_pentatonic, a=2, b=1)
+colorsym(set=blackkey_pentatonic, a=2, b=1)
 #> [1] -0.8  2.4  4.6  6.8  9.0
 ```
 
 If arguments are not explicitly named,
-[`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md)
+[`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md)
 assumes that they are intended as `set`, `a`, and `b` in that order:
 
 ``` r
 
-image_of_blues <- ineqsym(blues, 5, 0)
+image_of_blues <- colorsym(blues, 5, 0)
 
 print(image_of_blues)
 #> [1]  0  2  3  6  9 11
@@ -297,10 +293,10 @@ of \\\sigma\_{5, 0}\\, an instance of set class 6-27.
 
 As suggested by Corollary 2 and its discussion, the linear
 transformations created by
-[`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md) are
-structure-preserving symmetries of \\\mathcal{M}\_n\\. This means that
-they preserve many properties of musical scales. One such property is
-given by the function
+[`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md)
+are structure-preserving symmetries of \\\mathcal{M}\_n\\. This means
+that they preserve many properties of musical scales. One such property
+is given by the function
 [`spectrumcount()`](https://satbq.github.io/musicMCT/reference/intervalspectrum.md),
 which determines how many distinct sizes each generic interval takes
 within a scale. For instance, a scale with “Myhill’s Property” has two
@@ -318,14 +314,14 @@ spectrumcount(c_major)
 The list of values returned by
 [`spectrumcount()`](https://satbq.github.io/musicMCT/reference/intervalspectrum.md)
 is preserved, up to reordering, by the action of
-[`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md). We
-can see this in the following examples:
+[`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md).
+We can see this in the following examples:
 
 ``` r
 
 spectrumcount(blackkey_pentatonic)
 #> [1] 2 2 2 2
-spectrumcount(ineqsym(blackkey_pentatonic, 2, 0))
+spectrumcount(colorsym(blackkey_pentatonic, 2, 0))
 #> [1] 2 2 2 2
 
 spectrumcount(blues)
@@ -342,7 +338,7 @@ melodic minor scale:
 ``` r
 
 melodic_minor <- c(0, 2, 3, 5, 7, 9, 11)
-melmin_image <- ineqsym(melodic_minor, 2, 0)
+melmin_image <- colorsym(melodic_minor, 2, 0)
 
 spectrumcount(melodic_minor)
 #> [1] 2 2 3 3 2 2
@@ -357,7 +353,7 @@ mostly 2 specific sizes for each generic interval, except in this case
 for its seconds (and sevenths), which come in 3 sizes.
 
 That
-[`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md)
+[`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md)
 preserves the values of
 [`spectrumcount()`](https://satbq.github.io/musicMCT/reference/intervalspectrum.md)
 is a consequence of the paper’s observation that the symmetries in
@@ -389,13 +385,13 @@ print(skip_subarrangement)
 
 Finally, at the end of \\\S 2\\, the operation of scalar involution is
 mentioned. This, too, can be realized by
-[`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md)
+[`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md)
 using the `involution` argument. For instance, the matrix \\-I_5\\ for
 involutions of pentachords can be gotten by:
 
 ``` r
 
-ineqsym(card=5, a=1, b=0, involution=TRUE)
+colorsym(card=5, a=1, b=0, involution=TRUE)
 #>      [,1] [,2] [,3] [,4] [,5]
 #> [1,]   -1    0    0    0    0
 #> [2,]    0   -1    0    0    0
@@ -408,7 +404,7 @@ Similarly, sets can be directly involuted:
 
 ``` r
 
-blues_involution <- ineqsym(blues, involution=TRUE)
+blues_involution <- colorsym(blues, involution=TRUE)
 print(blues_involution)
 #> [1]  0  1  3  6  9 10
 
@@ -441,7 +437,7 @@ between nodes when a directed path between the nodes can be composed
 from other arrows in the graph.
 
 We can demonstrate the brightness graphs, and their preservation under
-[`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md),
+[`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md),
 with the examples from Example 7:
 
 ``` r
@@ -537,9 +533,9 @@ images, from Example 5 above:
 
 iswellformed(blackkey_pentatonic)
 #> [1] TRUE
-iswellformed(ineqsym(set=blackkey_pentatonic, a=2, b=0))
+iswellformed(colorsym(set=blackkey_pentatonic, a=2, b=0))
 #> [1] TRUE
-iswellformed(ineqsym(set=blackkey_pentatonic, a=2, b=1))
+iswellformed(colorsym(set=blackkey_pentatonic, a=2, b=1))
 #> [1] TRUE
 ```
 
@@ -548,7 +544,7 @@ might find R’s “pipe” syntax (see `|>()`) convenient:
 
 ``` r
 
-blackkey_pentatonic |> ineqsym(a=2, b=0) |> iswellformed()
+blackkey_pentatonic |> colorsym(a=2, b=0) |> iswellformed()
 #> [1] TRUE
 ```
 
@@ -579,7 +575,7 @@ spectrumcount(just_diatonic)
 
 As \\\S 3.2\\ shows, the values of `iswellformed(set)` and
 `isgwf(set) && howfree(set)==2` are preserved under
-[`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md).
+[`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md).
 
 Example 8 demonstrates that two PWF scales need not have isomorphic
 brightness graphs:
@@ -659,7 +655,7 @@ The main premise of \\\S 3\\ is that orbits under \\\mathcal{P}\_n\\ are
 meaningful equivalence classes of scale structure. It is nice,
 therefore, to be able to do computations on the full orbit of an scale
 under
-[`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md).
+[`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md).
 This is given by the function
 [`scale_palette()`](https://satbq.github.io/musicMCT/reference/scale_palette.md),
 whose name draws on the metaphorical conceit that each scale structure
@@ -786,7 +782,7 @@ coord_to_edo(golomb_scale) |> round(digits=3)
 #> [1]  0.0 -1.6 -1.6  0.0 -0.8
 golomb_scale
 #> [1] 0.0 0.8 3.2 7.2 8.8
-ineqsym(golomb_scale, a=4, b=3) |> round(digits=3)
+colorsym(golomb_scale, a=4, b=3) |> round(digits=3)
 #> [1] 0.0 0.8 3.2 7.2 8.8
 
 # This computation could also be done in 15-tone equal temperament,
@@ -794,7 +790,7 @@ ineqsym(golomb_scale, a=4, b=3) |> round(digits=3)
 
 coord_to_edo(golomb_ruler, edo=15)
 #> [1]  0 -2 -2  0 -1
-ineqsym(golomb_ruler, a=4, b=3, edo=15)
+colorsym(golomb_ruler, a=4, b=3, edo=15)
 #> [1]  0  1  4  9 11
 ```
 
@@ -805,7 +801,7 @@ of the linear map. R makes this easy. We will call the matrix
 
 ``` r
 
-P <- ineqsym(card=5, a=4, b=3)
+P <- colorsym(card=5, a=4, b=3)
 print(P)
 #>      [,1] [,2] [,3] [,4] [,5]
 #> [1,]    0    0    0    1    0
@@ -849,7 +845,7 @@ print(eigenscale)
 print(eigenscale_involution)
 #> [1] -1.0  3.4  3.8  8.2  9.6
 
-ineqsym(eigenscale, a=4, b=3)
+colorsym(eigenscale, a=4, b=3)
 #> [1] -1.0  3.4  3.8  8.2  9.6
 ```
 
@@ -877,7 +873,7 @@ Example 10:
 
 dorian <- c(0, 2, 3, 5, 7, 9, 10)
 
-sigma_6_0 <- ineqsym(card=7, a=6, b=0)
+sigma_6_0 <- colorsym(card=7, a=6, b=0)
 inversion <- -1 * sigma_6_0
 
 inversion %*% coord_to_edo(dorian) |> coord_from_edo() |> t() |> as.numeric()
@@ -903,14 +899,15 @@ and
 [`coord_from_edo()`](https://satbq.github.io/musicMCT/reference/coord_to_edo.md)
 to switch between coordinate systems. Another option, which avoids
 changing coordinates, is to use
-[`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md) and
+[`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md)
+and
 [`saturate()`](https://satbq.github.io/musicMCT/reference/saturate.md)
 directly on a set. For instance, we can invert the `blues` scale (which
 is not inversionally symmetrical) as follows:
 
 ``` r
 
-inverted_blues <- ineqsym(blues, a=5, b=0) |> saturate(r=-1)
+inverted_blues <- colorsym(blues, a=5, b=0) |> saturate(r=-1)
 print(inverted_blues)
 #> [1] 0 2 5 6 7 9
 
@@ -947,7 +944,7 @@ example is the “forza del destino” tetrachord \\(0, 2, 3, 7)\\:
 ``` r
 
 forza <- c(0, 2, 3, 7)
-destino <- ineqsym(forza, a=1, b=2, involution=TRUE)
+destino <- colorsym(forza, a=1, b=2, involution=TRUE)
 ```
 
 The symmetry applied above sets \\a=1\\, which does not permute generic
@@ -972,7 +969,7 @@ involution:
 
 ``` r
 
-ineqsym(forza, a=3, b=0, involution=FALSE)
+colorsym(forza, a=3, b=0, involution=FALSE)
 #> [1] 0 1 3 8
 tni(forza, 3)
 #> [1] 0 1 3 8
@@ -1047,7 +1044,7 @@ scale_palette(schbeg) # Only 12 entries
 
 isym(schbeg) # Not inversionally symmetrical
 #> [1] FALSE
-ineqsym(schbeg, a=5, b=0) # Is symmetrical under this transformation
+colorsym(schbeg, a=5, b=0) # Is symmetrical under this transformation
 #> [1] 0 1 2 5 6 9
 ```
 
@@ -1085,7 +1082,7 @@ fortenum(set)
 (set * 7) %% 12 |> fortenum()
 #> [1] "4-19"
 
-set_image <- ineqsym(set, a=3, b=0)
+set_image <- colorsym(set, a=3, b=0)
 print(set_image)
 #> [1] 0 2 4 7
 fortenum(set_image)
@@ -1110,7 +1107,7 @@ we could call the linear transformation induced by \\\sigma\_{5, 0}\\:
 
 ``` r
 
-adjusted_chromatic_scale <- ineqsym(just_chromatic_scale, a=5, b=0)
+adjusted_chromatic_scale <- colorsym(just_chromatic_scale, a=5, b=0)
 print(adjusted_chromatic_scale)
 #>  [1]  0.000000  0.980450  2.175963  3.156413  4.136863  5.117313  5.902237
 #>  [8]  6.882687  7.863137  8.843587 10.039100 11.019550

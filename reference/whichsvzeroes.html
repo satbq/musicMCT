@@ -18,7 +18,7 @@ musicMCT offers two convenience functions that return pertinent information
 from signvector(). countsvzeroes returns this count of the number
 of sign-vector zeroes, while whichsvzeroes gives a list of
 the specific hyperplanes the scale lines on (numbered according to their
-position on the given ineqmat). The specific information in whichsvzeroes
+position on the given arrangement). The specific information in whichsvzeroes
 can be useful because it determines the &quot;flat&quot; of the hyperplane arrangement
 that the scale lies on, which is a more general kind of scalar structure
 than color (as determined by the entire sign vector)."><meta property="og:description" content="As &quot;Modal Color Theory&quot; (p. 26) describes, one useful measure of a scale's
@@ -34,7 +34,7 @@ musicMCT offers two convenience functions that return pertinent information
 from signvector(). countsvzeroes returns this count of the number
 of sign-vector zeroes, while whichsvzeroes gives a list of
 the specific hyperplanes the scale lines on (numbered according to their
-position on the given ineqmat). The specific information in whichsvzeroes
+position on the given arrangement). The specific information in whichsvzeroes
 can be useful because it determines the &quot;flat&quot; of the hyperplane arrangement
 that the scale lies on, which is a more general kind of scalar structure
 than color (as determined by the entire sign vector)."><meta property="og:image" content="https://satbq.github.io/musicMCT/logo.png"></head><body>
@@ -58,7 +58,7 @@ than color (as determined by the entire sign vector)."><meta property="og:image"
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/duality.html">Chord-Voice Leading Duality</a></li>
-    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and ineqsym()</a></li>
+    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and colorsym()</a></li>
     <li><a class="dropdown-item" href="../articles/note_brightness.html">Bright notes, dark scales, and musicMCT</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing_higher_dimensions.html">Visualizing Higher Dimensions</a></li>
   </ul></li>
@@ -92,7 +92,7 @@ a given cardinality.</p>
 from <code><a href="signvector.html">signvector()</a></code>. <code>countsvzeroes</code> returns this <strong>count</strong> of the number
 of <strong>s</strong>ign-<strong>v</strong>ector <strong>zeroes</strong>, while <code>whichsvzeroes</code> gives a list of
 the specific hyperplanes the scale lines on (numbered according to their
-position on the given <code>ineqmat</code>). The specific information in <code>whichsvzeroes</code>
+position on the given <code>arrangement</code>). The specific information in <code>whichsvzeroes</code>
 can be useful because it determines the "flat" of the hyperplane arrangement
 that the scale lies on, which is a more general kind of scalar structure
 than color (as determined by the entire sign vector).</p>
@@ -100,9 +100,9 @@ than color (as determined by the entire sign vector).</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">whichsvzeroes</span><span class="op">(</span><span class="va">set</span>, ineqmat <span class="op">=</span> <span class="cn">NULL</span>, edo <span class="op">=</span> <span class="fl">12</span>, rounder <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">whichsvzeroes</span><span class="op">(</span><span class="va">set</span>, arrangement <span class="op">=</span> <span class="cn">NULL</span>, edo <span class="op">=</span> <span class="fl">12</span>, rounder <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">countsvzeroes</span><span class="op">(</span><span class="va">set</span>, ineqmat <span class="op">=</span> <span class="cn">NULL</span>, edo <span class="op">=</span> <span class="fl">12</span>, rounder <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">countsvzeroes</span><span class="op">(</span><span class="va">set</span>, arrangement <span class="op">=</span> <span class="cn">NULL</span>, edo <span class="op">=</span> <span class="fl">12</span>, rounder <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -113,16 +113,16 @@ than color (as determined by the entire sign vector).</p>
 <dd><p>Numeric vector of pitch-classes in the set</p></dd>
 
 
-<dt id="arg-ineqmat">ineqmat<a class="anchor" aria-label="anchor" href="#arg-ineqmat"></a></dt>
+<dt id="arg-arrangement">arrangement<a class="anchor" aria-label="anchor" href="#arg-arrangement"></a></dt>
 <dd><p>Specifies which hyperplane arrangement to consider. By default (or by
 explicitly entering "mct") it supplies the standard "Modal Color Theory" arrangements
-of <code><a href="makeineqmat.html">getineqmat()</a></code>, but can be set to strings "white," "black", "gray", "roth", "infrared",
+of <code><a href="makearrangement.html">getarrangement()</a></code>, but can be set to strings "white," "black", "gray", "roth", "infrared",
 "pastel", "rosy", "infrared", "ultraviolet," or "anaglyph",
-giving the <code>ineqmat</code>s of <code><a href="make_white_ineqmat.html">make_white_ineqmat()</a></code>,
-<code><a href="make_black_ineqmat.html">make_black_ineqmat()</a></code>, <code><a href="make_black_ineqmat.html">make_gray_ineqmat()</a></code>, <code><a href="make_roth_ineqmat.html">make_roth_ineqmat()</a></code>,
-<code><a href="make_infrared_ineqmat.html">make_infrared_ineqmat()</a></code>, <code><a href="make_white_ineqmat.html">make_pastel_ineqmat()</a></code>, <code><a href="make_roth_ineqmat.html">make_rosy_ineqmat()</a></code>,
-<code><a href="make_infrared_ineqmat.html">make_infrared_ineqmat()</a></code>, <code><a href="make_ultraviolet_ineqmat.html">make_ultraviolet_ineqmat()</a></code>,
-or <code><a href="make_anaglyph_ineqmat.html">make_anaglyph_ineqmat()</a></code>. For other
+giving the <code>arrangement</code>s of <code><a href="make_white_arrangement.html">make_white_arrangement()</a></code>,
+<code><a href="make_black_arrangement.html">make_black_arrangement()</a></code>, <code><a href="make_black_arrangement.html">make_gray_arrangement()</a></code>, <code><a href="make_roth_arrangement.html">make_roth_arrangement()</a></code>,
+<code><a href="make_infrared_arrangement.html">make_infrared_arrangement()</a></code>, <code><a href="make_white_arrangement.html">make_pastel_arrangement()</a></code>, <code><a href="make_roth_arrangement.html">make_rosy_arrangement()</a></code>,
+<code><a href="make_infrared_arrangement.html">make_infrared_arrangement()</a></code>, <code><a href="make_ultraviolet_arrangement.html">make_ultraviolet_arrangement()</a></code>,
+or <code><a href="make_anaglyph_arrangement.html">make_anaglyph_arrangement()</a></code>. For other
 arrangements, this parameter accepts explicit matrices.</p></dd>
 
 

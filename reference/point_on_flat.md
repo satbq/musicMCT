@@ -1,52 +1,52 @@
 # Generate one point on arbitrary combination of hyperplanes
 
-Given a hyperplane arrangement (specified by `ineqmat`) and a subset of
-those hyperplanes (specified numerically as the `rows` of `ineqmat`),
-determine some point that lies on the intersection of those hyperplanes.
-If the chosen hyperplanes do not all intersect in at least one point,
-returns `NA`s and throws a warning. This function exists mostly for the
-sake of calculations about a hyperplane arrangement itself, not for
-musical applications: its results are often not very scale-like (e.g.,
-they often fail
+Given a hyperplane arrangement (specified by `arrangement`) and a subset
+of those hyperplanes (specified numerically as the `rows` of
+`arrangement`), determine some point that lies on the intersection of
+those hyperplanes. If the chosen hyperplanes do not all intersect in at
+least one point, returns `NA`s and throws a warning. This function
+exists mostly for the sake of calculations about a hyperplane
+arrangement itself, not for musical applications: its results are often
+not very scale-like (e.g., they often fail
 [`optc_test()`](https://satbq.github.io/musicMCT/reference/optc_test.md)).
 
 ## Usage
 
 ``` r
-point_on_flat(rows, card, ineqmat = NULL, edo = 12, rounder = 10)
+point_on_flat(rows, card, arrangement = NULL, edo = 12, rounder = 10)
 ```
 
 ## Arguments
 
 - rows:
 
-  Integer vector: which rows of `ineqmat` should be taken as hyperplanes
-  defining the target flat?
+  Integer vector: which rows of `arrangement` should be taken as
+  hyperplanes defining the target flat?
 
 - card:
 
   Integer: the number of notes in your desired scale.
 
-- ineqmat:
+- arrangement:
 
   Specifies which hyperplane arrangement to consider. By default (or by
   explicitly entering "mct") it supplies the standard "Modal Color
   Theory" arrangements of
-  [`getineqmat()`](https://satbq.github.io/musicMCT/reference/makeineqmat.md),
+  [`getarrangement()`](https://satbq.github.io/musicMCT/reference/makearrangement.md),
   but can be set to strings "white," "black", "gray", "roth",
   "infrared", "pastel", "rosy", "infrared", "ultraviolet," or
-  "anaglyph", giving the `ineqmat`s of
-  [`make_white_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_black_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_gray_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_roth_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_pastel_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_rosy_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_ultraviolet_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_ineqmat.md),
+  "anaglyph", giving the `arrangement`s of
+  [`make_white_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_black_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_gray_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_roth_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_pastel_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_rosy_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_ultraviolet_arrangement()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_arrangement.md),
   or
-  [`make_anaglyph_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_ineqmat.md).
+  [`make_anaglyph_arrangement()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_arrangement.md).
   For other arrangements, this parameter accepts explicit matrices.
 
 - edo:
@@ -90,13 +90,13 @@ signvector(generated_point)
 #>  [1]  1  1  1  1  0 -1  1  0 -1  0  1  1 -1 -1 -1
 
 # Works for other hyperplane arrangements:
-point_on_flat(c(2, 3, 6), card=3, ineqmat="roth")
+point_on_flat(c(2, 3, 6), card=3, arrangement="roth")
 #> [1] -6 -6  0
-point_on_flat(c(2, 4), card=4, ineqmat="black")
+point_on_flat(c(2, 4), card=4, arrangement="black")
 #> [1] 0.7725215 3.0000000 0.8746007 9.0000000
 
 # Not all combinations of hyperplanes admit a solution:
-try(point_on_flat(c(1, 2, 3), card=3, ineqmat="roth"))
+try(point_on_flat(c(1, 2, 3), card=3, arrangement="roth"))
 #> Warning: Intersection of specified hyperplanes is empty.
 #> [1] NA NA NA
 ```

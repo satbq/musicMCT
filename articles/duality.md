@@ -64,13 +64,13 @@ arrangement was used to compute the sign vectors. Musically, this is
 equivalent to knowing what specific questions we asked about the voice
 leadings. The default hyperplane arrangement, for voice leadings, is
 what I call the “infrared” hyperplane arrangement (see
-[`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md)).
+[`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md)).
 We can get information about the specific hyperplanes where \\\alpha\\
 and \\\beta\\ differ with the following.
 
 ``` r
 
-tetrachord_arrangement <- make_infrared_ineqmat(4)
+tetrachord_arrangement <- make_infrared_arrangement(4)
 tetrachord_arrangement[c(3, 7, 17), ]
 #>           [,1]      [,2]     [,3] [,4] [,5]
 #> [1,]  0.000000 -1.000000 2.000000   -1    0
@@ -125,33 +125,33 @@ described by questions of type (2). If you only want to know about the
 two-voice contrapuntal motions of (1), these are described by what I
 call the “white” hyperplane arrangement. The white arrangements
 themselves are created by the function
-[`make_white_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
+[`make_white_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
 but they can be specified in calls to other functions directly. For
 instance, we can compute the sign vectors for \\\alpha\\ and \\\beta\\
 using *only* the white hyperplanes as follows:
 
 ``` r
 
-vl_signvector(alpha, ineqmat="white")
+vl_signvector(alpha, arrangement="white")
 #> [1] -1  0  1  1  1  1
-vl_signvector(beta, ineqmat="white")
+vl_signvector(beta, arrangement="white")
 #> [1] -1  1  1  1  1  1
 ```
 
 The parameter in musicMCT functions that specifies which hyperplane
-arrangement to use is the `ineqmat` parameter as in the code block
+arrangement to use is the `arrangement` parameter as in the code block
 above.
 
 Instead of asking about relative motions as in the white arrangements,
 you might simply want to know whether each voice moves up or down. Those
 properties are capture by the “black” arrangements
-([`make_black_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md)):
+([`make_black_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md)):
 
 ``` r
 
-vl_signvector(alpha, ineqmat="black")
+vl_signvector(alpha, arrangement="black")
 #> [1] -1 -1 -1  1
-vl_signvector(beta, ineqmat="black")
+vl_signvector(beta, arrangement="black")
 #> [1] -1 -1  1  1
 ```
 
@@ -171,9 +171,9 @@ in opposite directions by the same amount. Let’s look at \\\alpha\\ and
 
 ``` r
 
-vl_signvector(alpha, ineqmat="ultraviolet")
+vl_signvector(alpha, arrangement="ultraviolet")
 #> [1] -1 -1  1 -1  0  1
-vl_signvector(beta, ineqmat="ultraviolet")
+vl_signvector(beta, arrangement="ultraviolet")
 #> [1] -1  0  1 -1  1  1
 ```
 
@@ -193,9 +193,9 @@ and white arrangements is called the gray arrangement:
 
 ``` r
 
-vl_signvector(alpha, ineqmat="gray")
+vl_signvector(alpha, arrangement="gray")
 #>  [1] -1  0  1  1  1  1 -1 -1 -1  1
-vl_signvector(beta, ineqmat="gray")
+vl_signvector(beta, arrangement="gray")
 #>  [1] -1  1  1  1  1  1 -1 -1  1  1
 ```
 
@@ -207,21 +207,21 @@ time:
 
 ``` r
 
-tetrachord_infrared <- make_infrared_ineqmat(4)
-tetrachord_ultraviolet <- make_ultraviolet_ineqmat(4)
+tetrachord_infrared <- make_infrared_arrangement(4)
+tetrachord_ultraviolet <- make_ultraviolet_arrangement(4)
 ir_uv_spectrum <- rbind(tetrachord_infrared, tetrachord_ultraviolet)
 
-vl_signvector(alpha, ineqmat=ir_uv_spectrum)
+vl_signvector(alpha, arrangement=ir_uv_spectrum)
 #>  [1] -1 -1 -1  1  1  1  0  1 -1  1  1  1 -1  1  1  1 -1  1  1  1  1 -1 -1  1 -1
 #> [26]  0  1
-vl_signvector(beta, ineqmat=ir_uv_spectrum)
+vl_signvector(beta, arrangement=ir_uv_spectrum)
 #>  [1] -1 -1  0  1  1  1  1  1 -1  1  1  1 -1  1  1  1  1  1  1  1  1 -1  0  1 -1
 #> [26]  1  1
 ```
 
 Notice that, in this case where I have defined a hyperplane arrangement
-manually with a matrix, the `ineqmat` parameter takes a variable name
-without quotation marks (`ir_uv_spectrum`) unlike in the earlier
+manually with a matrix, the `arrangement` parameter takes a variable
+name without quotation marks (`ir_uv_spectrum`) unlike in the earlier
 examples, which named a general category of arrangements (such as
 `"white"` or `"black"`) as a string in quotation marks.
 
@@ -273,9 +273,9 @@ right coordinate system:
 
 ``` r
 
-howfree(beta, ineqmat="infrared")
+howfree(beta, arrangement="infrared")
 #> [1] 1
-howfree(coord_from_edo(beta), ineqmat="infrared")
+howfree(coord_from_edo(beta), arrangement="infrared")
 #> [1] 2
 ```
 

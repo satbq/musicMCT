@@ -14,7 +14,7 @@ perfect fifth. See "Modal Color Theory," pp. 26-27, for more discussion.
 ## Usage
 
 ``` r
-howfree(set, ineqmat = NULL, edo = 12, rounder = 10)
+howfree(set, arrangement = NULL, edo = 12, rounder = 10)
 ```
 
 ## Arguments
@@ -23,26 +23,26 @@ howfree(set, ineqmat = NULL, edo = 12, rounder = 10)
 
   Numeric vector of pitch-classes in the set
 
-- ineqmat:
+- arrangement:
 
   Specifies which hyperplane arrangement to consider. By default (or by
   explicitly entering "mct") it supplies the standard "Modal Color
   Theory" arrangements of
-  [`getineqmat()`](https://satbq.github.io/musicMCT/reference/makeineqmat.md),
+  [`getarrangement()`](https://satbq.github.io/musicMCT/reference/makearrangement.md),
   but can be set to strings "white," "black", "gray", "roth",
   "infrared", "pastel", "rosy", "infrared", "ultraviolet," or
-  "anaglyph", giving the `ineqmat`s of
-  [`make_white_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_black_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_gray_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_roth_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_pastel_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_rosy_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_ultraviolet_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_ineqmat.md),
+  "anaglyph", giving the `arrangement`s of
+  [`make_white_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_black_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_gray_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_roth_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_pastel_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_rosy_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_ultraviolet_arrangement()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_arrangement.md),
   or
-  [`make_anaglyph_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_ineqmat.md).
+  [`make_anaglyph_arrangement()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_arrangement.md).
   For other arrangements, this parameter accepts explicit matrices.
 
 - edo:
@@ -64,18 +64,18 @@ The returned value is "essentialized," i.e. calculated by factoring out
 degrees of freedom that are universal to the given hyperplane
 arrangement. For instance, the set `(0, 4, 8)` has absolutely no room
 for variation in the black arrangement, as none of its pitches can move
-at all. Unsurprisingly, `howfree(c(0, 4, 8), ineqmat="black")` returns
-`0`. But if we use the modal color theory arrangement, i.e.
-`howfree(c(0, 4, 8), ineqmat="mct")`, the result is still `0` even
+at all. Unsurprisingly, `howfree(c(0, 4, 8), arrangement="black")`
+returns `0`. But if we use the modal color theory arrangement, i.e.
+`howfree(c(0, 4, 8), arrangement="mct")`, the result is still `0` even
 though for this arrangement we could transpose the augmented triad to
 start on any pitch without altering its scalar structure. For the MCT
 arrangement, chromatic transposition offers a degree of freedom that is
 essentially invisible to the arrangement, so `howfree()` doesn't report
 it in the value it returns for that arrangement. Similarly, the anaglyph
 arrangements (see
-[`make_anaglyph_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_ineqmat.md))
+[`make_anaglyph_arrangement()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_arrangement.md))
 factor out transposition of each set individually, so
-`howfree(..., inemqat="anaglyph")` ignores two degrees of freedom.
+`howfree(..., arrangement="anaglyph")` ignores two degrees of freedom.
 
 ## Examples
 
@@ -92,11 +92,11 @@ howfree(just_diatonic)
 
 howfree(c(0, 4, 7))
 #> [1] 2
-howfree(c(0, 4, 7), ineqmat="white")
+howfree(c(0, 4, 7), arrangement="white")
 #> [1] 1
 
-howfree(c(0, 2, 6), ineqmat="mct")
+howfree(c(0, 2, 6), arrangement="mct")
 #> [1] 2
-howfree(c(0, 2, 6), ineqmat="roth")
+howfree(c(0, 2, 6), arrangement="roth")
 #> [1] 1
 ```

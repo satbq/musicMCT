@@ -13,15 +13,15 @@ with identical sign vectors belong to the same "color".
 `vl_signvector()` is a convenience wrapper that computes the sign vector
 of a voice leading rather than a set. It applies
 [`coord_from_edo()`](https://satbq.github.io/musicMCT/reference/coord_to_edo.md)
-to its first argument and defaults to "infrared" for its `ineqmat`
+to its first argument and defaults to "infrared" for its `arrangement`
 argument.
 
 ## Usage
 
 ``` r
-signvector(set, ineqmat = NULL, edo = 12, rounder = 10)
+signvector(set, arrangement = NULL, edo = 12, rounder = 10)
 
-vl_signvector(vl, ineqmat = "infrared", edo = 12, rounder = 10)
+vl_signvector(vl, arrangement = "infrared", edo = 12, rounder = 10)
 ```
 
 ## Arguments
@@ -30,26 +30,26 @@ vl_signvector(vl, ineqmat = "infrared", edo = 12, rounder = 10)
 
   Numeric vector of pitch-classes in the set
 
-- ineqmat:
+- arrangement:
 
   Specifies which hyperplane arrangement to consider. By default (or by
   explicitly entering "mct") it supplies the standard "Modal Color
   Theory" arrangements of
-  [`getineqmat()`](https://satbq.github.io/musicMCT/reference/makeineqmat.md),
+  [`getarrangement()`](https://satbq.github.io/musicMCT/reference/makearrangement.md),
   but can be set to strings "white," "black", "gray", "roth",
   "infrared", "pastel", "rosy", "infrared", "ultraviolet," or
-  "anaglyph", giving the `ineqmat`s of
-  [`make_white_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_black_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_gray_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_roth_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_pastel_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_rosy_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_ultraviolet_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_ineqmat.md),
+  "anaglyph", giving the `arrangement`s of
+  [`make_white_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_black_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_gray_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_roth_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_pastel_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_rosy_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_ultraviolet_arrangement()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_arrangement.md),
   or
-  [`make_anaglyph_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_ineqmat.md).
+  [`make_anaglyph_arrangement()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_arrangement.md).
   For other arrangements, this parameter accepts explicit matrices.
 
 - edo:
@@ -73,7 +73,7 @@ vl_signvector(vl, ineqmat = "infrared", edo = 12, rounder = 10)
 ## Value
 
 A vector whose entries are `0`, `-1`, or `1`. Length of vector equals
-the number of hyperplanes in `ineqmat`.
+the number of hyperplanes in `arrangement`.
 
 ## Examples
 
@@ -98,6 +98,6 @@ tristan_vl <- v7_of_a - tristan_chord
 vl_signvector(tristan_vl)
 #>  [1] -1 -1 -1  1  1  1  0  1 -1  1  1  1 -1  1  1  1 -1  1  1  1  1
 # which is identical to
-signvector(coord_from_edo(tristan_vl), ineqmat="infrared")
+signvector(coord_from_edo(tristan_vl), arrangement="infrared")
 #>  [1] -1 -1 -1  1  1  1  0  1 -1  1  1  1 -1  1  1  1 -1  1  1  1  1
 ```

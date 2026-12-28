@@ -6,7 +6,7 @@
     }
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Create a scale from a sign vector — set_from_signvector"><meta name="description" content="This function attempts to take in a sign vector (and associated cardinality
-and ineqmat) and create a scale whose sign vector matches the input.
+and arrangement) and create a scale whose sign vector matches the input.
 This is not always possible because not all sign vectors correspond to
 colors that actually exist (just like there is no Fortean set class with
 the interval-class vector &amp;lt;1 1 0 1 0 0&amp;gt;). The function will do its best
@@ -14,7 +14,7 @@ but may eventually time out, using a similar process as quantize_color().
 You can increase the search time by increasing nmax, but in some cases
 you could search forever and still find nothing. I don't advise trying to
 use this function on many sign vectors at the same time."><meta property="og:description" content="This function attempts to take in a sign vector (and associated cardinality
-and ineqmat) and create a scale whose sign vector matches the input.
+and arrangement) and create a scale whose sign vector matches the input.
 This is not always possible because not all sign vectors correspond to
 colors that actually exist (just like there is no Fortean set class with
 the interval-class vector &amp;lt;1 1 0 1 0 0&amp;gt;). The function will do its best
@@ -42,7 +42,7 @@ use this function on many sign vectors at the same time."><meta property="og:ima
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/duality.html">Chord-Voice Leading Duality</a></li>
-    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and ineqsym()</a></li>
+    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and colorsym()</a></li>
     <li><a class="dropdown-item" href="../articles/note_brightness.html">Bright notes, dark scales, and musicMCT</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing_higher_dimensions.html">Visualizing Higher Dimensions</a></li>
   </ul></li>
@@ -64,7 +64,7 @@ use this function on many sign vectors at the same time."><meta property="og:ima
 
     <div class="ref-description section level2">
     <p>This function attempts to take in a sign vector (and associated cardinality
-and <code>ineqmat</code>) and create a scale whose sign vector matches the input.
+and <code>arrangement</code>) and create a scale whose sign vector matches the input.
 This is not always possible because not all sign vectors correspond to
 colors that actually exist (just like there is no Fortean set class with
 the interval-class vector <code>&lt;1 1 0 1 0 0&gt;</code>). The function will do its best
@@ -81,7 +81,7 @@ use this function on many sign vectors at the same time.</p>
 <span>  <span class="va">card</span>,</span>
 <span>  nmax <span class="op">=</span> <span class="fl">12</span>,</span>
 <span>  reconvert <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  ineqmat <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  arrangement <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  target_edo <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  edo <span class="op">=</span> <span class="fl">12</span>,</span>
 <span>  rounder <span class="op">=</span> <span class="fl">10</span></span>
@@ -112,16 +112,16 @@ if small chromatic universes don't produce a result. Defaults to <code>12</code>
 <dd><p>Boolean. Should the scale be converted to the input edo? Defaults to <code>FALSE</code>.</p></dd>
 
 
-<dt id="arg-ineqmat">ineqmat<a class="anchor" aria-label="anchor" href="#arg-ineqmat"></a></dt>
+<dt id="arg-arrangement">arrangement<a class="anchor" aria-label="anchor" href="#arg-arrangement"></a></dt>
 <dd><p>Specifies which hyperplane arrangement to consider. By default (or by
 explicitly entering "mct") it supplies the standard "Modal Color Theory" arrangements
-of <code><a href="makeineqmat.html">getineqmat()</a></code>, but can be set to strings "white," "black", "gray", "roth", "infrared",
+of <code><a href="makearrangement.html">getarrangement()</a></code>, but can be set to strings "white," "black", "gray", "roth", "infrared",
 "pastel", "rosy", "infrared", "ultraviolet," or "anaglyph",
-giving the <code>ineqmat</code>s of <code><a href="make_white_ineqmat.html">make_white_ineqmat()</a></code>,
-<code><a href="make_black_ineqmat.html">make_black_ineqmat()</a></code>, <code><a href="make_black_ineqmat.html">make_gray_ineqmat()</a></code>, <code><a href="make_roth_ineqmat.html">make_roth_ineqmat()</a></code>,
-<code><a href="make_infrared_ineqmat.html">make_infrared_ineqmat()</a></code>, <code><a href="make_white_ineqmat.html">make_pastel_ineqmat()</a></code>, <code><a href="make_roth_ineqmat.html">make_rosy_ineqmat()</a></code>,
-<code><a href="make_infrared_ineqmat.html">make_infrared_ineqmat()</a></code>, <code><a href="make_ultraviolet_ineqmat.html">make_ultraviolet_ineqmat()</a></code>,
-or <code><a href="make_anaglyph_ineqmat.html">make_anaglyph_ineqmat()</a></code>. For other
+giving the <code>arrangement</code>s of <code><a href="make_white_arrangement.html">make_white_arrangement()</a></code>,
+<code><a href="make_black_arrangement.html">make_black_arrangement()</a></code>, <code><a href="make_black_arrangement.html">make_gray_arrangement()</a></code>, <code><a href="make_roth_arrangement.html">make_roth_arrangement()</a></code>,
+<code><a href="make_infrared_arrangement.html">make_infrared_arrangement()</a></code>, <code><a href="make_white_arrangement.html">make_pastel_arrangement()</a></code>, <code><a href="make_roth_arrangement.html">make_rosy_arrangement()</a></code>,
+<code><a href="make_infrared_arrangement.html">make_infrared_arrangement()</a></code>, <code><a href="make_ultraviolet_arrangement.html">make_ultraviolet_arrangement()</a></code>,
+or <code><a href="make_anaglyph_arrangement.html">make_anaglyph_arrangement()</a></code>. For other
 arrangements, this parameter accepts explicit matrices.</p></dd>
 
 

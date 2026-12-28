@@ -2,10 +2,10 @@
 
 Given an input scale, return a "palette" of related scalar colors. All
 the returned scales are the image of the input under some
-[`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md).
+[`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md).
 The symmetry group used to define the orbit comprises the symmetries of
 the MCT arrangements given by
-[`makeineqmat()`](https://satbq.github.io/musicMCT/reference/makeineqmat.md).
+[`makearrangement()`](https://satbq.github.io/musicMCT/reference/makearrangement.md).
 Although `scale_palette()` gives the option of finding palettes with
 respect to other hyperplane arrangements, note that they may not all
 have the same underlying symmetries. It may not be the case that all
@@ -18,7 +18,7 @@ arbitrary arrangement.
 scale_palette(
   set,
   include_involution = TRUE,
-  ineqmat = NULL,
+  arrangement = NULL,
   edo = 12,
   rounder = 10
 )
@@ -35,26 +35,26 @@ scale_palette(
   Should involutional symmetry be included in the applied transformation
   group? Defaults to `TRUE`.
 
-- ineqmat:
+- arrangement:
 
   Specifies which hyperplane arrangement to consider. By default (or by
   explicitly entering "mct") it supplies the standard "Modal Color
   Theory" arrangements of
-  [`getineqmat()`](https://satbq.github.io/musicMCT/reference/makeineqmat.md),
+  [`getarrangement()`](https://satbq.github.io/musicMCT/reference/makearrangement.md),
   but can be set to strings "white," "black", "gray", "roth",
   "infrared", "pastel", "rosy", "infrared", "ultraviolet," or
-  "anaglyph", giving the `ineqmat`s of
-  [`make_white_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_black_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_gray_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md),
-  [`make_roth_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_pastel_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md),
-  [`make_rosy_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md),
-  [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md),
-  [`make_ultraviolet_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_ineqmat.md),
+  "anaglyph", giving the `arrangement`s of
+  [`make_white_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_black_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_gray_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md),
+  [`make_roth_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_pastel_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md),
+  [`make_rosy_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md),
+  [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md),
+  [`make_ultraviolet_arrangement()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_arrangement.md),
   or
-  [`make_anaglyph_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_ineqmat.md).
+  [`make_anaglyph_arrangement()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_arrangement.md).
   For other arrangements, this parameter accepts explicit matrices.
 
 - edo:
@@ -102,7 +102,7 @@ table(apply(dia_palette, 2, iswellformed))
 # The Rothenberg arrangements do not have the same symmetries as the MCT arrangements,
 # so Rothenberg properties are not preserved in a palette:
 proper_trichord <- c(0, 5, 6)
-roth_palette <- suppressWarnings(scale_palette(proper_trichord, ineqmat="roth"))
+roth_palette <- suppressWarnings(scale_palette(proper_trichord, arrangement="roth"))
 apply(roth_palette, 2, isproper)
 #> [1]  TRUE  TRUE  TRUE FALSE FALSE FALSE
 # Not all the scales in this palette are "proper" even though the input was!

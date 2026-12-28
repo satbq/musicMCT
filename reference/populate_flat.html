@@ -38,7 +38,7 @@ projected onto the target flat)."><meta property="og:image" content="https://sat
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/duality.html">Chord-Voice Leading Duality</a></li>
-    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and ineqsym()</a></li>
+    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and colorsym()</a></li>
     <li><a class="dropdown-item" href="../articles/note_brightness.html">Bright notes, dark scales, and musicMCT</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing_higher_dimensions.html">Visualizing Higher Dimensions</a></li>
   </ul></li>
@@ -75,7 +75,7 @@ projected onto the target flat).</p>
 <span>  target_scale <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  target_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  start_zero <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  ineqmat <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  arrangement <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  edo <span class="op">=</span> <span class="fl">12</span>,</span>
 <span>  rounder <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  magnitude <span class="op">=</span> <span class="fl">2</span>,</span>
@@ -98,7 +98,7 @@ on the target flat.</p></dd>
 
 <dt id="arg-target-rows">target_rows<a class="anchor" aria-label="anchor" href="#arg-target-rows"></a></dt>
 <dd><p>An integer vector: each integer specifies a row
-of <code>ineqmat</code> which helps to determine the target flat. The
+of <code>arrangement</code> which helps to determine the target flat. The
 rows must be linearly independent.</p></dd>
 
 
@@ -107,16 +107,16 @@ rows must be linearly independent.</p></dd>
 initial is zero? Defaults to <code>TRUE</code>.</p></dd>
 
 
-<dt id="arg-ineqmat">ineqmat<a class="anchor" aria-label="anchor" href="#arg-ineqmat"></a></dt>
+<dt id="arg-arrangement">arrangement<a class="anchor" aria-label="anchor" href="#arg-arrangement"></a></dt>
 <dd><p>Specifies which hyperplane arrangement to consider. By default (or by
 explicitly entering "mct") it supplies the standard "Modal Color Theory" arrangements
-of <code><a href="makeineqmat.html">getineqmat()</a></code>, but can be set to strings "white," "black", "gray", "roth", "infrared",
+of <code><a href="makearrangement.html">getarrangement()</a></code>, but can be set to strings "white," "black", "gray", "roth", "infrared",
 "pastel", "rosy", "infrared", "ultraviolet," or "anaglyph",
-giving the <code>ineqmat</code>s of <code><a href="make_white_ineqmat.html">make_white_ineqmat()</a></code>,
-<code><a href="make_black_ineqmat.html">make_black_ineqmat()</a></code>, <code><a href="make_black_ineqmat.html">make_gray_ineqmat()</a></code>, <code><a href="make_roth_ineqmat.html">make_roth_ineqmat()</a></code>,
-<code><a href="make_infrared_ineqmat.html">make_infrared_ineqmat()</a></code>, <code><a href="make_white_ineqmat.html">make_pastel_ineqmat()</a></code>, <code><a href="make_roth_ineqmat.html">make_rosy_ineqmat()</a></code>,
-<code><a href="make_infrared_ineqmat.html">make_infrared_ineqmat()</a></code>, <code><a href="make_ultraviolet_ineqmat.html">make_ultraviolet_ineqmat()</a></code>,
-or <code><a href="make_anaglyph_ineqmat.html">make_anaglyph_ineqmat()</a></code>. For other
+giving the <code>arrangement</code>s of <code><a href="make_white_arrangement.html">make_white_arrangement()</a></code>,
+<code><a href="make_black_arrangement.html">make_black_arrangement()</a></code>, <code><a href="make_black_arrangement.html">make_gray_arrangement()</a></code>, <code><a href="make_roth_arrangement.html">make_roth_arrangement()</a></code>,
+<code><a href="make_infrared_arrangement.html">make_infrared_arrangement()</a></code>, <code><a href="make_white_arrangement.html">make_pastel_arrangement()</a></code>, <code><a href="make_roth_arrangement.html">make_rosy_arrangement()</a></code>,
+<code><a href="make_infrared_arrangement.html">make_infrared_arrangement()</a></code>, <code><a href="make_ultraviolet_arrangement.html">make_ultraviolet_arrangement()</a></code>,
+or <code><a href="make_anaglyph_arrangement.html">make_anaglyph_arrangement()</a></code>. For other
 arrangements, this parameter accepts explicit matrices.</p></dd>
 
 

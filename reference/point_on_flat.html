@@ -5,15 +5,15 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Generate one point on arbitrary combination of hyperplanes — point_on_flat"><meta name="description" content="Given a hyperplane arrangement (specified by ineqmat) and a subset
-of those hyperplanes (specified numerically as the rows of ineqmat),
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Generate one point on arbitrary combination of hyperplanes — point_on_flat"><meta name="description" content="Given a hyperplane arrangement (specified by arrangement) and a subset
+of those hyperplanes (specified numerically as the rows of arrangement),
 determine some point that lies on the intersection of those hyperplanes.
 If the chosen hyperplanes do not all intersect in at least one point,
 returns NAs and throws a warning. This function exists mostly for the
 sake of calculations about a hyperplane arrangement itself, not for
 musical applications: its results are often not very scale-like (e.g.,
-they often fail optc_test())."><meta property="og:description" content="Given a hyperplane arrangement (specified by ineqmat) and a subset
-of those hyperplanes (specified numerically as the rows of ineqmat),
+they often fail optc_test())."><meta property="og:description" content="Given a hyperplane arrangement (specified by arrangement) and a subset
+of those hyperplanes (specified numerically as the rows of arrangement),
 determine some point that lies on the intersection of those hyperplanes.
 If the chosen hyperplanes do not all intersect in at least one point,
 returns NAs and throws a warning. This function exists mostly for the
@@ -40,7 +40,7 @@ they often fail optc_test())."><meta property="og:image" content="https://satbq.
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/duality.html">Chord-Voice Leading Duality</a></li>
-    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and ineqsym()</a></li>
+    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and colorsym()</a></li>
     <li><a class="dropdown-item" href="../articles/note_brightness.html">Bright notes, dark scales, and musicMCT</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing_higher_dimensions.html">Visualizing Higher Dimensions</a></li>
   </ul></li>
@@ -61,8 +61,8 @@ they often fail optc_test())."><meta property="og:image" content="https://satbq.
     </div>
 
     <div class="ref-description section level2">
-    <p>Given a hyperplane arrangement (specified by <code>ineqmat</code>) and a subset
-of those hyperplanes (specified numerically as the <code>rows</code> of <code>ineqmat</code>),
+    <p>Given a hyperplane arrangement (specified by <code>arrangement</code>) and a subset
+of those hyperplanes (specified numerically as the <code>rows</code> of <code>arrangement</code>),
 determine some point that lies on the intersection of those hyperplanes.
 If the chosen hyperplanes do not all intersect in at least one point,
 returns <code>NA</code>s and throws a warning. This function exists mostly for the
@@ -73,7 +73,7 @@ they often fail <code><a href="optc_test.html">optc_test()</a></code>).</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">point_on_flat</span><span class="op">(</span><span class="va">rows</span>, <span class="va">card</span>, ineqmat <span class="op">=</span> <span class="cn">NULL</span>, edo <span class="op">=</span> <span class="fl">12</span>, rounder <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">point_on_flat</span><span class="op">(</span><span class="va">rows</span>, <span class="va">card</span>, arrangement <span class="op">=</span> <span class="cn">NULL</span>, edo <span class="op">=</span> <span class="fl">12</span>, rounder <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -81,7 +81,7 @@ they often fail <code><a href="optc_test.html">optc_test()</a></code>).</p>
 
 
 <dl><dt id="arg-rows">rows<a class="anchor" aria-label="anchor" href="#arg-rows"></a></dt>
-<dd><p>Integer vector: which rows of <code>ineqmat</code> should be taken
+<dd><p>Integer vector: which rows of <code>arrangement</code> should be taken
 as hyperplanes defining the target flat?</p></dd>
 
 
@@ -89,16 +89,16 @@ as hyperplanes defining the target flat?</p></dd>
 <dd><p>Integer: the number of notes in your desired scale.</p></dd>
 
 
-<dt id="arg-ineqmat">ineqmat<a class="anchor" aria-label="anchor" href="#arg-ineqmat"></a></dt>
+<dt id="arg-arrangement">arrangement<a class="anchor" aria-label="anchor" href="#arg-arrangement"></a></dt>
 <dd><p>Specifies which hyperplane arrangement to consider. By default (or by
 explicitly entering "mct") it supplies the standard "Modal Color Theory" arrangements
-of <code><a href="makeineqmat.html">getineqmat()</a></code>, but can be set to strings "white," "black", "gray", "roth", "infrared",
+of <code><a href="makearrangement.html">getarrangement()</a></code>, but can be set to strings "white," "black", "gray", "roth", "infrared",
 "pastel", "rosy", "infrared", "ultraviolet," or "anaglyph",
-giving the <code>ineqmat</code>s of <code><a href="make_white_ineqmat.html">make_white_ineqmat()</a></code>,
-<code><a href="make_black_ineqmat.html">make_black_ineqmat()</a></code>, <code><a href="make_black_ineqmat.html">make_gray_ineqmat()</a></code>, <code><a href="make_roth_ineqmat.html">make_roth_ineqmat()</a></code>,
-<code><a href="make_infrared_ineqmat.html">make_infrared_ineqmat()</a></code>, <code><a href="make_white_ineqmat.html">make_pastel_ineqmat()</a></code>, <code><a href="make_roth_ineqmat.html">make_rosy_ineqmat()</a></code>,
-<code><a href="make_infrared_ineqmat.html">make_infrared_ineqmat()</a></code>, <code><a href="make_ultraviolet_ineqmat.html">make_ultraviolet_ineqmat()</a></code>,
-or <code><a href="make_anaglyph_ineqmat.html">make_anaglyph_ineqmat()</a></code>. For other
+giving the <code>arrangement</code>s of <code><a href="make_white_arrangement.html">make_white_arrangement()</a></code>,
+<code><a href="make_black_arrangement.html">make_black_arrangement()</a></code>, <code><a href="make_black_arrangement.html">make_gray_arrangement()</a></code>, <code><a href="make_roth_arrangement.html">make_roth_arrangement()</a></code>,
+<code><a href="make_infrared_arrangement.html">make_infrared_arrangement()</a></code>, <code><a href="make_white_arrangement.html">make_pastel_arrangement()</a></code>, <code><a href="make_roth_arrangement.html">make_rosy_arrangement()</a></code>,
+<code><a href="make_infrared_arrangement.html">make_infrared_arrangement()</a></code>, <code><a href="make_ultraviolet_arrangement.html">make_ultraviolet_arrangement()</a></code>,
+or <code><a href="make_anaglyph_arrangement.html">make_anaglyph_arrangement()</a></code>. For other
 arrangements, this parameter accepts explicit matrices.</p></dd>
 
 
@@ -141,13 +141,13 @@ which is similar to an input set.</p></div>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [1]  1  1  1  1  0 -1  1  0 -1  0  1  1 -1 -1 -1</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Works for other hyperplane arrangements:</span></span></span>
-<span class="r-in"><span><span class="fu">point_on_flat</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">6</span><span class="op">)</span>, card<span class="op">=</span><span class="fl">3</span>, ineqmat<span class="op">=</span><span class="st">"roth"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">point_on_flat</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">6</span><span class="op">)</span>, card<span class="op">=</span><span class="fl">3</span>, arrangement<span class="op">=</span><span class="st">"roth"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] -6 -6  0</span>
-<span class="r-in"><span><span class="fu">point_on_flat</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">4</span><span class="op">)</span>, card<span class="op">=</span><span class="fl">4</span>, ineqmat<span class="op">=</span><span class="st">"black"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">point_on_flat</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">4</span><span class="op">)</span>, card<span class="op">=</span><span class="fl">4</span>, arrangement<span class="op">=</span><span class="st">"black"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.7725215 3.0000000 0.8746007 9.0000000</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Not all combinations of hyperplanes admit a solution:</span></span></span>
-<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">point_on_flat</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span>, card<span class="op">=</span><span class="fl">3</span>, ineqmat<span class="op">=</span><span class="st">"roth"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">point_on_flat</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span>, card<span class="op">=</span><span class="fl">3</span>, arrangement<span class="op">=</span><span class="st">"roth"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Intersection of specified hyperplanes is empty.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] NA NA NA</span>
 <span class="r-in"><span></span></span>

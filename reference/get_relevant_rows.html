@@ -5,10 +5,12 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Which hyperplanes affect a given generic interval? — get_relevant_rows"><meta name="description" content="Given an ineqmat (i.e. a matrix representing a hyperplane arrangement),
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Which hyperplanes affect a given generic interval? — get_relevant_rows"><meta name="description" content="Given an arrangement (i.e. a matrix representing a hyperplane arrangement via
+its normal vectors),
 this function tells us which of those hyperplanes affect a specific generic
 interval size. (One specific application of this is is step_signvector(),
-which pays attention only to the comparisons between step sizes in a scale.)"><meta property="og:description" content="Given an ineqmat (i.e. a matrix representing a hyperplane arrangement),
+which pays attention only to the comparisons between step sizes in a scale.)"><meta property="og:description" content="Given an arrangement (i.e. a matrix representing a hyperplane arrangement via
+its normal vectors),
 this function tells us which of those hyperplanes affect a specific generic
 interval size. (One specific application of this is is step_signvector(),
 which pays attention only to the comparisons between step sizes in a scale.)"><meta property="og:image" content="https://satbq.github.io/musicMCT/logo.png"></head><body>
@@ -32,7 +34,7 @@ which pays attention only to the comparisons between step sizes in a scale.)"><m
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/duality.html">Chord-Voice Leading Duality</a></li>
-    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and ineqsym()</a></li>
+    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and colorsym()</a></li>
     <li><a class="dropdown-item" href="../articles/note_brightness.html">Bright notes, dark scales, and musicMCT</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing_higher_dimensions.html">Visualizing Higher Dimensions</a></li>
   </ul></li>
@@ -53,7 +55,8 @@ which pays attention only to the comparisons between step sizes in a scale.)"><m
     </div>
 
     <div class="ref-description section level2">
-    <p>Given an <code>ineqmat</code> (i.e. a matrix representing a hyperplane arrangement),
+    <p>Given an <code>arrangement</code> (i.e. a matrix representing a hyperplane arrangement via
+its normal vectors),
 this function tells us which of those hyperplanes affect a specific generic
 interval size. (One specific application of this is is <code><a href="step_signvector.html">step_signvector()</a></code>,
 which pays attention only to the comparisons between step sizes in a scale.)</p>
@@ -61,7 +64,7 @@ which pays attention only to the comparisons between step sizes in a scale.)</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">get_relevant_rows</span><span class="op">(</span><span class="va">generic_intervals</span>, <span class="va">ineqmat</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">get_relevant_rows</span><span class="op">(</span><span class="va">generic_intervals</span>, <span class="va">arrangement</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -74,34 +77,34 @@ generic intervals that can be found within the scale. Unisons are <code>0</code>
 generic steps are <code>1</code>, etc.</p></dd>
 
 
-<dt id="arg-ineqmat">ineqmat<a class="anchor" aria-label="anchor" href="#arg-ineqmat"></a></dt>
+<dt id="arg-arrangement">arrangement<a class="anchor" aria-label="anchor" href="#arg-arrangement"></a></dt>
 <dd><p>The matrix of hyperplane normal vectors that you want to search.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>Vector of integers indicating the relevant hyperplanes from <code>ineqmat</code></p>
+    <p>Vector of integers indicating the relevant hyperplanes from <code>arrangement</code></p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">heptachord_ineqmat</span> <span class="op">&lt;-</span> <span class="fu"><a href="makeineqmat.html">getineqmat</a></span><span class="op">(</span><span class="fl">7</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">heptachord_step_comparisons</span> <span class="op">&lt;-</span> <span class="fu">get_relevant_rows</span><span class="op">(</span><span class="fl">1</span>, <span class="va">heptachord_ineqmat</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">heptachord_arrangement</span> <span class="op">&lt;-</span> <span class="fu"><a href="makearrangement.html">getarrangement</a></span><span class="op">(</span><span class="fl">7</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">heptachord_step_comparisons</span> <span class="op">&lt;-</span> <span class="fu">get_relevant_rows</span><span class="op">(</span><span class="fl">1</span>, <span class="va">heptachord_arrangement</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Create an ineqmat that attends only to the quality of (024) trichordal</span></span></span>
+<span class="r-in"><span><span class="co"># Create an arrangement that attends only to the quality of (024) trichordal</span></span></span>
 <span class="r-in"><span><span class="co"># subsets in a heptachord.</span></span></span>
-<span class="r-in"><span><span class="va">heptachord_triads</span> <span class="op">&lt;-</span> <span class="fu">get_relevant_rows</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span>, <span class="fl">4</span><span class="op">)</span>, <span class="va">heptachord_ineqmat</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">triads_in_7_ineqmat</span> <span class="op">&lt;-</span> <span class="va">heptachord_ineqmat</span><span class="op">[</span><span class="va">heptachord_triads</span>,<span class="op">]</span></span></span>
+<span class="r-in"><span><span class="va">heptachord_triads</span> <span class="op">&lt;-</span> <span class="fu">get_relevant_rows</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span>, <span class="fl">4</span><span class="op">)</span>, <span class="va">heptachord_arrangement</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">triads_in_7_arrangement</span> <span class="op">&lt;-</span> <span class="va">heptachord_arrangement</span><span class="op">[</span><span class="va">heptachord_triads</span>,<span class="op">]</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Now, the following two heptachords have different colors</span></span></span>
 <span class="r-in"><span><span class="co"># but the same pattern of (024) trichordal subsets, so their signvector</span></span></span>
-<span class="r-in"><span><span class="co"># using triads_in_7_ineqmat is identical:</span></span></span>
+<span class="r-in"><span><span class="co"># using triads_in_7_arrangement is identical:</span></span></span>
 <span class="r-in"><span><span class="va">heptachord_1</span> <span class="op">&lt;-</span> <span class="fu"><a href="convert.html">convert</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">3</span>, <span class="fl">6</span>, <span class="fl">8</span>, <span class="fl">12</span>, <span class="fl">13</span><span class="op">)</span>, <span class="fl">17</span>, <span class="fl">12</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">heptachord_2</span> <span class="op">&lt;-</span> <span class="fu"><a href="convert.html">convert</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">3</span>, <span class="fl">5</span>, <span class="fl">7</span>, <span class="fl">10</span>, <span class="fl">11</span><span class="op">)</span>, <span class="fl">14</span>, <span class="fl">12</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="colornum.html">colornum</a></span><span class="op">(</span><span class="va">heptachord_1</span><span class="op">)</span> <span class="op">==</span> <span class="fu"><a href="colornum.html">colornum</a></span><span class="op">(</span><span class="va">heptachord_2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> logical(0)</span>
-<span class="r-in"><span><span class="va">sv_1</span> <span class="op">&lt;-</span> <span class="fu"><a href="signvector.html">signvector</a></span><span class="op">(</span><span class="va">heptachord_1</span>, ineqmat<span class="op">=</span><span class="va">triads_in_7_ineqmat</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">sv_2</span> <span class="op">&lt;-</span> <span class="fu"><a href="signvector.html">signvector</a></span><span class="op">(</span><span class="va">heptachord_2</span>, ineqmat<span class="op">=</span><span class="va">triads_in_7_ineqmat</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">sv_1</span> <span class="op">&lt;-</span> <span class="fu"><a href="signvector.html">signvector</a></span><span class="op">(</span><span class="va">heptachord_1</span>, arrangement<span class="op">=</span><span class="va">triads_in_7_arrangement</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">sv_2</span> <span class="op">&lt;-</span> <span class="fu"><a href="signvector.html">signvector</a></span><span class="op">(</span><span class="va">heptachord_2</span>, arrangement<span class="op">=</span><span class="va">triads_in_7_arrangement</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">sv_1</span>, <span class="va">sv_2</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-in"><span><span class="fu"><a href="subset_varieties.html">subset_varieties</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span>, <span class="fl">4</span><span class="op">)</span>, <span class="va">heptachord_1</span>, unique<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span></span>

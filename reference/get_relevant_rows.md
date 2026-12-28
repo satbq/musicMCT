@@ -1,8 +1,9 @@
 # Which hyperplanes affect a given generic interval?
 
-Given an `ineqmat` (i.e. a matrix representing a hyperplane
-arrangement), this function tells us which of those hyperplanes affect a
-specific generic interval size. (One specific application of this is is
+Given an `arrangement` (i.e. a matrix representing a hyperplane
+arrangement via its normal vectors), this function tells us which of
+those hyperplanes affect a specific generic interval size. (One specific
+application of this is is
 [`step_signvector()`](https://satbq.github.io/musicMCT/reference/step_signvector.md),
 which pays attention only to the comparisons between step sizes in a
 scale.)
@@ -10,7 +11,7 @@ scale.)
 ## Usage
 
 ``` r
-get_relevant_rows(generic_intervals, ineqmat)
+get_relevant_rows(generic_intervals, arrangement)
 ```
 
 ## Arguments
@@ -21,34 +22,35 @@ get_relevant_rows(generic_intervals, ineqmat)
   can be found within the scale. Unisons are `0`, generic steps are `1`,
   etc.
 
-- ineqmat:
+- arrangement:
 
   The matrix of hyperplane normal vectors that you want to search.
 
 ## Value
 
-Vector of integers indicating the relevant hyperplanes from `ineqmat`
+Vector of integers indicating the relevant hyperplanes from
+`arrangement`
 
 ## Examples
 
 ``` r
-heptachord_ineqmat <- getineqmat(7)
-heptachord_step_comparisons <- get_relevant_rows(1, heptachord_ineqmat)
+heptachord_arrangement <- getarrangement(7)
+heptachord_step_comparisons <- get_relevant_rows(1, heptachord_arrangement)
 
-# Create an ineqmat that attends only to the quality of (024) trichordal
+# Create an arrangement that attends only to the quality of (024) trichordal
 # subsets in a heptachord.
-heptachord_triads <- get_relevant_rows(c(0, 2, 4), heptachord_ineqmat)
-triads_in_7_ineqmat <- heptachord_ineqmat[heptachord_triads,]
+heptachord_triads <- get_relevant_rows(c(0, 2, 4), heptachord_arrangement)
+triads_in_7_arrangement <- heptachord_arrangement[heptachord_triads,]
 
 # Now, the following two heptachords have different colors
 # but the same pattern of (024) trichordal subsets, so their signvector
-# using triads_in_7_ineqmat is identical:
+# using triads_in_7_arrangement is identical:
 heptachord_1 <- convert(c(0, 1, 3, 6, 8, 12, 13), 17, 12)
 heptachord_2 <- convert(c(0, 1, 3, 5, 7, 10, 11), 14, 12)
 colornum(heptachord_1) == colornum(heptachord_2)
 #> logical(0)
-sv_1 <- signvector(heptachord_1, ineqmat=triads_in_7_ineqmat)
-sv_2 <- signvector(heptachord_2, ineqmat=triads_in_7_ineqmat)
+sv_1 <- signvector(heptachord_1, arrangement=triads_in_7_arrangement)
+sv_2 <- signvector(heptachord_2, arrangement=triads_in_7_arrangement)
 isTRUE(all.equal(sv_1, sv_2))
 #> [1] TRUE
 subset_varieties(c(0, 2, 4), heptachord_1, unique=FALSE)

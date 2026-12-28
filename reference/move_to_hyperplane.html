@@ -6,25 +6,25 @@
     }
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Intersection of a line with a hyperplane — move_to_hyperplane"><meta name="description" content="Navigate scale space by finding the point where a given line intersects with
-a given hyperplane. Hyperplanes are specified by the row and ineqmat parameters.
-That is, the hyperplane is given by the rowth row of the specified ineqmat. An
+a given hyperplane. Hyperplanes are specified by the row and arrangement parameters.
+That is, the hyperplane is given by the rowth row of the specified arrangement. An
 arbitrary hyperplane can be specified by entering row=1 with the desired hyperplane
-as a 1-row matrix as the input to ineqmat.
+as a 1-row matrix as the input to arrangement.
 For the line, two different use cases are available. In the first, set is specified.
 In this case, the line in question is the given set's &quot;hue&quot; (i.e., the line which runs
 from edoo() to set). This is useful when exploring non-central arrangements such as
-the Rothenberg arrangements (make_roth_ineqmat()); for an arrangement centered on edoo(),
+the Rothenberg arrangements (make_roth_arrangement()); for an arrangement centered on edoo(),
 it will simply return edoo(). In the second, set is left NULL and both point and
 direction must be specified. Here, the given line is the one which runs through point parallel
 to the vector specified by direction."><meta property="og:description" content="Navigate scale space by finding the point where a given line intersects with
-a given hyperplane. Hyperplanes are specified by the row and ineqmat parameters.
-That is, the hyperplane is given by the rowth row of the specified ineqmat. An
+a given hyperplane. Hyperplanes are specified by the row and arrangement parameters.
+That is, the hyperplane is given by the rowth row of the specified arrangement. An
 arbitrary hyperplane can be specified by entering row=1 with the desired hyperplane
-as a 1-row matrix as the input to ineqmat.
+as a 1-row matrix as the input to arrangement.
 For the line, two different use cases are available. In the first, set is specified.
 In this case, the line in question is the given set's &quot;hue&quot; (i.e., the line which runs
 from edoo() to set). This is useful when exploring non-central arrangements such as
-the Rothenberg arrangements (make_roth_ineqmat()); for an arrangement centered on edoo(),
+the Rothenberg arrangements (make_roth_arrangement()); for an arrangement centered on edoo(),
 it will simply return edoo(). In the second, set is left NULL and both point and
 direction must be specified. Here, the given line is the one which runs through point parallel
 to the vector specified by direction."><meta property="og:image" content="https://satbq.github.io/musicMCT/logo.png"></head><body>
@@ -48,7 +48,7 @@ to the vector specified by direction."><meta property="og:image" content="https:
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/duality.html">Chord-Voice Leading Duality</a></li>
-    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and ineqsym()</a></li>
+    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and colorsym()</a></li>
     <li><a class="dropdown-item" href="../articles/note_brightness.html">Bright notes, dark scales, and musicMCT</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing_higher_dimensions.html">Visualizing Higher Dimensions</a></li>
   </ul></li>
@@ -70,14 +70,14 @@ to the vector specified by direction."><meta property="og:image" content="https:
 
     <div class="ref-description section level2">
     <p>Navigate scale space by finding the point where a given line intersects with
-a given hyperplane. Hyperplanes are specified by the <code>row</code> and <code>ineqmat</code> parameters.
-That is, the hyperplane is given by the <code>row</code>th row of the specified <code>ineqmat</code>. An
+a given hyperplane. Hyperplanes are specified by the <code>row</code> and <code>arrangement</code> parameters.
+That is, the hyperplane is given by the <code>row</code>th row of the specified <code>arrangement</code>. An
 arbitrary hyperplane can be specified by entering <code>row=1</code> with the desired hyperplane
-as a 1-row matrix as the input to <code>ineqmat</code>.</p>
+as a 1-row matrix as the input to <code>arrangement</code>.</p>
 <p>For the line, two different use cases are available. In the first, <code>set</code> is specified.
 In this case, the line in question is the given <code>set</code>'s "hue" (i.e., the line which runs
 from <code><a href="edoo.html">edoo()</a></code> to <code>set</code>). This is useful when exploring non-central arrangements such as
-the Rothenberg arrangements (<code><a href="make_roth_ineqmat.html">make_roth_ineqmat()</a></code>); for an arrangement centered on <code><a href="edoo.html">edoo()</a></code>,
+the Rothenberg arrangements (<code><a href="make_roth_arrangement.html">make_roth_arrangement()</a></code>); for an arrangement centered on <code><a href="edoo.html">edoo()</a></code>,
 it will simply return <code><a href="edoo.html">edoo()</a></code>. In the second, <code>set</code> is left <code>NULL</code> and both <code>point</code> and
 <code>direction</code> must be specified. Here, the given line is the one which runs through <code>point</code> parallel
 to the vector specified by <code>direction</code>.</p>
@@ -90,7 +90,7 @@ to the vector specified by <code>direction</code>.</p>
 <span>  set <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  point <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  direction <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  ineqmat <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  arrangement <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"taxicab"</span>, <span class="st">"euclidean"</span>, <span class="st">"chebyshev"</span>, <span class="st">"hamming"</span><span class="op">)</span>,</span>
 <span>  edo <span class="op">=</span> <span class="fl">12</span>,</span>
 <span>  rounder <span class="op">=</span> <span class="fl">10</span></span>
@@ -102,7 +102,7 @@ to the vector specified by <code>direction</code>.</p>
 
 
 <dl><dt id="arg-row">row<a class="anchor" aria-label="anchor" href="#arg-row"></a></dt>
-<dd><p>Integer specifying the hyperplane to be intersected as a row of <code>ineqmat</code>.</p></dd>
+<dd><p>Integer specifying the hyperplane to be intersected as a row of <code>arrangement</code>.</p></dd>
 
 
 <dt id="arg-set">set<a class="anchor" aria-label="anchor" href="#arg-set"></a></dt>
@@ -118,16 +118,16 @@ give the intersecting line as the scale's "hue."</p></dd>
 <dd><p>Numeric vector representing the direction of the line. Overridden by <code>set</code>.</p></dd>
 
 
-<dt id="arg-ineqmat">ineqmat<a class="anchor" aria-label="anchor" href="#arg-ineqmat"></a></dt>
+<dt id="arg-arrangement">arrangement<a class="anchor" aria-label="anchor" href="#arg-arrangement"></a></dt>
 <dd><p>Specifies which hyperplane arrangement to consider. By default (or by
 explicitly entering "mct") it supplies the standard "Modal Color Theory" arrangements
-of <code><a href="makeineqmat.html">getineqmat()</a></code>, but can be set to strings "white," "black", "gray", "roth", "infrared",
+of <code><a href="makearrangement.html">getarrangement()</a></code>, but can be set to strings "white," "black", "gray", "roth", "infrared",
 "pastel", "rosy", "infrared", "ultraviolet," or "anaglyph",
-giving the <code>ineqmat</code>s of <code><a href="make_white_ineqmat.html">make_white_ineqmat()</a></code>,
-<code><a href="make_black_ineqmat.html">make_black_ineqmat()</a></code>, <code><a href="make_black_ineqmat.html">make_gray_ineqmat()</a></code>, <code><a href="make_roth_ineqmat.html">make_roth_ineqmat()</a></code>,
-<code><a href="make_infrared_ineqmat.html">make_infrared_ineqmat()</a></code>, <code><a href="make_white_ineqmat.html">make_pastel_ineqmat()</a></code>, <code><a href="make_roth_ineqmat.html">make_rosy_ineqmat()</a></code>,
-<code><a href="make_infrared_ineqmat.html">make_infrared_ineqmat()</a></code>, <code><a href="make_ultraviolet_ineqmat.html">make_ultraviolet_ineqmat()</a></code>,
-or <code><a href="make_anaglyph_ineqmat.html">make_anaglyph_ineqmat()</a></code>. For other
+giving the <code>arrangement</code>s of <code><a href="make_white_arrangement.html">make_white_arrangement()</a></code>,
+<code><a href="make_black_arrangement.html">make_black_arrangement()</a></code>, <code><a href="make_black_arrangement.html">make_gray_arrangement()</a></code>, <code><a href="make_roth_arrangement.html">make_roth_arrangement()</a></code>,
+<code><a href="make_infrared_arrangement.html">make_infrared_arrangement()</a></code>, <code><a href="make_white_arrangement.html">make_pastel_arrangement()</a></code>, <code><a href="make_roth_arrangement.html">make_rosy_arrangement()</a></code>,
+<code><a href="make_infrared_arrangement.html">make_infrared_arrangement()</a></code>, <code><a href="make_ultraviolet_arrangement.html">make_ultraviolet_arrangement()</a></code>,
+or <code><a href="make_anaglyph_arrangement.html">make_anaglyph_arrangement()</a></code>. For other
 arrangements, this parameter accepts explicit matrices.</p></dd>
 
 
@@ -164,7 +164,7 @@ In both of these cases, a warning is given.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">major_triad</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">4</span>, <span class="fl">7</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># Let's find where the major triad's hue first intersects a Rothenberg hyperplane:</span></span></span>
-<span class="r-in"><span><span class="fu">move_to_hyperplane</span><span class="op">(</span><span class="fl">3</span>, set<span class="op">=</span><span class="va">major_triad</span>, ineqmat<span class="op">=</span><span class="st">"roth"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">move_to_hyperplane</span><span class="op">(</span><span class="fl">3</span>, set<span class="op">=</span><span class="va">major_triad</span>, arrangement<span class="op">=</span><span class="st">"roth"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $set</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0 4 6</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -182,7 +182,7 @@ In both of these cases, a warning is given.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># But the major triad's hue intersects every MCT hyperplane at the center of the space:</span></span></span>
-<span class="r-in"><span><span class="fu">move_to_hyperplane</span><span class="op">(</span><span class="fl">3</span>, set<span class="op">=</span><span class="va">major_triad</span>, ineqmat<span class="op">=</span><span class="st">"mct"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">move_to_hyperplane</span><span class="op">(</span><span class="fl">3</span>, set<span class="op">=</span><span class="va">major_triad</span>, arrangement<span class="op">=</span><span class="st">"mct"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $set</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0 4 8</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>

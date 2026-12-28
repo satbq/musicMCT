@@ -143,16 +143,16 @@ Gather information about individual scales
   Measure variation within generic intervals
 - [`colornum()`](https://satbq.github.io/musicMCT/reference/colornum.md)
   : Reference numbers for scale structures
+- [`colorsym()`](https://satbq.github.io/musicMCT/reference/colorsym.md)
+  [`colorsym_index()`](https://satbq.github.io/musicMCT/reference/colorsym.md)
+  [`colorsym_degree()`](https://satbq.github.io/musicMCT/reference/colorsym.md)
+  : Symmetries of hyperplane arrangements define equivalent scales
 - [`eps()`](https://satbq.github.io/musicMCT/reference/eps.md)
   [`delta()`](https://satbq.github.io/musicMCT/reference/eps.md)
   [`ratio()`](https://satbq.github.io/musicMCT/reference/eps.md) : The
   brightness ratio
 - [`howfree()`](https://satbq.github.io/musicMCT/reference/howfree.md) :
   Count a scale's degrees of freedom
-- [`ineqsym()`](https://satbq.github.io/musicMCT/reference/ineqsym.md)
-  [`ineqsym_index()`](https://satbq.github.io/musicMCT/reference/ineqsym.md)
-  [`ineqsym_degree()`](https://satbq.github.io/musicMCT/reference/ineqsym.md)
-  : Symmetries of hyperplane arrangements define equivalent scales
 - [`primary_hue()`](https://satbq.github.io/musicMCT/reference/primary_hue.md)
   [`primary_colornum()`](https://satbq.github.io/musicMCT/reference/primary_hue.md)
   [`primary_signvector()`](https://satbq.github.io/musicMCT/reference/primary_hue.md)
@@ -182,28 +182,28 @@ Define and manipulate the arrangements which characterize the spaces
 
 - [`get_relevant_rows()`](https://satbq.github.io/musicMCT/reference/get_relevant_rows.md)
   : Which hyperplanes affect a given generic interval?
-- [`ineqmats`](https://satbq.github.io/musicMCT/reference/ineqmats.md) :
-  Hyperplane arrangements for MCT spaces
-- [`make_anaglyph_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_ineqmat.md)
+- [`arrangements`](https://satbq.github.io/musicMCT/reference/arrangements.md)
+  : Hyperplane arrangements for MCT spaces
+- [`make_anaglyph_arrangement()`](https://satbq.github.io/musicMCT/reference/make_anaglyph_arrangement.md)
   : Define hyperplanes for cross-type voice leadings
-- [`make_black_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md)
-  [`make_gray_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_black_ineqmat.md)
+- [`make_black_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md)
+  [`make_gray_arrangement()`](https://satbq.github.io/musicMCT/reference/make_black_arrangement.md)
   : Define hyperplanes for transposition-sensitive arrangements
-- [`make_infrared_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_infrared_ineqmat.md)
+- [`make_infrared_arrangement()`](https://satbq.github.io/musicMCT/reference/make_infrared_arrangement.md)
   : Define hyperplanes for infrared arrangements
-- [`make_offset_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_offset_ineqmat.md)
+- [`make_offset_arrangement()`](https://satbq.github.io/musicMCT/reference/make_offset_arrangement.md)
   : Translate a hyperplane arrangement to a new center
-- [`make_roth_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md)
-  [`get_roth_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md)
-  [`make_rosy_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_roth_ineqmat.md)
+- [`make_roth_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md)
+  [`get_roth_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md)
+  [`make_rosy_arrangement()`](https://satbq.github.io/musicMCT/reference/make_roth_arrangement.md)
   : Define hyperplanes for Rothenberg arrangements
-- [`make_ultraviolet_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_ineqmat.md)
+- [`make_ultraviolet_arrangement()`](https://satbq.github.io/musicMCT/reference/make_ultraviolet_arrangement.md)
   : Define hyperplanes for ultraviolet arrangements
-- [`make_white_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md)
-  [`make_pastel_ineqmat()`](https://satbq.github.io/musicMCT/reference/make_white_ineqmat.md)
+- [`make_white_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md)
+  [`make_pastel_arrangement()`](https://satbq.github.io/musicMCT/reference/make_white_arrangement.md)
   : Define hyperplanes for white arrangements
-- [`makeineqmat()`](https://satbq.github.io/musicMCT/reference/makeineqmat.md)
-  [`getineqmat()`](https://satbq.github.io/musicMCT/reference/makeineqmat.md)
+- [`makearrangement()`](https://satbq.github.io/musicMCT/reference/makearrangement.md)
+  [`getarrangement()`](https://satbq.github.io/musicMCT/reference/makearrangement.md)
   : Define hyperplanes for the Modal Color Theory arrangements
 - [`move_to_hyperplane()`](https://satbq.github.io/musicMCT/reference/move_to_hyperplane.md)
   : Intersection of a line with a hyperplane
@@ -214,7 +214,7 @@ Define and manipulate the arrangements which characterize the spaces
 - [`project_onto()`](https://satbq.github.io/musicMCT/reference/project_onto.md)
   [`match_flat()`](https://satbq.github.io/musicMCT/reference/project_onto.md)
   : Closest point on a given flat
-- [`roth_ineqmats`](https://satbq.github.io/musicMCT/reference/roth_ineqmats.md)
+- [`roth_arrangements`](https://satbq.github.io/musicMCT/reference/roth_arrangements.md)
   : Hyperplane arrangements for Rothenberg arrangements
 
 ### Sign vectors
@@ -425,7 +425,7 @@ Ways to read & save data for use outside of R
 - [Chord-Voice Leading
   Duality](https://satbq.github.io/musicMCT/articles/duality.md):
 - [Symmetries of Hyperplane Arrangements and
-  ineqsym()](https://satbq.github.io/musicMCT/articles/mct_symmetries.md):
+  colorsym()](https://satbq.github.io/musicMCT/articles/mct_symmetries.md):
 - [Introduction to
   musicMCT](https://satbq.github.io/musicMCT/articles/musicMCT.md):
 - [Bright notes, dark scales, and

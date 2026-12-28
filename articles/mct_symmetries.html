@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Symmetries of Hyperplane Arrangements and ineqsym() • musicMCT</title>
+<title>Symmetries of Hyperplane Arrangements and colorsym() • musicMCT</title>
 <!-- mathjax math --><script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script><script>
   window.MathJax = {
     chtml: {
@@ -15,7 +15,7 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Symmetries of Hyperplane Arrangements and ineqsym()">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Symmetries of Hyperplane Arrangements and colorsym()">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -40,7 +40,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/duality.html">Chord-Voice Leading Duality</a></li>
-    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and ineqsym()</a></li>
+    <li><a class="dropdown-item" href="../articles/mct_symmetries.html">Symmetries of Hyperplane Arrangements and colorsym()</a></li>
     <li><a class="dropdown-item" href="../articles/note_brightness.html">Bright notes, dark scales, and musicMCT</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing_higher_dimensions.html">Visualizing Higher Dimensions</a></li>
   </ul>
@@ -64,7 +64,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Symmetries of Hyperplane Arrangements and ineqsym()</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Symmetries of Hyperplane Arrangements and colorsym()</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/satbq/musicMCT/blob/main/vignettes/mct_symmetries.Rmd" class="external-link"><code>vignettes/mct_symmetries.Rmd</code></a></small>
@@ -174,16 +174,11 @@ rather than <span class="math inline">\(\hat{0}\)</span>.)</p>
 <p>For a given <span class="math inline">\(n\)</span>, the hyperplane
 arrangement <span class="math inline">\(\mathcal{M}_n\)</span> described
 by Definition 6 can be accessed in R via the function
-<code><a href="../reference/makeineqmat.html">getineqmat()</a></code>. The “ineqmat” in the function’s name
-abbreviates the phrase <strong>ineq</strong>uality
-<strong>mat</strong>rix. The hyperplanes of <span class="math inline">\(\mathcal{M}_n\)</span> are generally referred to
-as “inequalities” or <code>ineq</code>s in musicMCT because they are
-thought of as representing inequalities in the sizes of scalar
-intervals, as described on pp. 17–19 of “Modal Color Theory.”</p>
-<p>For instance, the tetrachordal arrangement <span class="math inline">\(\mathcal{M}_4\)</span> is defined by the following
-matrix:</p>
+<code><a href="../reference/makearrangement.html">getarrangement()</a></code>. For instance, the tetrachordal
+arrangement <span class="math inline">\(\mathcal{M}_4\)</span> is
+defined by the following matrix:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">tetrachord_arrangement</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/makeineqmat.html">getineqmat</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">tetrachord_arrangement</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/makearrangement.html">getarrangement</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">tetrachord_arrangement</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      [,1] [,2] [,3] [,4] [,5]</span></span>
 <span><span class="co">#&gt; [1,]   -1    2   -1    0    0</span></span>
@@ -250,21 +245,24 @@ from Example 4 for the major scale by:</p>
 </h2>
 <p>The symmetries of <span class="math inline">\(\mathcal{M}_n\)</span>
 described in this section are realized by the function
-<code><a href="../reference/ineqsym.html">ineqsym()</a></code>. The function’s name is an abbreviation of
-<strong>ineq</strong>uality-matrix <strong>sym</strong>metry.</p>
-<p>For given <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and <span class="math inline">\(n\)</span>, we can use <code><a href="../reference/ineqsym.html">ineqsym()</a></code> to
+<code><a href="../reference/colorsym.html">colorsym()</a></code>. The function’s name abbreviates the fact that
+it allows us to use the <strong>sym</strong>metries of the
+<strong>color</strong>ful arrangements (as opposed to other hyperplane
+arrangements like as the Rothenberg arrangements created by
+<code><a href="../reference/make_roth_arrangement.html">make_roth_arrangement()</a></code>).</p>
+<p>For given <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and <span class="math inline">\(n\)</span>, we can use <code><a href="../reference/colorsym.html">colorsym()</a></code> to
 realize the linear transformations defined in Definition 8. The value
 <span class="math inline">\(n\)</span> is specified for
-<code><a href="../reference/ineqsym.html">ineqsym()</a></code> by the argument <code>card</code>, since it
+<code><a href="../reference/colorsym.html">colorsym()</a></code> by the argument <code>card</code>, since it
 determines the <strong>card</strong>inality of the scales to be
 considered. Given inputs for its arguments <code>a</code>,
-<code>b</code>, and <code>card</code>, <code><a href="../reference/ineqsym.html">ineqsym()</a></code> will
+<code>b</code>, and <code>card</code>, <code><a href="../reference/colorsym.html">colorsym()</a></code> will
 return the permutation matrix <span class="math inline">\(P_{\pi}\)</span> corresponding to the linear
 transformation <span class="math inline">\(\Pi\)</span>. For instance,
 here are the permutation matrices from Example 6:</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># P_theta:</span></span>
-<span><span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span>a<span class="op">=</span><span class="fl">2</span>, b<span class="op">=</span><span class="fl">0</span>, card<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span>a<span class="op">=</span><span class="fl">2</span>, b<span class="op">=</span><span class="fl">0</span>, card<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      [,1] [,2] [,3] [,4] [,5]</span></span>
 <span><span class="co">#&gt; [1,]    1    0    0    0    0</span></span>
 <span><span class="co">#&gt; [2,]    0    0    0    1    0</span></span>
@@ -273,7 +271,7 @@ here are the permutation matrices from Example 6:</p>
 <span><span class="co">#&gt; [5,]    0    0    1    0    0</span></span>
 <span></span>
 <span><span class="co"># P_psi:</span></span>
-<span><span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span>a<span class="op">=</span><span class="fl">2</span>, b<span class="op">=</span><span class="fl">1</span>, card<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span>a<span class="op">=</span><span class="fl">2</span>, b<span class="op">=</span><span class="fl">1</span>, card<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      [,1] [,2] [,3] [,4] [,5]</span></span>
 <span><span class="co">#&gt; [1,]    0    0    1    0    0</span></span>
 <span><span class="co">#&gt; [2,]    1    0    0    0    0</span></span>
@@ -281,23 +279,23 @@ here are the permutation matrices from Example 6:</p>
 <span><span class="co">#&gt; [4,]    0    1    0    0    0</span></span>
 <span><span class="co">#&gt; [5,]    0    0    0    0    1</span></span></code></pre></div>
 <p>In general, we do not need to work directly with such matrices in R.
-<code><a href="../reference/ineqsym.html">ineqsym()</a></code> can also take a scale directly as an input, with
+<code><a href="../reference/colorsym.html">colorsym()</a></code> can also take a scale directly as an input, with
 the argument <code>set</code>, returning the image of the scale under
 <span class="math inline">\(\Pi\)</span>. For instance, here are the
 transformations of the pentatonic scale from Example 6:</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Using the transformation Theta:</span></span>
-<span><span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span>set<span class="op">=</span><span class="va">blackkey_pentatonic</span>, a<span class="op">=</span><span class="fl">2</span>, b<span class="op">=</span><span class="fl">0</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span>set<span class="op">=</span><span class="va">blackkey_pentatonic</span>, a<span class="op">=</span><span class="fl">2</span>, b<span class="op">=</span><span class="fl">0</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.0 2.2 4.4 6.6 8.8</span></span>
 <span></span>
 <span><span class="co"># Using the transformation Psi:</span></span>
-<span><span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span>set<span class="op">=</span><span class="va">blackkey_pentatonic</span>, a<span class="op">=</span><span class="fl">2</span>, b<span class="op">=</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span>set<span class="op">=</span><span class="va">blackkey_pentatonic</span>, a<span class="op">=</span><span class="fl">2</span>, b<span class="op">=</span><span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] -0.8  2.4  4.6  6.8  9.0</span></span></code></pre></div>
-<p>If arguments are not explicitly named, <code><a href="../reference/ineqsym.html">ineqsym()</a></code> assumes
-that they are intended as <code>set</code>, <code>a</code>, and
+<p>If arguments are not explicitly named, <code><a href="../reference/colorsym.html">colorsym()</a></code>
+assumes that they are intended as <code>set</code>, <code>a</code>, and
 <code>b</code> in that order:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">image_of_blues</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span><span class="va">blues</span>, <span class="fl">5</span>, <span class="fl">0</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">image_of_blues</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span><span class="va">blues</span>, <span class="fl">5</span>, <span class="fl">0</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">image_of_blues</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1]  0  2  3  6  9 11</span></span>
@@ -307,7 +305,7 @@ that they are intended as <code>set</code>, <code>a</code>, and
 operation of <span class="math inline">\(\sigma_{5, 0}\)</span>, an
 instance of set class 6-27.</p>
 <p>As suggested by Corollary 2 and its discussion, the linear
-transformations created by <code><a href="../reference/ineqsym.html">ineqsym()</a></code> are
+transformations created by <code><a href="../reference/colorsym.html">colorsym()</a></code> are
 structure-preserving symmetries of <span class="math inline">\(\mathcal{M}_n\)</span>. This means that they
 preserve many properties of musical scales. One such property is given
 by the function <code><a href="../reference/intervalspectrum.html">spectrumcount()</a></code>, which determines how many
@@ -320,12 +318,12 @@ interval. The usual pentatonic and diatonic are two such scales:</p>
 <span><span class="fu"><a href="../reference/intervalspectrum.html">spectrumcount</a></span><span class="op">(</span><span class="va">c_major</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 2 2 2 2 2 2</span></span></code></pre></div>
 <p>The list of values returned by <code><a href="../reference/intervalspectrum.html">spectrumcount()</a></code> is
-preserved, up to reordering, by the action of <code><a href="../reference/ineqsym.html">ineqsym()</a></code>. We
-can see this in the following examples:</p>
+preserved, up to reordering, by the action of <code><a href="../reference/colorsym.html">colorsym()</a></code>.
+We can see this in the following examples:</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/intervalspectrum.html">spectrumcount</a></span><span class="op">(</span><span class="va">blackkey_pentatonic</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 2 2 2 2</span></span>
-<span><span class="fu"><a href="../reference/intervalspectrum.html">spectrumcount</a></span><span class="op">(</span><span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span><span class="va">blackkey_pentatonic</span>, <span class="fl">2</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/intervalspectrum.html">spectrumcount</a></span><span class="op">(</span><span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span><span class="va">blackkey_pentatonic</span>, <span class="fl">2</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 2 2 2 2</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/intervalspectrum.html">spectrumcount</a></span><span class="op">(</span><span class="va">blues</span><span class="op">)</span></span>
@@ -338,7 +336,7 @@ spectrum count is reordered by the transformation, we can use the
 melodic minor scale:</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">melodic_minor</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">5</span>, <span class="fl">7</span>, <span class="fl">9</span>, <span class="fl">11</span><span class="op">)</span></span>
-<span><span class="va">melmin_image</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span><span class="va">melodic_minor</span>, <span class="fl">2</span>, <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">melmin_image</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span><span class="va">melodic_minor</span>, <span class="fl">2</span>, <span class="fl">0</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/intervalspectrum.html">spectrumcount</a></span><span class="op">(</span><span class="va">melodic_minor</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 2 2 3 3 2 2</span></span>
@@ -349,7 +347,7 @@ melodic minor scale:</p>
 fifth. Its image under the permutation <span class="math inline">\(\sigma_{2,0}\)</span> similarly has mostly 2
 specific sizes for each generic interval, except in this case for its
 seconds (and sevenths), which come in 3 sizes.</p>
-<p>That <code><a href="../reference/ineqsym.html">ineqsym()</a></code> preserves the values of
+<p>That <code><a href="../reference/colorsym.html">colorsym()</a></code> preserves the values of
 <code><a href="../reference/intervalspectrum.html">spectrumcount()</a></code> is a consequence of the paper’s observation
 that the symmetries in <span class="math inline">\(\mathcal{P}_n\)</span> always map every instance
 of generic interval <span class="math inline">\(g\)</span> to an
@@ -376,11 +374,11 @@ tetrachordal scales:</p>
 <span><span class="co">#&gt; [4,]    0   -2    0    2   -1</span></span></code></pre></div>
 <p>Finally, at the end of <span class="math inline">\(\S 2\)</span>, the
 operation of scalar involution is mentioned. This, too, can be realized
-by <code><a href="../reference/ineqsym.html">ineqsym()</a></code> using the <code>involution</code> argument.
+by <code><a href="../reference/colorsym.html">colorsym()</a></code> using the <code>involution</code> argument.
 For instance, the matrix <span class="math inline">\(-I_5\)</span> for
 involutions of pentachords can be gotten by:</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span>card<span class="op">=</span><span class="fl">5</span>, a<span class="op">=</span><span class="fl">1</span>, b<span class="op">=</span><span class="fl">0</span>, involution<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span>card<span class="op">=</span><span class="fl">5</span>, a<span class="op">=</span><span class="fl">1</span>, b<span class="op">=</span><span class="fl">0</span>, involution<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      [,1] [,2] [,3] [,4] [,5]</span></span>
 <span><span class="co">#&gt; [1,]   -1    0    0    0    0</span></span>
 <span><span class="co">#&gt; [2,]    0   -1    0    0    0</span></span>
@@ -389,7 +387,7 @@ involutions of pentachords can be gotten by:</p>
 <span><span class="co">#&gt; [5,]    0    0    0    0   -1</span></span></code></pre></div>
 <p>Similarly, sets can be directly involuted:</p>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">blues_involution</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span><span class="va">blues</span>, involution<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">blues_involution</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span><span class="va">blues</span>, involution<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">blues_involution</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1]  0  1  3  6  9 10</span></span>
 <span></span>
@@ -420,7 +418,7 @@ a transitive reduction of the latter, removing arrows between nodes when
 a directed path between the nodes can be composed from other arrows in
 the graph.</p>
 <p>We can demonstrate the brightness graphs, and their preservation
-under <code><a href="../reference/ineqsym.html">ineqsym()</a></code>, with the examples from Example 7:</p>
+under <code><a href="../reference/colorsym.html">colorsym()</a></code>, with the examples from Example 7:</p>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tetrachord_F</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span>, <span class="fl">4</span>, <span class="fl">7</span><span class="op">)</span></span>
 <span><span class="va">tetrachord_G</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">4</span>, <span class="fl">8</span><span class="op">)</span></span>
@@ -476,14 +474,14 @@ its images, from Example 5 above:</p>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/iswellformed.html">iswellformed</a></span><span class="op">(</span><span class="va">blackkey_pentatonic</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span>
-<span><span class="fu"><a href="../reference/iswellformed.html">iswellformed</a></span><span class="op">(</span><span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span>set<span class="op">=</span><span class="va">blackkey_pentatonic</span>, a<span class="op">=</span><span class="fl">2</span>, b<span class="op">=</span><span class="fl">0</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/iswellformed.html">iswellformed</a></span><span class="op">(</span><span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span>set<span class="op">=</span><span class="va">blackkey_pentatonic</span>, a<span class="op">=</span><span class="fl">2</span>, b<span class="op">=</span><span class="fl">0</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span>
-<span><span class="fu"><a href="../reference/iswellformed.html">iswellformed</a></span><span class="op">(</span><span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span>set<span class="op">=</span><span class="va">blackkey_pentatonic</span>, a<span class="op">=</span><span class="fl">2</span>, b<span class="op">=</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/iswellformed.html">iswellformed</a></span><span class="op">(</span><span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span>set<span class="op">=</span><span class="va">blackkey_pentatonic</span>, a<span class="op">=</span><span class="fl">2</span>, b<span class="op">=</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 <p>Functions composed this way can be annoying to read, so sometimes you
 might find R’s “pipe” syntax (see <code>|&gt;()</code>) convenient:</p>
 <div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">blackkey_pentatonic</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span>a<span class="op">=</span><span class="fl">2</span>, b<span class="op">=</span><span class="fl">0</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/iswellformed.html">iswellformed</a></span><span class="op">(</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">blackkey_pentatonic</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span>a<span class="op">=</span><span class="fl">2</span>, b<span class="op">=</span><span class="fl">0</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/iswellformed.html">iswellformed</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 <p>The diatonic scale in 5-limit just intonation is not well-formed, but
 it is <strong>pairwise well-formed</strong> (PWF). musicMCT
@@ -509,7 +507,7 @@ freedom (see “Modal Color Theory,” pp. 26–7):</p>
 <p>As <span class="math inline">\(\S 3.2\)</span> shows, the values of
 <code>iswellformed(set)</code> and
 <code>isgwf(set) &amp;&amp; howfree(set)==2</code> are preserved under
-<code><a href="../reference/ineqsym.html">ineqsym()</a></code>.</p>
+<code><a href="../reference/colorsym.html">colorsym()</a></code>.</p>
 <p>Example 8 demonstrates that two PWF scales need not have isomorphic
 brightness graphs:</p>
 <div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
@@ -550,7 +548,7 @@ brightness graphs.</p>
 orbits under <span class="math inline">\(\mathcal{P}_n\)</span> are
 meaningful equivalence classes of scale structure. It is nice,
 therefore, to be able to do computations on the full orbit of an scale
-under <code><a href="../reference/ineqsym.html">ineqsym()</a></code>. This is given by the function
+under <code><a href="../reference/colorsym.html">colorsym()</a></code>. This is given by the function
 <code><a href="../reference/scale_palette.html">scale_palette()</a></code>, whose name draws on the metaphorical
 conceit that each scale structure is a “color,” and therefore a
 collection of mutually consistent colors could be called a color
@@ -652,7 +650,7 @@ fixed by <span class="math inline">\(\sigma_{4, 3}\)</span>.</p>
 <span><span class="co">#&gt; [1]  0.0 -1.6 -1.6  0.0 -0.8</span></span>
 <span><span class="va">golomb_scale</span></span>
 <span><span class="co">#&gt; [1] 0.0 0.8 3.2 7.2 8.8</span></span>
-<span><span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span><span class="va">golomb_scale</span>, a<span class="op">=</span><span class="fl">4</span>, b<span class="op">=</span><span class="fl">3</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span>digits<span class="op">=</span><span class="fl">3</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span><span class="va">golomb_scale</span>, a<span class="op">=</span><span class="fl">4</span>, b<span class="op">=</span><span class="fl">3</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span>digits<span class="op">=</span><span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.0 0.8 3.2 7.2 8.8</span></span>
 <span></span>
 <span><span class="co"># This computation could also be done in 15-tone equal temperament,</span></span>
@@ -660,14 +658,14 @@ fixed by <span class="math inline">\(\sigma_{4, 3}\)</span>.</p>
 <span></span>
 <span><span class="fu"><a href="../reference/coord_to_edo.html">coord_to_edo</a></span><span class="op">(</span><span class="va">golomb_ruler</span>, edo<span class="op">=</span><span class="fl">15</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1]  0 -2 -2  0 -1</span></span>
-<span><span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span><span class="va">golomb_ruler</span>, a<span class="op">=</span><span class="fl">4</span>, b<span class="op">=</span><span class="fl">3</span>, edo<span class="op">=</span><span class="fl">15</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span><span class="va">golomb_ruler</span>, a<span class="op">=</span><span class="fl">4</span>, b<span class="op">=</span><span class="fl">3</span>, edo<span class="op">=</span><span class="fl">15</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1]  0  1  4  9 11</span></span></code></pre></div>
 <p>As mentioned in the discussion of this example, we can explore the
 scales which are fixed by a given symmetry by finding the eigenvectors
 of the linear map. R makes this easy. We will call the matrix <span class="math inline">\(P_{\pi}\)</span> from Example 9 simply
 <code>P</code> in the following code block:</p>
 <div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">P</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span>card<span class="op">=</span><span class="fl">5</span>, a<span class="op">=</span><span class="fl">4</span>, b<span class="op">=</span><span class="fl">3</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">P</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span>card<span class="op">=</span><span class="fl">5</span>, a<span class="op">=</span><span class="fl">4</span>, b<span class="op">=</span><span class="fl">3</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">P</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      [,1] [,2] [,3] [,4] [,5]</span></span>
 <span><span class="co">#&gt; [1,]    0    0    0    1    0</span></span>
@@ -707,7 +705,7 @@ them:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">eigenscale_involution</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] -1.0  3.4  3.8  8.2  9.6</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span><span class="va">eigenscale</span>, a<span class="op">=</span><span class="fl">4</span>, b<span class="op">=</span><span class="fl">3</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span><span class="va">eigenscale</span>, a<span class="op">=</span><span class="fl">4</span>, b<span class="op">=</span><span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] -1.0  3.4  3.8  8.2  9.6</span></span></code></pre></div>
 <p>Above, the <code>eigenscale_involution</code> was defined by
 multiplying <code>eigenscale</code>’s coordinate vector (from the <span class="math inline">\(\Phi_5\)</span> origin) by <code>-1</code>. The
@@ -727,7 +725,7 @@ for the dorian scale, as in Example 10:</p>
 <div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dorian</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">5</span>, <span class="fl">7</span>, <span class="fl">9</span>, <span class="fl">10</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">sigma_6_0</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span>card<span class="op">=</span><span class="fl">7</span>, a<span class="op">=</span><span class="fl">6</span>, b<span class="op">=</span><span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">sigma_6_0</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span>card<span class="op">=</span><span class="fl">7</span>, a<span class="op">=</span><span class="fl">6</span>, b<span class="op">=</span><span class="fl">0</span><span class="op">)</span></span>
 <span><span class="va">inversion</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="fl">1</span> <span class="op">*</span> <span class="va">sigma_6_0</span></span>
 <span></span>
 <span><span class="va">inversion</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span> <span class="fu"><a href="../reference/coord_to_edo.html">coord_to_edo</a></span><span class="op">(</span><span class="va">dorian</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/coord_to_edo.html">coord_from_edo</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -744,11 +742,11 @@ should turn a C phrygian scale into C ionian:</p>
 <p>Note that these examples both use <code><a href="../reference/coord_to_edo.html">coord_to_edo()</a></code> and
 <code><a href="../reference/coord_to_edo.html">coord_from_edo()</a></code> to switch between coordinate systems.
 Another option, which avoids changing coordinates, is to use
-<code><a href="../reference/ineqsym.html">ineqsym()</a></code> and <code><a href="../reference/saturate.html">saturate()</a></code> directly on a set.
+<code><a href="../reference/colorsym.html">colorsym()</a></code> and <code><a href="../reference/saturate.html">saturate()</a></code> directly on a set.
 For instance, we can invert the <code>blues</code> scale (which is not
 inversionally symmetrical) as follows:</p>
 <div class="sourceCode" id="cb46"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">inverted_blues</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span><span class="va">blues</span>, a<span class="op">=</span><span class="fl">5</span>, b<span class="op">=</span><span class="fl">0</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/saturate.html">saturate</a></span><span class="op">(</span>r<span class="op">=</span><span class="op">-</span><span class="fl">1</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">inverted_blues</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span><span class="va">blues</span>, a<span class="op">=</span><span class="fl">5</span>, b<span class="op">=</span><span class="fl">0</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/saturate.html">saturate</a></span><span class="op">(</span>r<span class="op">=</span><span class="op">-</span><span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">inverted_blues</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0 2 5 6 7 9</span></span>
 <span></span>
@@ -768,7 +766,7 @@ surprising to learn that a set can be <em>involutionally</em>
 symmetrical. One example is the “forza del destino” tetrachord <span class="math inline">\((0, 2, 3, 7)\)</span>:</p>
 <div class="sourceCode" id="cb49"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">forza</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span></span>
-<span><span class="va">destino</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span><span class="va">forza</span>, a<span class="op">=</span><span class="fl">1</span>, b<span class="op">=</span><span class="fl">2</span>, involution<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">destino</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span><span class="va">forza</span>, a<span class="op">=</span><span class="fl">1</span>, b<span class="op">=</span><span class="fl">2</span>, involution<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>The symmetry applied above sets <span class="math inline">\(a=1\)</span>, which does not permute generic
 intervals, and <span class="math inline">\(b=2\)</span> which will shift
 to a new mode of the set. It also sets <code>involution=TRUE</code>,
@@ -786,7 +784,7 @@ chromatic transposition.</p>
 <p>As a consequence, the <code>forza</code> tetrachord can also be
 inverted without involution:</p>
 <div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span><span class="va">forza</span>, a<span class="op">=</span><span class="fl">3</span>, b<span class="op">=</span><span class="fl">0</span>, involution<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span><span class="va">forza</span>, a<span class="op">=</span><span class="fl">3</span>, b<span class="op">=</span><span class="fl">0</span>, involution<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0 1 3 8</span></span>
 <span><span class="fu"><a href="../reference/tn.html">tni</a></span><span class="op">(</span><span class="va">forza</span>, <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0 1 3 8</span></span></code></pre></div>
@@ -848,7 +846,7 @@ signature” hexachord belongs:</p>
 <span></span>
 <span><span class="fu"><a href="../reference/isym.html">isym</a></span><span class="op">(</span><span class="va">schbeg</span><span class="op">)</span> <span class="co"># Not inversionally symmetrical</span></span>
 <span><span class="co">#&gt; [1] FALSE</span></span>
-<span><span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span><span class="va">schbeg</span>, a<span class="op">=</span><span class="fl">5</span>, b<span class="op">=</span><span class="fl">0</span><span class="op">)</span> <span class="co"># Is symmetrical under this transformation</span></span>
+<span><span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span><span class="va">schbeg</span>, a<span class="op">=</span><span class="fl">5</span>, b<span class="op">=</span><span class="fl">0</span><span class="op">)</span> <span class="co"># Is symmetrical under this transformation</span></span>
 <span><span class="co">#&gt; [1] 0 1 2 5 6 9</span></span></code></pre></div>
 <p>This is a different kind of symmetry from that of <code>forza</code>:
 recall that <code>forza</code> was fixed by involution, whereas
@@ -884,7 +882,7 @@ completely different set class:</p>
 <span><span class="op">(</span><span class="va">set</span> <span class="op">*</span> <span class="fl">7</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/Arithmetic.html" class="external-link">%%</a></span> <span class="fl">12</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/fortenum.html">fortenum</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "4-19"</span></span>
 <span></span>
-<span><span class="va">set_image</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span><span class="va">set</span>, a<span class="op">=</span><span class="fl">3</span>, b<span class="op">=</span><span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">set_image</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span><span class="va">set</span>, a<span class="op">=</span><span class="fl">3</span>, b<span class="op">=</span><span class="fl">0</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">set_image</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0 2 4 7</span></span>
 <span><span class="fu"><a href="../reference/fortenum.html">fortenum</a></span><span class="op">(</span><span class="va">set_image</span><span class="op">)</span></span>
@@ -904,7 +902,7 @@ this—which in the language of “Symmetries” we could call the linear
 transformation induced by <span class="math inline">\(\sigma_{5,
 0}\)</span>:</p>
 <div class="sourceCode" id="cb57"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">adjusted_chromatic_scale</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ineqsym.html">ineqsym</a></span><span class="op">(</span><span class="va">just_chromatic_scale</span>, a<span class="op">=</span><span class="fl">5</span>, b<span class="op">=</span><span class="fl">0</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">adjusted_chromatic_scale</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/colorsym.html">colorsym</a></span><span class="op">(</span><span class="va">just_chromatic_scale</span>, a<span class="op">=</span><span class="fl">5</span>, b<span class="op">=</span><span class="fl">0</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">adjusted_chromatic_scale</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1]  0.000000  0.980450  2.175963  3.156413  4.136863  5.117313  5.902237</span></span>
 <span><span class="co">#&gt;  [8]  6.882687  7.863137  8.843587 10.039100 11.019550</span></span></code></pre></div>
