@@ -9,7 +9,7 @@ set_from_signvector(
   card,
   nmax = 12,
   reconvert = FALSE,
-  ineqmat = NULL,
+  arrangement = NULL,
   target_edo = NULL,
   edo = 12,
   rounder = 10
@@ -28,15 +28,15 @@ if small chromatic universes don't produce a result. Defaults to \code{12}.}
 
 \item{reconvert}{Boolean. Should the scale be converted to the input edo? Defaults to \code{FALSE}.}
 
-\item{ineqmat}{Specifies which hyperplane arrangement to consider. By default (or by
+\item{arrangement}{Specifies which hyperplane arrangement to consider. By default (or by
 explicitly entering "mct") it supplies the standard "Modal Color Theory" arrangements
-of \code{\link[=getineqmat]{getineqmat()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
+of \code{\link[=getarrangement]{getarrangement()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
 "pastel", "rosy", "infrared", "ultraviolet," or "anaglyph",
-giving the \code{ineqmat}s of \code{\link[=make_white_ineqmat]{make_white_ineqmat()}},
-\code{\link[=make_black_ineqmat]{make_black_ineqmat()}}, \code{\link[=make_gray_ineqmat]{make_gray_ineqmat()}}, \code{\link[=make_roth_ineqmat]{make_roth_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_pastel_ineqmat]{make_pastel_ineqmat()}}, \code{\link[=make_rosy_ineqmat]{make_rosy_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_ultraviolet_ineqmat]{make_ultraviolet_ineqmat()}},
-or \code{\link[=make_anaglyph_ineqmat]{make_anaglyph_ineqmat()}}. For other
+giving the \code{arrangement}s of \code{\link[=make_white_arrangement]{make_white_arrangement()}},
+\code{\link[=make_black_arrangement]{make_black_arrangement()}}, \code{\link[=make_gray_arrangement]{make_gray_arrangement()}}, \code{\link[=make_roth_arrangement]{make_roth_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_pastel_arrangement]{make_pastel_arrangement()}}, \code{\link[=make_rosy_arrangement]{make_rosy_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_ultraviolet_arrangement]{make_ultraviolet_arrangement()}},
+or \code{\link[=make_anaglyph_arrangement]{make_anaglyph_arrangement()}}. For other
 arrangements, this parameter accepts explicit matrices.}
 
 \item{target_edo}{Numeric (expected integer) determining a specific equal division of the octave to
@@ -56,7 +56,7 @@ the limit given by nmax or in target_edo (if specified).
 }
 \description{
 This function attempts to take in a sign vector (and associated cardinality
-and \code{ineqmat}) and create a scale whose sign vector matches the input.
+and \code{arrangement}) and create a scale whose sign vector matches the input.
 This is not always possible because not all sign vectors correspond to
 colors that actually exist (just like there is no Fortean set class with
 the interval-class vector \verb{<1 1 0 1 0 0>}). The function will do its best

@@ -11,7 +11,7 @@
 #'
 #' `vl_signvector()` is a convenience wrapper that computes the sign vector of a voice leading
 #' rather than a set. It applies [coord_from_edo()] to its first argument and defaults to
-#' "infrared" for its `ineqmat` argument.
+#' "infrared" for its `arrangement` argument.
 #'
 #' @inheritParams colornum
 #' @param vl Numeric vector representing a voice leading, whose entries should represent the motions
@@ -19,7 +19,7 @@
 #'   of the lowest voice, and the last entry should represent the motion of the highest voice.) Only used
 #'   by `vl_signvector()`, where it substitutes for `signvector()`'s `set` argument.
 #' @returns A vector whose entries are `0`, `-1`, or `1`. Length of vector equals the
-#'   number of hyperplanes in `ineqmat`.
+#'   number of hyperplanes in `arrangement`.
 #' @examples
 #' # 037 and 016 have identical sign vectors because they belong to the same trichordal color
 #' signvector(c(0, 3, 7))
@@ -37,25 +37,25 @@
 #' tristan_vl <- v7_of_a - tristan_chord
 #' vl_signvector(tristan_vl)
 #' # which is identical to
-#' signvector(coord_from_edo(tristan_vl), ineqmat="infrared")
+#' signvector(coord_from_edo(tristan_vl), arrangement="infrared")
 #'
 #' @export
-signvector <- function(set, ineqmat=NULL, edo=12, rounder=10) {
-  if (is.null(ineqmat) && length(set) < 2) {
+signvector <- function(set, arrangement=NULL, edo=12, rounder=10) {
+  if (is.null(arrangement) && length(set) < 2) {
     return(integer(0))
   }
 
-  ineqmat <- choose_ineqmat(set, ineqmat)
+  arrangement <- choose_arrangement(set, arrangement)
   set <- c(set, edo)
-  res <- ineqmat %*% set
+  res <- arrangement %*% set
   res <- sign(round(res, digits=rounder))
   as.vector(res)
 }
 
 #' @rdname signvector
 #' @export
-vl_signvector <- function(vl, ineqmat="infrared", edo=12, rounder=10) {
-  signvector(coord_from_edo(vl, edo=edo), ineqmat=ineqmat, edo=edo, rounder=rounder)
+vl_signvector <- function(vl, arrangement="infrared", edo=12, rounder=10) {
+  signvector(coord_from_edo(vl, edo=edo), arrangement=arrangement, edo=edo, rounder=rounder)
 }
 
 #' Which interval-comparison equalities does a scale satisfy?
@@ -75,7 +75,7 @@ vl_signvector <- function(vl, ineqmat="infrared", edo=12, rounder=10) {
 #' from [signvector()]. `countsvzeroes` returns this **count** of the number
 #' of **s**ign-**v**ector **zeroes**, while `whichsvzeroes` gives a list of
 #' the specific hyperplanes the scale lines on (numbered according to their
-#' position on the given `ineqmat`). The specific information in `whichsvzeroes`
+#' position on the given `arrangement`). The specific information in `whichsvzeroes`
 #' can be useful because it determines the "flat" of the hyperplane arrangement
 #' that the scale lies on, which is a more general kind of scalar structure
 #' than color (as determined by the entire sign vector).
@@ -103,15 +103,15 @@ vl_signvector <- function(vl, ineqmat="infrared", edo=12, rounder=10) {
 #' hex_words
 #'
 #' @export
-whichsvzeroes <- function(set, ineqmat=NULL, edo=12, rounder=10) {
-  signvec <- signvector(set, ineqmat, edo, rounder)
+whichsvzeroes <- function(set, arrangement=NULL, edo=12, rounder=10) {
+  signvec <- signvector(set, arrangement, edo, rounder)
   which(signvec == 0)
 }
 
 #' @rdname whichsvzeroes
 #' @export
-countsvzeroes <- function(set, ineqmat=NULL, edo=12, rounder=10) {
-  signveczeroes <- whichsvzeroes(set, ineqmat, edo, rounder)
+countsvzeroes <- function(set, arrangement=NULL, edo=12, rounder=10) {
+  signveczeroes <- whichsvzeroes(set, arrangement, edo, rounder)
   length(signveczeroes)
 }
 
@@ -141,22 +141,22 @@ countsvzeroes <- function(set, ineqmat=NULL, edo=12, rounder=10) {
 #' brightnessgraph(hex2)
 #'
 #' @export
-svzero_fingerprint <- function(set, ineqmat=NULL, edo=12, rounder=10) {
-  ineqmat <- choose_ineqmat(set, ineqmat)
+svzero_fingerprint <- function(set, arrangement=NULL, edo=12, rounder=10) {
+  arrangement <- choose_arrangement(set, arrangement)
 
   count_twos <- function(vec) sum(abs(vec)==2)
-  two_count <- apply(ineqmat, 1, count_twos)
+  two_count <- apply(arrangement, 1, count_twos)
   general_row_index <- which(two_count == 0)
   anchored_row_index <- which(two_count == 1)
   reflexive_tritone_index <- which(two_count == 2)
 
-  general_ineqmat <- ineqmat[general_row_index, ]
-  anchored_ineqmat <- ineqmat[anchored_row_index, ]
-  reflexive_tritone_ineqmat <- ineqmat[reflexive_tritone_index, ]
+  general_arrangement <- arrangement[general_row_index, ]
+  anchored_arrangement <- arrangement[anchored_row_index, ]
+  reflexive_tritone_arrangement <- arrangement[reflexive_tritone_index, ]
 
-  general_count <- countsvzeroes(set, ineqmat=general_ineqmat, edo=edo, rounder=rounder)
-  anchored_count <- countsvzeroes(set, ineqmat=anchored_ineqmat, edo=edo, rounder=rounder)
-  reflexive_tritone_count <- countsvzeroes(set, ineqmat=reflexive_tritone_ineqmat, edo=edo, rounder=rounder)
+  general_count <- countsvzeroes(set, arrangement=general_arrangement, edo=edo, rounder=rounder)
+  anchored_count <- countsvzeroes(set, arrangement=anchored_arrangement, edo=edo, rounder=rounder)
+  reflexive_tritone_count <- countsvzeroes(set, arrangement=reflexive_tritone_arrangement, edo=edo, rounder=rounder)
 
   c(general_count, anchored_count, reflexive_tritone_count)
 }

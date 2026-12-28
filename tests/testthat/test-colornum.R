@@ -39,6 +39,6 @@ test_that("colornum treats anaglyph card correctly", {
                 "1, -1, 1, 0", "1, -1, 1, 1", "1, 0, 1, 1", "1, 1, -1, 1",
                 "1, 1, 0, 1", "1, 1, 1, 1")
   temp_list <- list(NULL, dyad_svs)
-  expect_equal(colornum(c(0, 5, 0, 7), ineqmat="anaglyph", signvector_list=temp_list),
+  expect_equal(colornum(c(0, 5, 0, 7), arrangement="anaglyph", signvector_list=temp_list),
                6)
 })

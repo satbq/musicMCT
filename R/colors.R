@@ -1,9 +1,9 @@
 #' Orbit of a scale under symmetries of hyperplane arrangement
 #'
 #' Given an input scale, return a "palette" of related scalar colors. All the returned
-#' scales are the image of the input under some [ineqsym()]. The symmetry group used to
+#' scales are the image of the input under some [colorsym()]. The symmetry group used to
 #' define the orbit comprises the symmetries of the MCT arrangements given by
-#' [makeineqmat()]. Although `scale_palette()` gives the option of finding palettes
+#' [makearrangement()]. Although `scale_palette()` gives the option of finding palettes
 #' with respect to other hyperplane arrangements, note that they may not all have the same
 #' underlying symmetries. It may not be the case that all scales in a palette have the same
 #' properties with respect to an arbitrary arrangement.
@@ -33,14 +33,14 @@
 #' # The Rothenberg arrangements do not have the same symmetries as the MCT arrangements,
 #' # so Rothenberg properties are not preserved in a palette:
 #' proper_trichord <- c(0, 5, 6)
-#' roth_palette <- suppressWarnings(scale_palette(proper_trichord, ineqmat="roth"))
+#' roth_palette <- suppressWarnings(scale_palette(proper_trichord, arrangement="roth"))
 #' apply(roth_palette, 2, isproper)
 #' # Not all the scales in this palette are "proper" even though the input was!
 #'
 #' @export
-scale_palette <- function(set, include_involution=TRUE, ineqmat=NULL, edo=12, rounder=10) {
-  if (!is.null(ineqmat)) {
-    if (inherits(ineqmat, "matrix") || !(ineqmat %in% c("mct", "white", "pastel"))) {
+scale_palette <- function(set, include_involution=TRUE, arrangement=NULL, edo=12, rounder=10) {
+  if (!is.null(arrangement)) {
+    if (inherits(arrangement, "matrix") || !(arrangement %in% c("mct", "white", "pastel"))) {
       warning("Specified hyperplane arrangement might not have the symmetries assumed by this function.")
     }
   }
@@ -53,7 +53,7 @@ scale_palette <- function(set, include_involution=TRUE, ineqmat=NULL, edo=12, ro
   card <- length(set)
   units <- units_mod(card)
 
-  basis_colors <- sapply(units, ineqsym, set=set, b=0, involution=FALSE, edo=edo)
+  basis_colors <- sapply(units, colorsym, set=set, b=0, involution=FALSE, edo=edo)
   basis_sims <- matrix(apply(basis_colors, 2, sim, edo=edo, rounder=rounder), nrow=card)
 
   if (include_involution) {
@@ -64,7 +64,7 @@ scale_palette <- function(set, include_involution=TRUE, ineqmat=NULL, edo=12, ro
     all_colors <- basis_sims
   }
 
-  all_svs <- apply(all_colors, 2, signvector, ineqmat=ineqmat, edo=edo, rounder=rounder)
+  all_svs <- apply(all_colors, 2, signvector, arrangement=arrangement, edo=edo, rounder=rounder)
   duplicated_svs <- which(duplicated(all_svs, MARGIN=2))
 
   if (length(duplicated_svs) == 0) {
@@ -82,7 +82,7 @@ scale_palette <- function(set, include_involution=TRUE, ineqmat=NULL, edo=12, ro
 #' as well: given a family of scales, such as the collection of modes or a 
 #' [scale_palette()], we can define the "primary color" of the family as the
 #' one that comes first when the scales' sign vectors are ordered lexicographically.
-#' `primary_hue()` uses [ineqsym()] to return a specific representative of
+#' `primary_hue()` uses [colorsym()] to return a specific representative of
 #' the primary color which belongs to the same palette of hues as the input.
 #' Because `primary_hue()` focuses on hues rather than colors, it may not 
 #' highlight the fact that two scales have the same primary color. Thus, for
@@ -127,10 +127,10 @@ scale_palette <- function(set, include_involution=TRUE, ineqmat=NULL, edo=12, ro
 #' @export
 primary_hue <- function(set, 
                         type=c("all", "half_palette", "modes"), 
-                        ineqmat=NULL,
+                        arrangement=NULL,
                         edo=12,
                         rounder=10) {
-  ineqmat <- choose_ineqmat(set, ineqmat)
+  arrangement <- choose_arrangement(set, arrangement)
 
   type <- match.arg(type)
   colors_to_try <- switch(type,
@@ -140,7 +140,7 @@ primary_hue <- function(set,
                                                        edo=edo,
                                                        rounder=rounder),
                           all = scale_palette(set, edo=edo, rounder=rounder))
-  signvecs <- apply(colors_to_try, 2, signvector, ineqmat=ineqmat, edo=edo, rounder=rounder)
+  signvecs <- apply(colors_to_try, 2, signvector, arrangement=arrangement, edo=edo, rounder=rounder)
 
   if (!inherits(signvecs, "matrix")) {
     return(as.numeric(colors_to_try))

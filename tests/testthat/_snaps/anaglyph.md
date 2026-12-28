@@ -1,7 +1,7 @@
-# anaglyph ineqmat works
+# anaglyph arrangement works
 
     Code
-      make_anaglyph_ineqmat(2)
+      make_anaglyph_arrangement(2)
     Output
            [,1] [,2] [,3] [,4] [,5]
       [1,]   -2    2    0    0   -1
@@ -12,7 +12,7 @@
 ---
 
     Code
-      make_anaglyph_ineqmat(4)
+      make_anaglyph_arrangement(4)
     Output
             [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9]
        [1,]   -1    2   -1    0    0    0    0    0    0

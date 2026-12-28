@@ -4,23 +4,23 @@
 \alias{point_on_flat}
 \title{Generate one point on arbitrary combination of hyperplanes}
 \usage{
-point_on_flat(rows, card, ineqmat = NULL, edo = 12, rounder = 10)
+point_on_flat(rows, card, arrangement = NULL, edo = 12, rounder = 10)
 }
 \arguments{
-\item{rows}{Integer vector: which rows of \code{ineqmat} should be taken
+\item{rows}{Integer vector: which rows of \code{arrangement} should be taken
 as hyperplanes defining the target flat?}
 
 \item{card}{Integer: the number of notes in your desired scale.}
 
-\item{ineqmat}{Specifies which hyperplane arrangement to consider. By default (or by
+\item{arrangement}{Specifies which hyperplane arrangement to consider. By default (or by
 explicitly entering "mct") it supplies the standard "Modal Color Theory" arrangements
-of \code{\link[=getineqmat]{getineqmat()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
+of \code{\link[=getarrangement]{getarrangement()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
 "pastel", "rosy", "infrared", "ultraviolet," or "anaglyph",
-giving the \code{ineqmat}s of \code{\link[=make_white_ineqmat]{make_white_ineqmat()}},
-\code{\link[=make_black_ineqmat]{make_black_ineqmat()}}, \code{\link[=make_gray_ineqmat]{make_gray_ineqmat()}}, \code{\link[=make_roth_ineqmat]{make_roth_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_pastel_ineqmat]{make_pastel_ineqmat()}}, \code{\link[=make_rosy_ineqmat]{make_rosy_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_ultraviolet_ineqmat]{make_ultraviolet_ineqmat()}},
-or \code{\link[=make_anaglyph_ineqmat]{make_anaglyph_ineqmat()}}. For other
+giving the \code{arrangement}s of \code{\link[=make_white_arrangement]{make_white_arrangement()}},
+\code{\link[=make_black_arrangement]{make_black_arrangement()}}, \code{\link[=make_gray_arrangement]{make_gray_arrangement()}}, \code{\link[=make_roth_arrangement]{make_roth_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_pastel_arrangement]{make_pastel_arrangement()}}, \code{\link[=make_rosy_arrangement]{make_rosy_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_ultraviolet_arrangement]{make_ultraviolet_arrangement()}},
+or \code{\link[=make_anaglyph_arrangement]{make_anaglyph_arrangement()}}. For other
 arrangements, this parameter accepts explicit matrices.}
 
 \item{edo}{Number of unit steps in an octave. Defaults to \code{12}.}
@@ -34,8 +34,8 @@ hyperplanes. If the intersection of the hyperplanes is empty,
 throws a warning and returns a vector of \code{NA}s with length \code{card}.
 }
 \description{
-Given a hyperplane arrangement (specified by \code{ineqmat}) and a subset
-of those hyperplanes (specified numerically as the \code{rows} of \code{ineqmat}),
+Given a hyperplane arrangement (specified by \code{arrangement}) and a subset
+of those hyperplanes (specified numerically as the \code{rows} of \code{arrangement}),
 determine some point that lies on the intersection of those hyperplanes.
 If the chosen hyperplanes do not all intersect in at least one point,
 returns \code{NA}s and throws a warning. This function exists mostly for the
@@ -55,11 +55,11 @@ signvector(test_set)
 signvector(generated_point)
 
 # Works for other hyperplane arrangements:
-point_on_flat(c(2, 3, 6), card=3, ineqmat="roth")
-point_on_flat(c(2, 4), card=4, ineqmat="black")
+point_on_flat(c(2, 3, 6), card=3, arrangement="roth")
+point_on_flat(c(2, 4), card=4, arrangement="black")
 
 # Not all combinations of hyperplanes admit a solution:
-try(point_on_flat(c(1, 2, 3), card=3, ineqmat="roth"))
+try(point_on_flat(c(1, 2, 3), card=3, arrangement="roth"))
 
 }
 \seealso{

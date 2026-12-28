@@ -1,7 +1,7 @@
-# make_roth_ineqmat works
+# make_roth_arrangement works
 
     Code
-      make_roth_ineqmat(7)
+      make_roth_arrangement(7)
     Output
              [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8]
         [1,]    0  1.0 -1.0  0.0  0.0  0.0  0.0  0.0

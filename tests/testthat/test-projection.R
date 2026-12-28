@@ -19,58 +19,58 @@ test_that("point_on_flat works with default params", {
                edoo(3))
 })
 
-test_that("point_on_flat works for other ineqmats", {
-  expect_equal(point_on_flat(c(2, 4), card=4, ineqmat="black")[c(2, 4)],
+test_that("point_on_flat works for other arrangements", {
+  expect_equal(point_on_flat(c(2, 4), card=4, arrangement="black")[c(2, 4)],
                c(3, 9))
-  expect_equal(point_on_flat(c(2, 4), card=4, ineqmat="black", edo=16)[c(2, 4)],
+  expect_equal(point_on_flat(c(2, 4), card=4, arrangement="black", edo=16)[c(2, 4)],
                c(4, 12))
 
-  pastel_trichord <- point_on_flat(4, card=3, ineqmat="pastel")
+  pastel_trichord <- point_on_flat(4, card=3, arrangement="pastel")
   expect_equal(pastel_trichord[2]-pastel_trichord[1], 4)
 
-  roth_trichord <- point_on_flat(c(2, 3), card=3, ineqmat="roth")
-  expect_equal(whichsvzeroes(roth_trichord, ineqmat="roth"), 
+  roth_trichord <- point_on_flat(c(2, 3), card=3, arrangement="roth")
+  expect_equal(whichsvzeroes(roth_trichord, arrangement="roth"), 
                c(2, 3, 6))
 
-  expect_warning(point_on_flat(c(1, 2, 3), card=3, ineqmat="roth"))
-  expect_equal(suppressWarnings(point_on_flat(c(1, 2, 3), card=3, ineqmat="roth")),
+  expect_warning(point_on_flat(c(1, 2, 3), card=3, arrangement="roth"))
+  expect_equal(suppressWarnings(point_on_flat(c(1, 2, 3), card=3, arrangement="roth")),
                rep(NA, 3))
 
-  roth4_327 <- point_on_flat(c(6, 7, 9), card=4, ineqmat="roth")
-  expect_equal(whichsvzeroes(roth4_327, ineqmat="roth"), c(6, 7, 9))
+  roth4_327 <- point_on_flat(c(6, 7, 9), card=4, arrangement="roth")
+  expect_equal(whichsvzeroes(roth4_327, arrangement="roth"), c(6, 7, 9))
 })
 
 test_that("independent_normals works", {
-  expect_equal(independent_normals(integer(0), ineqmats[[3]]), integer(0))
-  expect_equal(independent_normals(2, ineqmats[[3]]), 2)
-  expect_equal(independent_normals(c(1, 4, 5, 9, 13, 14, 15), ineqmats[[5]]),
+  expect_equal(independent_normals(integer(0), arrangements[[3]]), integer(0))
+  expect_equal(independent_normals(2, arrangements[[3]]), 2)
+  expect_equal(independent_normals(c(1, 4, 5, 9, 13, 14, 15), arrangements[[5]]),
                c(1, 4, 9))
 })
 
 
-test_that("project_onto works with explicit ineqmat", {
+test_that("project_onto works with explicit arrangement", {
   trimat <- matrix(c(-1, 2, -1, 0,
                      -2, 1, 1, -1,
                      -1, -1, 2, -1), nrow=3, byrow=TRUE)
-  expect_equal(project_onto(c(0, 3, 7), 1, ineqmat=trimat), c(0, 3.5, 7))
-  expect_equal(project_onto(c(0, 3, 7), 2, ineqmat=trimat), c(0, 4, 8))
-  expect_equal(project_onto(c(0, 3, 7), 3, ineqmat=trimat), c(0, 3, 7.5))
-  expect_equal(project_onto(c(0, 3, 7), c(1, 3), ineqmat=trimat), c(0, 4, 8)) 
-  expect_equal(project_onto(c(0, 1, 6), 1, ineqmat=trimat), c(0, 3, 6))
-  expect_equal(project_onto(c(0, 1, 7), 1, ineqmat=trimat), c(0, 3.5, 7))
+  expect_equal(project_onto(c(0, 3, 7), 1, arrangement=trimat), c(0, 3.5, 7))
+  expect_equal(project_onto(c(0, 3, 7), 2, arrangement=trimat), c(0, 4, 8))
+  expect_equal(project_onto(c(0, 3, 7), 3, arrangement=trimat), c(0, 3, 7.5))
+  expect_equal(project_onto(c(0, 3, 7), c(1, 3), arrangement=trimat), c(0, 4, 8)) 
+  expect_equal(project_onto(c(0, 1, 6), 1, arrangement=trimat), c(0, 3, 6))
+  expect_equal(project_onto(c(0, 1, 7), 1, arrangement=trimat), c(0, 3.5, 7))
 })
 
 test_that("project_onto start_zero param works", {
   trimat <- matrix(c(-1, 2, -1, 0,
                      -2, 1, 1, -1,
                      -1, -1, 2, -1), nrow=3, byrow=TRUE)
-  expect_equal(project_onto(c(0, 3, 7), 1, ineqmat=trimat, start_zero=FALSE), 
+  expect_equal(project_onto(c(0, 3, 7), 1, arrangement=trimat, start_zero=FALSE), 
                c(-1/6, 3+(1/3), 7-(1/6)))
-  expect_equal(project_onto(c(0, 1, 7), 1, ineqmat=trimat, start_zero=FALSE), 
+  expect_equal(project_onto(c(0, 1, 7), 1, arrangement=trimat, start_zero=FALSE), 
                c((1/6)-1, 3-(1/3), 6+(1/6)))
 })
 
-test_that("project_onto works with default ineqmat", {
+test_that("project_onto works with default arrangement", {
   expect_equal(project_onto(c(0, 2, 4), integer(0)), c(0, 2, 4))
   expect_equal(project_onto(c(0, 1, 4, 6), 2), c(0, 1.5, 4.5, 6))
 })
@@ -80,13 +80,13 @@ test_that("project_onto works with custom edo", {
   expect_equal(project_onto(c(0, 2, 6, 9), c(2,3), edo=17), c(0, 3.1, 6.2, 9.3))
 })
 
-test_that("project_onto works with named ineqmats", {
+test_that("project_onto works with named arrangements", {
   expect_equal(suppressWarnings(project_onto(c(0, 5, 6), 
                                              c(1, 2, 3), 
-                                             ineqmat="roth")), 
+                                             arrangement="roth")), 
                rep(NA, 3))
 
-  expect_equal(project_onto(j(1, 3, 5), 4, ineqmat="pastel")[2], 4)
+  expect_equal(project_onto(j(1, 3, 5), 4, arrangement="pastel")[2], 4)
 })
 
 test_that("match_flat works", {

@@ -59,7 +59,7 @@ insist_matrix <- function(x) {
 
 #' Find all the multiplicative units mod edo
 #'
-#' For ineqsym (and potentially some other functions, like the classic
+#' For colorsym (and potentially some other functions, like the classic
 #' set theory M operation) you want to find all the multiplicative units
 #' in Z/nZ. This does so.
 #'
@@ -70,23 +70,23 @@ insist_matrix <- function(x) {
 #' @noRd
 units_mod <- function(edo) which(sapply(1:edo, coprime_to_edo, edo=edo)==TRUE)
 
-#' Supply an ineqmat from a choice of hyperplane arrangements
+#' Supply an arrangement from a choice of hyperplane arrangements
 #'
-#' Allows users to supply a manual ineqmat if desired, but also to call on
-#' any of the standard hyperplane arrangements that have a make_x_ineqmat()
+#' Allows users to supply a manual arrangement if desired, but also to call on
+#' any of the standard hyperplane arrangements that have a make_x_arrangement()
 #' function defined for them.
 #'
 #' @inheritParams tnprime
-#' @param x Specify the desired ineqmat. Either enter a matrix (the ineqmat
-#'   itself) or a character string naming one of the available conventional
-#'   ineqmats ("mct" for modal color theory, "white", "black", or "roth"). Important
+#' @param x Specify the desired arrangement. Either enter a matrix (the arrangement
+#'   itself) or a string naming one of the available conventional
+#'   arrangements ("mct" for modal color theory, "white", "black", or "roth"). Important
 #'   combinations of those arrangements are also possible: "pastel" combines
 #'   "mct" and "white"; "rosy" combines "mct" and "roth"; "gray" combines "white" and
-#'   "black". Defaults to the "mct" ineqmats if unspecified.
+#'   "black". Defaults to the "mct" arrangements if unspecified.
 #'
-#' @returns A matrix (such as getineqmat() or make_roth_ineqmat() produce)
+#' @returns A matrix (such as getarrangement() or make_roth_arrangement() produce)
 #' @noRd
-choose_ineqmat <- function(set, 
+choose_arrangement <- function(set, 
                            x=c("mct", 
                                "white", 
                                "roth", 
@@ -108,19 +108,19 @@ choose_ineqmat <- function(set,
   x <- match.arg(x)
   if (x=="anaglyph") card <- card/2
 
-  create_ineqmat <- switch(x,
-                           mct = getineqmat,
-                           white = make_white_ineqmat,
-                           roth = get_roth_ineqmat,
-                           pastel = make_pastel_ineqmat,
-                           rosy = make_rosy_ineqmat,
-                           black = make_black_ineqmat,
-                           gray = make_gray_ineqmat,
-                           infrared = make_infrared_ineqmat,
-                           anaglyph = make_anaglyph_ineqmat,
-                           ultraviolet = make_ultraviolet_ineqmat)
+  create_arrangement <- switch(x,
+                           mct = getarrangement,
+                           white = make_white_arrangement,
+                           roth = get_roth_arrangement,
+                           pastel = make_pastel_arrangement,
+                           rosy = make_rosy_arrangement,
+                           black = make_black_arrangement,
+                           gray = make_gray_arrangement,
+                           infrared = make_infrared_arrangement,
+                           anaglyph = make_anaglyph_arrangement,
+                           ultraviolet = make_ultraviolet_arrangement)
 
-  create_ineqmat(card)
+  create_arrangement(card)
 }
 
 #' Process inputs from optic parameter

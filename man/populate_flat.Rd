@@ -9,7 +9,7 @@ populate_flat(
   target_scale = NULL,
   target_rows = NULL,
   start_zero = TRUE,
-  ineqmat = NULL,
+  arrangement = NULL,
   edo = 12,
   rounder = 10,
   magnitude = 2,
@@ -23,21 +23,21 @@ populate_flat(
 on the target flat.}
 
 \item{target_rows}{An integer vector: each integer specifies a row
-of \code{ineqmat} which helps to determine the target flat. The
+of \code{arrangement} which helps to determine the target flat. The
 rows must be linearly independent.}
 
 \item{start_zero}{Boolean: should the result be transposed so that its pitch
 initial is zero? Defaults to \code{TRUE}.}
 
-\item{ineqmat}{Specifies which hyperplane arrangement to consider. By default (or by
+\item{arrangement}{Specifies which hyperplane arrangement to consider. By default (or by
 explicitly entering "mct") it supplies the standard "Modal Color Theory" arrangements
-of \code{\link[=getineqmat]{getineqmat()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
+of \code{\link[=getarrangement]{getarrangement()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
 "pastel", "rosy", "infrared", "ultraviolet," or "anaglyph",
-giving the \code{ineqmat}s of \code{\link[=make_white_ineqmat]{make_white_ineqmat()}},
-\code{\link[=make_black_ineqmat]{make_black_ineqmat()}}, \code{\link[=make_gray_ineqmat]{make_gray_ineqmat()}}, \code{\link[=make_roth_ineqmat]{make_roth_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_pastel_ineqmat]{make_pastel_ineqmat()}}, \code{\link[=make_rosy_ineqmat]{make_rosy_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_ultraviolet_ineqmat]{make_ultraviolet_ineqmat()}},
-or \code{\link[=make_anaglyph_ineqmat]{make_anaglyph_ineqmat()}}. For other
+giving the \code{arrangement}s of \code{\link[=make_white_arrangement]{make_white_arrangement()}},
+\code{\link[=make_black_arrangement]{make_black_arrangement()}}, \code{\link[=make_gray_arrangement]{make_gray_arrangement()}}, \code{\link[=make_roth_arrangement]{make_roth_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_pastel_arrangement]{make_pastel_arrangement()}}, \code{\link[=make_rosy_arrangement]{make_rosy_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_ultraviolet_arrangement]{make_ultraviolet_arrangement()}},
+or \code{\link[=make_anaglyph_arrangement]{make_anaglyph_arrangement()}}. For other
 arrangements, this parameter accepts explicit matrices.}
 
 \item{edo}{Number of unit steps in an octave. Defaults to \code{12}.}

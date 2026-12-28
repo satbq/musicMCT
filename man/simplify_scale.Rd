@@ -8,7 +8,7 @@
 simplify_scale(
   set,
   start_zero = TRUE,
-  ineqmat = NULL,
+  arrangement = NULL,
   scales = NULL,
   signvector_list = NULL,
   adjlist = NULL,
@@ -26,15 +26,15 @@ best_simplification(set, ...)
 \item{start_zero}{Boolean: should the result be transposed so that its pitch
 initial is zero? Defaults to \code{TRUE}.}
 
-\item{ineqmat}{Specifies which hyperplane arrangement to consider. By default (or by
+\item{arrangement}{Specifies which hyperplane arrangement to consider. By default (or by
 explicitly entering "mct") it supplies the standard "Modal Color Theory" arrangements
-of \code{\link[=getineqmat]{getineqmat()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
+of \code{\link[=getarrangement]{getarrangement()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
 "pastel", "rosy", "infrared", "ultraviolet," or "anaglyph",
-giving the \code{ineqmat}s of \code{\link[=make_white_ineqmat]{make_white_ineqmat()}},
-\code{\link[=make_black_ineqmat]{make_black_ineqmat()}}, \code{\link[=make_gray_ineqmat]{make_gray_ineqmat()}}, \code{\link[=make_roth_ineqmat]{make_roth_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_pastel_ineqmat]{make_pastel_ineqmat()}}, \code{\link[=make_rosy_ineqmat]{make_rosy_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_ultraviolet_ineqmat]{make_ultraviolet_ineqmat()}},
-or \code{\link[=make_anaglyph_ineqmat]{make_anaglyph_ineqmat()}}. For other
+giving the \code{arrangement}s of \code{\link[=make_white_arrangement]{make_white_arrangement()}},
+\code{\link[=make_black_arrangement]{make_black_arrangement()}}, \code{\link[=make_gray_arrangement]{make_gray_arrangement()}}, \code{\link[=make_roth_arrangement]{make_roth_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_pastel_arrangement]{make_pastel_arrangement()}}, \code{\link[=make_rosy_arrangement]{make_rosy_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_ultraviolet_arrangement]{make_ultraviolet_arrangement()}},
+or \code{\link[=make_anaglyph_arrangement]{make_anaglyph_arrangement()}}. For other
 arrangements, this parameter accepts explicit matrices.}
 
 \item{scales}{List of scales representing the faces of your hyperplane
@@ -44,9 +44,9 @@ arrangement. Defaults to \code{NULL} in which case the function looks for
 \item{signvector_list}{A list of signvectors to use as the reference by
 which \code{colornum} assigns a value. Defaults to \code{NULL} and will attempt to
 use \code{representative_signvectors}, which needs to be downloaded and assigned
-separately from the package musicMCT. (If a named \code{ineqmat} other than "mct"
+separately from the package musicMCT. (If a named \code{arrangement} other than "mct"
 is chosen, the function attempts to replace a \code{NULL} signvector list with
-a corresponding object in the global environment. For instance, if \code{ineqmat="pastel"}
+a corresponding object in the global environment. For instance, if \code{arrangement="pastel"}
 then the function tries to use \code{pastel_signvectors} for \code{signvector_list}.)}
 
 \item{adjlist}{Adjacency list structured in the same way as \code{color_adjacencies}.

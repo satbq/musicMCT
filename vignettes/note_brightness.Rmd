@@ -144,14 +144,14 @@ round(spc_numbers(j(dia)), 2)
 Section 3.3 discusses how note brightness (and sum brightness) can be characterized in terms of hyperplane arrangements,
 like I do for voice-leading brightness in "Modal Color Theory." In musicMCT, the "braid" arrangement $\mathcal{B}_n$ that 
 describes note brightness is called the "white" hyperplane arrangement. The augmented matrix defining the hyperplanes themselves
-can be created with `make_white_ineqmat()`:
+can be created with `make_white_arrangement()`:
 
 ```{r}
-make_white_ineqmat(3)
+make_white_arrangement(3)
 ```
 
 However, we often want to work with more human-readable functions like `signvector()` and `howfree()`. In this case, you can
-specify that musicMCT should use the white arrangement (rather than the MCT arrangement) with the `ineqmat` parameter of many functions.
+specify that musicMCT should use the white arrangement (rather than the MCT arrangement) with the `arrangement` parameter of many functions.
 
 For instance, consider the trichords described in the last paragraph of Section 3.3. Their similarities and differences, reckoned against
 two different hyperplane arrangements, can be seen here:
@@ -165,11 +165,11 @@ phi(A)
 phi(B)
 phi(B_prime)
 
-signvector(A, ineqmat="white")
-signvector(B, ineqmat="white")
-signvector(B_prime, ineqmat="white")
+signvector(A, arrangement="white")
+signvector(B, arrangement="white")
+signvector(B_prime, arrangement="white")
 
-signvector(A) # equivalent to signvector(A, ineqmat="mct")
+signvector(A) # equivalent to signvector(A, arrangement="mct")
 signvector(B)
 signvector(B_prime)
 ```

@@ -6,17 +6,17 @@
 #'
 #' @inheritParams signvector
 #' @returns A vectors of signs, `-1`, `0`, and `1`, corresponding to the step-related
-#'   hyperplanes in the defined `ineqmat`.
+#'   hyperplanes in the defined `arrangement`.
 #' @examples
 #' step_signvector(sc(7, 35)) # Half the length of a full sign vector for heptachords:
 #' signvector(sc(7, 35))
 #'
 #' @export
-step_signvector <- function(set, ineqmat=NULL, edo=12, rounder=10) {
+step_signvector <- function(set, arrangement=NULL, edo=12, rounder=10) {
   card <- length(set)
 
-  ineqmat <- choose_ineqmat(set, ineqmat)
+  arrangement <- choose_arrangement(set, arrangement)
 
-  step_rows <- ineqmat[get_relevant_rows(1, ineqmat=ineqmat), ]
-  signvector(set, ineqmat=step_rows, edo=edo, rounder=rounder)
+  step_rows <- arrangement[get_relevant_rows(1, arrangement=arrangement), ]
+  signvector(set, arrangement=step_rows, edo=edo, rounder=rounder)
 }

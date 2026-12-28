@@ -59,10 +59,10 @@ This shows that the two sign vectors differ in only three positions: the 3rd, 7t
 
 We might then want to know what specific contrapuntal behaviors those differences correspond to. For this, we need to know what hyperplane
 arrangement was used to compute the sign vectors. Musically, this is equivalent to knowing what specific questions we asked about the voice
-leadings. The default hyperplane arrangement, for voice leadings, is what I call the "infrared" hyperplane arrangement (see `make_infrared_ineqmat()`). We can get information about the specific hyperplanes where $\alpha$ and $\beta$ differ with the following.
+leadings. The default hyperplane arrangement, for voice leadings, is what I call the "infrared" hyperplane arrangement (see `make_infrared_arrangement()`). We can get information about the specific hyperplanes where $\alpha$ and $\beta$ differ with the following.
 
 ```{r}
-tetrachord_arrangement <- make_infrared_ineqmat(4)
+tetrachord_arrangement <- make_infrared_arrangement(4)
 tetrachord_arrangement[c(3, 7, 17), ]
 ```
 
@@ -93,22 +93,22 @@ one another. However, you might not necessarily always want to ask exactly those
 
 For instance, you might not be interested in the "bunching up" behavior described by questions of type (2). If you only want to know about the
 two-voice contrapuntal motions of (1), these are described by what I call the "white" hyperplane arrangement. The white arrangements themselves
-are created by the function `make_white_ineqmat()`, but they can be specified in calls to other functions directly. For instance, we can
+are created by the function `make_white_arrangement()`, but they can be specified in calls to other functions directly. For instance, we can
 compute the sign vectors for $\alpha$ and $\beta$ using *only* the white hyperplanes as follows:
 
 ```{r}
-vl_signvector(alpha, ineqmat="white")
-vl_signvector(beta, ineqmat="white")
+vl_signvector(alpha, arrangement="white")
+vl_signvector(beta, arrangement="white")
 ```
 
-The parameter in musicMCT functions that specifies which hyperplane arrangement to use is the `ineqmat` parameter as in the code block above.
+The parameter in musicMCT functions that specifies which hyperplane arrangement to use is the `arrangement` parameter as in the code block above.
 
 Instead of asking about relative motions as in the white arrangements, you might simply want to know whether each voice moves up or down. Those
-properties are capture by the "black" arrangements (`make_black_ineqmat()`):
+properties are capture by the "black" arrangements (`make_black_arrangement()`):
 
 ```{r}
-vl_signvector(alpha, ineqmat="black")
-vl_signvector(beta, ineqmat="black")
+vl_signvector(alpha, arrangement="black")
+vl_signvector(beta, arrangement="black")
 ```
 
 The black signvector for $\alpha$ starts with three $-1$s because the bass, 
@@ -124,8 +124,8 @@ reads out a $0$ if the bass and soprano move in opposite directions by the
 same amount. Let's look at $\alpha$ and $\beta$ through this lens:
 
 ```{r}
-vl_signvector(alpha, ineqmat="ultraviolet")
-vl_signvector(beta, ineqmat="ultraviolet")
+vl_signvector(alpha, arrangement="ultraviolet")
+vl_signvector(beta, arrangement="ultraviolet")
 ```
 
 Each has one zero in its sign vector, which means that each has exactly one pair
@@ -141,8 +141,8 @@ arrangements, musicMCT has pre-defined names for them. For instance, the combina
 of black and white arrangements is called the gray arrangement:
 
 ```{r}
-vl_signvector(alpha, ineqmat="gray")
-vl_signvector(beta, ineqmat="gray")
+vl_signvector(alpha, arrangement="gray")
+vl_signvector(beta, arrangement="gray")
 ```
 
 In other cases, the specific combination you want may not be pre-programmed. In this case,
@@ -151,16 +151,16 @@ is how you could find the sign vector for infrared and ultraviolet arrangements 
 time:
 
 ```{r}
-tetrachord_infrared <- make_infrared_ineqmat(4)
-tetrachord_ultraviolet <- make_ultraviolet_ineqmat(4)
+tetrachord_infrared <- make_infrared_arrangement(4)
+tetrachord_ultraviolet <- make_ultraviolet_arrangement(4)
 ir_uv_spectrum <- rbind(tetrachord_infrared, tetrachord_ultraviolet)
 
-vl_signvector(alpha, ineqmat=ir_uv_spectrum)
-vl_signvector(beta, ineqmat=ir_uv_spectrum)
+vl_signvector(alpha, arrangement=ir_uv_spectrum)
+vl_signvector(beta, arrangement=ir_uv_spectrum)
 ```
 
 Notice that, in this case where I have defined a hyperplane arrangement manually with a matrix,
-the `ineqmat` parameter takes a variable name without quotation marks (`ir_uv_spectrum`) unlike
+the `arrangement` parameter takes a variable name without quotation marks (`ir_uv_spectrum`) unlike
 in the earlier examples, which named a general category of arrangements (such as `"white"` or `"black"`)
 as a string in quotation marks.
 
@@ -197,8 +197,8 @@ in how many independent ways $\beta$ can vary without losing its qualitative ide
 here is $2$, but we won't get that if we forget to use the right coordinate system:
 
 ```{r}
-howfree(beta, ineqmat="infrared")
-howfree(coord_from_edo(beta), ineqmat="infrared")
+howfree(beta, arrangement="infrared")
+howfree(coord_from_edo(beta), arrangement="infrared")
 ```
 
 In the above example, not too that we had to explicitly specify that `howfree()` should use the infrared

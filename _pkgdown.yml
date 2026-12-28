@@ -15,9 +15,9 @@ reference:
   - brightnessgraph
   - chroma
   - colornum
+  - colorsym
   - eps
   - howfree
-  - ineqsym
   - primary_hue
   - quantize_color
   - quantize_hue
@@ -32,20 +32,20 @@ reference:
   desc: Define and manipulate the arrangements which characterize the spaces
 - contents:
   - get_relevant_rows
-  - ineqmats
-  - make_anaglyph_ineqmat
-  - make_black_ineqmat
-  - make_infrared_ineqmat
-  - make_offset_ineqmat
-  - make_roth_ineqmat
-  - make_ultraviolet_ineqmat
-  - make_white_ineqmat
-  - makeineqmat
+  - arrangements
+  - make_anaglyph_arrangement
+  - make_black_arrangement
+  - make_infrared_arrangement
+  - make_offset_arrangement
+  - make_roth_arrangement
+  - make_ultraviolet_arrangement
+  - make_white_arrangement
+  - makearrangement
   - move_to_hyperplane
   - point_on_flat
   - populate_flat
   - project_onto
-  - roth_ineqmats
+  - roth_arrangements
 
 - subtitle: Sign vectors
   desc: Work directly with the information contained in a sign vector

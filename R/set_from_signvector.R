@@ -17,23 +17,23 @@
 #'   to the input `signvec`
 #'
 #' @noRd
-approximate_from_signvector <- function(signvec, ineqmat=NULL, card=NULL, edo=12, rounder=10) {
-  if (is.null(ineqmat)) {
+approximate_from_signvector <- function(signvec, arrangement=NULL, card=NULL, edo=12, rounder=10) {
+  if (is.null(arrangement)) {
     if (is.null(card)) { 
-      stop("Either cardinality or inequality matrix must be specified.") 
+      stop("Either cardinality or hyperplane arrangement matrix must be specified.") 
     } else {
-      ineqmat <- getineqmat(card) 
+      arrangement <- getarrangement(card) 
     }
   }
 
-  res <- qr.solve(ineqmat[, 2:(dim(ineqmat)[2]-1)], signvec) # this assumes T equivalence and a central arrangement
+  res <- qr.solve(arrangement[, 2:(dim(arrangement)[2]-1)], signvec) # this assumes T equivalence and a central arrangement
   coord_from_edo(c(0, res), edo=edo)
 }
 
 #' Create a scale from a sign vector
 #'
 #' This function attempts to take in a sign vector (and associated cardinality
-#' and `ineqmat`) and create a scale whose sign vector matches the input.
+#' and `arrangement`) and create a scale whose sign vector matches the input.
 #' This is not always possible because not all sign vectors correspond to
 #' colors that actually exist (just like there is no Fortean set class with
 #' the interval-class vector `<1 1 0 1 0 0>`). The function will do its best
@@ -66,16 +66,16 @@ set_from_signvector <- function(signvec,
                                 card, 
                                 nmax=12, 
                                 reconvert=FALSE, 
-                                ineqmat=NULL,
+                                arrangement=NULL,
                                 target_edo=NULL,
                                 edo=12, 
                                 rounder=10) {
 
-  ineqmat <- choose_ineqmat(edoo(card), ineqmat)
+  arrangement <- choose_arrangement(edoo(card), arrangement)
 
-  ineqmat_step_rows <- get_relevant_rows(1, ineqmat=ineqmat)
-  step_ineqmat <- ineqmat[ineqmat_step_rows,]
-  set_from_word <- approximate_from_signvector(signvec[ineqmat_step_rows], ineqmat=step_ineqmat)
+  arrangement_step_rows <- get_relevant_rows(1, arrangement=arrangement)
+  step_arrangement <- arrangement[arrangement_step_rows,]
+  set_from_word <- approximate_from_signvector(signvec[arrangement_step_rows], arrangement=step_arrangement)
   implied_word <- asword(set_from_word, edo=edo, rounder=rounder)
 
   # See quantize_color.r for try_scale_from_word()
@@ -83,7 +83,7 @@ set_from_signvector <- function(signvec,
                       word=implied_word,
                       nmax=nmax, 
                       reconvert=reconvert, 
-                      ineqmat=ineqmat, 
+                      arrangement=arrangement, 
                       target_edo=target_edo,
                       edo=edo, 
                       rounder=rounder)

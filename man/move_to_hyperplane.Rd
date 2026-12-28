@@ -9,14 +9,14 @@ move_to_hyperplane(
   set = NULL,
   point = NULL,
   direction = NULL,
-  ineqmat = NULL,
+  arrangement = NULL,
   method = c("taxicab", "euclidean", "chebyshev", "hamming"),
   edo = 12,
   rounder = 10
 )
 }
 \arguments{
-\item{row}{Integer specifying the hyperplane to be intersected as a row of \code{ineqmat}.}
+\item{row}{Integer specifying the hyperplane to be intersected as a row of \code{arrangement}.}
 
 \item{set}{Numeric vector representing a scale. Defaults to \code{NULL}; if specified, will
 give the intersecting line as the scale's "hue."}
@@ -25,15 +25,15 @@ give the intersecting line as the scale's "hue."}
 
 \item{direction}{Numeric vector representing the direction of the line. Overridden by \code{set}.}
 
-\item{ineqmat}{Specifies which hyperplane arrangement to consider. By default (or by
+\item{arrangement}{Specifies which hyperplane arrangement to consider. By default (or by
 explicitly entering "mct") it supplies the standard "Modal Color Theory" arrangements
-of \code{\link[=getineqmat]{getineqmat()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
+of \code{\link[=getarrangement]{getarrangement()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
 "pastel", "rosy", "infrared", "ultraviolet," or "anaglyph",
-giving the \code{ineqmat}s of \code{\link[=make_white_ineqmat]{make_white_ineqmat()}},
-\code{\link[=make_black_ineqmat]{make_black_ineqmat()}}, \code{\link[=make_gray_ineqmat]{make_gray_ineqmat()}}, \code{\link[=make_roth_ineqmat]{make_roth_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_pastel_ineqmat]{make_pastel_ineqmat()}}, \code{\link[=make_rosy_ineqmat]{make_rosy_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_ultraviolet_ineqmat]{make_ultraviolet_ineqmat()}},
-or \code{\link[=make_anaglyph_ineqmat]{make_anaglyph_ineqmat()}}. For other
+giving the \code{arrangement}s of \code{\link[=make_white_arrangement]{make_white_arrangement()}},
+\code{\link[=make_black_arrangement]{make_black_arrangement()}}, \code{\link[=make_gray_arrangement]{make_gray_arrangement()}}, \code{\link[=make_roth_arrangement]{make_roth_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_pastel_arrangement]{make_pastel_arrangement()}}, \code{\link[=make_rosy_arrangement]{make_rosy_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_ultraviolet_arrangement]{make_ultraviolet_arrangement()}},
+or \code{\link[=make_anaglyph_arrangement]{make_anaglyph_arrangement()}}. For other
 arrangements, this parameter accepts explicit matrices.}
 
 \item{method}{What distance metric should be used? Defaults to \code{"taxicab"}
@@ -60,15 +60,15 @@ In both of these cases, a warning is given.
 }
 \description{
 Navigate scale space by finding the point where a given line intersects with
-a given hyperplane. Hyperplanes are specified by the \code{row} and \code{ineqmat} parameters.
-That is, the hyperplane is given by the \code{row}th row of the specified \code{ineqmat}. An
+a given hyperplane. Hyperplanes are specified by the \code{row} and \code{arrangement} parameters.
+That is, the hyperplane is given by the \code{row}th row of the specified \code{arrangement}. An
 arbitrary hyperplane can be specified by entering \code{row=1} with the desired hyperplane
-as a 1-row matrix as the input to \code{ineqmat}.
+as a 1-row matrix as the input to \code{arrangement}.
 
 For the line, two different use cases are available. In the first, \code{set} is specified.
 In this case, the line in question is the given \code{set}'s "hue" (i.e., the line which runs
 from \code{\link[=edoo]{edoo()}} to \code{set}). This is useful when exploring non-central arrangements such as
-the Rothenberg arrangements (\code{\link[=make_roth_ineqmat]{make_roth_ineqmat()}}); for an arrangement centered on \code{\link[=edoo]{edoo()}},
+the Rothenberg arrangements (\code{\link[=make_roth_arrangement]{make_roth_arrangement()}}); for an arrangement centered on \code{\link[=edoo]{edoo()}},
 it will simply return \code{\link[=edoo]{edoo()}}. In the second, \code{set} is left \code{NULL} and both \code{point} and
 \code{direction} must be specified. Here, the given line is the one which runs through \code{point} parallel
 to the vector specified by \code{direction}.
@@ -76,13 +76,13 @@ to the vector specified by \code{direction}.
 \examples{
 major_triad <- c(0, 4, 7)
 # Let's find where the major triad's hue first intersects a Rothenberg hyperplane:
-move_to_hyperplane(3, set=major_triad, ineqmat="roth")
+move_to_hyperplane(3, set=major_triad, arrangement="roth")
 same_hue(major_triad, c(0, 4, 6))
 strictly_proper(major_triad)
 strictly_proper(c(0, 4, 6))
 
 # But the major triad's hue intersects every MCT hyperplane at the center of the space:
-move_to_hyperplane(3, set=major_triad, ineqmat="mct")
+move_to_hyperplane(3, set=major_triad, arrangement="mct")
 
 # Let's move away from the major triad in other directions than its hue:
 lower_third <- c(0, -1, 0)

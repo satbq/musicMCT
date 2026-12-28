@@ -22,22 +22,22 @@
 #'
 #' @inheritParams tnprime
 #' @inheritParams fpunique
-#' @param ineqmat Specifies which hyperplane arrangement to consider. By default (or by
+#' @param arrangement Specifies which hyperplane arrangement to consider. By default (or by
 #'   explicitly entering "mct") it supplies the standard "Modal Color Theory" arrangements 
-#'   of [getineqmat()], but can be set to strings "white," "black", "gray", "roth", "infrared",
+#'   of [getarrangement()], but can be set to strings "white," "black", "gray", "roth", "infrared",
 #'   "pastel", "rosy", "infrared", "ultraviolet," or "anaglyph", 
-#'   giving the `ineqmat`s of [make_white_ineqmat()], 
-#'   [make_black_ineqmat()], [make_gray_ineqmat()], [make_roth_ineqmat()],
-#'   [make_infrared_ineqmat()], [make_pastel_ineqmat()], [make_rosy_ineqmat()],
-#'   [make_infrared_ineqmat()], [make_ultraviolet_ineqmat()],
-#'   or [make_anaglyph_ineqmat()]. For other 
+#'   giving the `arrangement`s of [make_white_arrangement()], 
+#'   [make_black_arrangement()], [make_gray_arrangement()], [make_roth_arrangement()],
+#'   [make_infrared_arrangement()], [make_pastel_arrangement()], [make_rosy_arrangement()],
+#'   [make_infrared_arrangement()], [make_ultraviolet_arrangement()],
+#'   or [make_anaglyph_arrangement()]. For other 
 #'   arrangements, this parameter accepts explicit matrices.
 #' @param signvector_list A list of signvectors to use as the reference by 
 #'   which `colornum` assigns a value. Defaults to `NULL` and will attempt to
 #'   use `representative_signvectors`, which needs to be downloaded and assigned
-#'   separately from the package musicMCT. (If a named `ineqmat` other than "mct"
+#'   separately from the package musicMCT. (If a named `arrangement` other than "mct"
 #'   is chosen, the function attempts to replace a `NULL` signvector list with
-#'   a corresponding object in the global environment. For instance, if `ineqmat="pastel"`
+#'   a corresponding object in the global environment. For instance, if `arrangement="pastel"`
 #'   then the function tries to use `pastel_signvectors` for `signvector_list`.)
 #'
 #' @returns Single non-negative integer (the color number) if a `signvector_list`
@@ -50,16 +50,16 @@
 #' colornum(c(0, 1, 3, 6, 10, 15, 21), edo=33)
 #' colornum(c(0, 2, 4, 5, 7, 9, 11))
 #' @export
-colornum <- function(set, ineqmat=NULL, signvector_list=NULL, edo=12, rounder=10) {
+colornum <- function(set, arrangement=NULL, signvector_list=NULL, edo=12, rounder=10) {
   if (evenness(set, edo=edo) < 10^(-rounder) ) { 
     return(0) 
   }
 
   if (is.null(signvector_list)) {
-    if (exists("representative_signvectors") && is.null(ineqmat)) {
+    if (exists("representative_signvectors") && is.null(arrangement)) {
       signvector_list <- get("representative_signvectors")
-    } else if (inherits(ineqmat, "character")) {
-      sv_list_name <- paste0(ineqmat, "_signvectors", collapse="")
+    } else if (inherits(arrangement, "character")) {
+      sv_list_name <- paste0(arrangement, "_signvectors", collapse="")
       if (sv_list_name == "mct_signvectors") sv_list_name <- "representative_signvectors"
       if (sv_list_name == "white_signvectors") sv_list_name <- "offwhite_signvectors"
       if (exists(sv_list_name)) {
@@ -71,10 +71,10 @@ colornum <- function(set, ineqmat=NULL, signvector_list=NULL, edo=12, rounder=10
   }
 
   card <- length(set)
-  if (inherits(ineqmat, "character")) {
-    if (ineqmat=="anaglyph") card <- card/2
+  if (inherits(arrangement, "character")) {
+    if (arrangement=="anaglyph") card <- card/2
   }
-  signvec <- toString(signvector(set, ineqmat, edo, rounder))
+  signvec <- toString(signvector(set, arrangement, edo, rounder))
 
   which(signvector_list[[card]]==signvec)
 }

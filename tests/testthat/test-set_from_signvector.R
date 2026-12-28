@@ -12,6 +12,6 @@ test_that("set_from_signvector works", {
                c(0, 4, 6))
 })
 
-test_that("approximate_from_signvector requires card or ineqmat", {
+test_that("approximate_from_signvector requires card or arrangement", {
   expect_error(approximate_from_signvector(c(-1, -1, -1)))
 })

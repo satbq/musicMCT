@@ -14,8 +14,8 @@ test_that("quantize_color nmax parameter behaves as expected", {
   expect_equal(quantize_color(difficult_to_quantize, nmax=13)$set, c(0,1,4,8,13,19,32))
 })
 
-test_that("quantize_color accepts alternate ineqmats", {
-  novel_ineqmat <- matrix(c(-1, 2, -1, 0, 0,
+test_that("quantize_color accepts alternate arrangements", {
+  novel_arrangement <- matrix(c(-1, 2, -1, 0, 0,
                             -1, 1, 1, -1, 0,
                             0, -1, 2, -1, 0,
                             -2, 1, 0, 1, -1,
@@ -26,7 +26,7 @@ test_that("quantize_color accepts alternate ineqmats", {
                             -1, 1, 0, 0, -0.25), 
                           byrow=TRUE, nrow=9)
   expect_equal(quantize_color(c(0,3,4,8))$set, c(0,2,3,6))
-  expect_equal(quantize_color(c(0,3,4,8),ineqmat=novel_ineqmat)$set, c(0,3,4,8))
+  expect_equal(quantize_color(c(0,3,4,8),arrangement=novel_arrangement)$set, c(0,3,4,8))
 })
 
 test_that("quantize_hue works", {

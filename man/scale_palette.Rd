@@ -7,7 +7,7 @@
 scale_palette(
   set,
   include_involution = TRUE,
-  ineqmat = NULL,
+  arrangement = NULL,
   edo = 12,
   rounder = 10
 )
@@ -18,15 +18,15 @@ scale_palette(
 \item{include_involution}{Should involutional symmetry be included in the
 applied transformation group? Defaults to \code{TRUE}.}
 
-\item{ineqmat}{Specifies which hyperplane arrangement to consider. By default (or by
+\item{arrangement}{Specifies which hyperplane arrangement to consider. By default (or by
 explicitly entering "mct") it supplies the standard "Modal Color Theory" arrangements
-of \code{\link[=getineqmat]{getineqmat()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
+of \code{\link[=getarrangement]{getarrangement()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
 "pastel", "rosy", "infrared", "ultraviolet," or "anaglyph",
-giving the \code{ineqmat}s of \code{\link[=make_white_ineqmat]{make_white_ineqmat()}},
-\code{\link[=make_black_ineqmat]{make_black_ineqmat()}}, \code{\link[=make_gray_ineqmat]{make_gray_ineqmat()}}, \code{\link[=make_roth_ineqmat]{make_roth_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_pastel_ineqmat]{make_pastel_ineqmat()}}, \code{\link[=make_rosy_ineqmat]{make_rosy_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_ultraviolet_ineqmat]{make_ultraviolet_ineqmat()}},
-or \code{\link[=make_anaglyph_ineqmat]{make_anaglyph_ineqmat()}}. For other
+giving the \code{arrangement}s of \code{\link[=make_white_arrangement]{make_white_arrangement()}},
+\code{\link[=make_black_arrangement]{make_black_arrangement()}}, \code{\link[=make_gray_arrangement]{make_gray_arrangement()}}, \code{\link[=make_roth_arrangement]{make_roth_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_pastel_arrangement]{make_pastel_arrangement()}}, \code{\link[=make_rosy_arrangement]{make_rosy_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_ultraviolet_arrangement]{make_ultraviolet_arrangement()}},
+or \code{\link[=make_anaglyph_arrangement]{make_anaglyph_arrangement()}}. For other
 arrangements, this parameter accepts explicit matrices.}
 
 \item{edo}{Number of unit steps in an octave. Defaults to \code{12}.}
@@ -39,9 +39,9 @@ A matrix whose columns represent the colors in \code{set}'s palette.
 }
 \description{
 Given an input scale, return a "palette" of related scalar colors. All the returned
-scales are the image of the input under some \code{\link[=ineqsym]{ineqsym()}}. The symmetry group used to
+scales are the image of the input under some \code{\link[=colorsym]{colorsym()}}. The symmetry group used to
 define the orbit comprises the symmetries of the MCT arrangements given by
-\code{\link[=makeineqmat]{makeineqmat()}}. Although \code{scale_palette()} gives the option of finding palettes
+\code{\link[=makearrangement]{makearrangement()}}. Although \code{scale_palette()} gives the option of finding palettes
 with respect to other hyperplane arrangements, note that they may not all have the same
 underlying symmetries. It may not be the case that all scales in a palette have the same
 properties with respect to an arbitrary arrangement.
@@ -64,7 +64,7 @@ table(apply(dia_palette, 2, iswellformed))
 # The Rothenberg arrangements do not have the same symmetries as the MCT arrangements,
 # so Rothenberg properties are not preserved in a palette:
 proper_trichord <- c(0, 5, 6)
-roth_palette <- suppressWarnings(scale_palette(proper_trichord, ineqmat="roth"))
+roth_palette <- suppressWarnings(scale_palette(proper_trichord, arrangement="roth"))
 apply(roth_palette, 2, isproper)
 # Not all the scales in this palette are "proper" even though the input was!
 

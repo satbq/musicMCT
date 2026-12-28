@@ -20,7 +20,7 @@
 #' In particular, the ordering of hyperplanes currently is inconsistent
 #' between settings for `include_wraparound`.
 #'
-#' @inheritParams makeineqmat
+#' @inheritParams makearrangement
 #' @param include_wraparound Boolean: should hyperplanes that involve
 #'   intervals that wrap around the octave be included? Defaults to `TRUE`.
 #'
@@ -31,20 +31,20 @@
 #' @examples
 #' # To see the effect of "include_wraparound" param, compare to
 #' # pastel arrangements:
-#' make_pastel_ineqmat(3)
-#' make_infrared_ineqmat(3)
-#' make_infrared_ineqmat(3, include_wraparound=FALSE)
+#' make_pastel_arrangement(3)
+#' make_infrared_arrangement(3)
+#' make_infrared_arrangement(3, include_wraparound=FALSE)
 #'
 #' # In general, infrared arrangements are more complicated than pastel:
-#' make_pastel_ineqmat(4)
-#' make_infrared_ineqmat(4, include_wraparound=TRUE)
+#' make_pastel_arrangement(4)
+#' make_infrared_arrangement(4, include_wraparound=TRUE)
 #'
-#' @seealso [make_pastel_ineqmat()] and [make_roth_ineqmat()]
+#' @seealso [make_pastel_arrangement()] and [make_roth_arrangement()]
 #'
 #' @export
-make_infrared_ineqmat <- function(card, include_wraparound=TRUE) {
+make_infrared_arrangement <- function(card, include_wraparound=TRUE) {
   if (card < 3) {
-    return(make_white_ineqmat(1+include_wraparound))
+    return(make_white_arrangement(1+include_wraparound))
   }
 
   normalize_by_last_entry <- function(input_row) {
@@ -106,7 +106,7 @@ make_infrared_ineqmat <- function(card, include_wraparound=TRUE) {
   g2s <- combinations[, 4]
 
   res <- t(mapply(infrared_row, firstroot=firstroots, secondroot=secondroots, g1=g1s, g2=g2s))
-  pastel_ineqmat <- make_pastel_ineqmat(card)
+  pastel_arrangement <- make_pastel_arrangement(card)
 
   if (!include_wraparound) {
     wraparounds <- which(res[, card+2]==1)
@@ -114,18 +114,18 @@ make_infrared_ineqmat <- function(card, include_wraparound=TRUE) {
     res <- res[-wraparounds, ]
     res <- res[, 1:(card+1)]
 
-    num_colorful_ineqs <- dim(getineqmat(card))[1]
-    colorful_ineqmat <- pastel_ineqmat[1:num_colorful_ineqs, ]
-    colorful_wraparounds <- which(colorful_ineqmat[, card+1] != 0)
-    pastel_ineqmat <- pastel_ineqmat[-colorful_wraparounds, ]
+    num_colorful_hyps <- dim(getarrangement(card))[1]
+    colorful_arrangement <- pastel_arrangement[1:num_colorful_hyps, ]
+    colorful_wraparounds <- which(colorful_arrangement[, card+1] != 0)
+    pastel_arrangement <- pastel_arrangement[-colorful_wraparounds, ]
   }
 
-  possible_duplicates <- rbind(pastel_ineqmat, res)
+  possible_duplicates <- rbind(pastel_arrangement, res)
   possible_duplicates <- round(possible_duplicates, digits=11)
   are_duplicated <- which(duplicated(possible_duplicates, MARGIN=1)==TRUE)
-  are_duplicated <- are_duplicated - dim(pastel_ineqmat)[1]
+  are_duplicated <- are_duplicated - dim(pastel_arrangement)[1]
 
   res <- res[-are_duplicated, ]
 
-  rbind(pastel_ineqmat, res)
+  rbind(pastel_arrangement, res)
 }

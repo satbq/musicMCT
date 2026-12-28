@@ -5,22 +5,22 @@
 \alias{countsvzeroes}
 \title{Which interval-comparison equalities does a scale satisfy?}
 \usage{
-whichsvzeroes(set, ineqmat = NULL, edo = 12, rounder = 10)
+whichsvzeroes(set, arrangement = NULL, edo = 12, rounder = 10)
 
-countsvzeroes(set, ineqmat = NULL, edo = 12, rounder = 10)
+countsvzeroes(set, arrangement = NULL, edo = 12, rounder = 10)
 }
 \arguments{
 \item{set}{Numeric vector of pitch-classes in the set}
 
-\item{ineqmat}{Specifies which hyperplane arrangement to consider. By default (or by
+\item{arrangement}{Specifies which hyperplane arrangement to consider. By default (or by
 explicitly entering "mct") it supplies the standard "Modal Color Theory" arrangements
-of \code{\link[=getineqmat]{getineqmat()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
+of \code{\link[=getarrangement]{getarrangement()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
 "pastel", "rosy", "infrared", "ultraviolet," or "anaglyph",
-giving the \code{ineqmat}s of \code{\link[=make_white_ineqmat]{make_white_ineqmat()}},
-\code{\link[=make_black_ineqmat]{make_black_ineqmat()}}, \code{\link[=make_gray_ineqmat]{make_gray_ineqmat()}}, \code{\link[=make_roth_ineqmat]{make_roth_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_pastel_ineqmat]{make_pastel_ineqmat()}}, \code{\link[=make_rosy_ineqmat]{make_rosy_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_ultraviolet_ineqmat]{make_ultraviolet_ineqmat()}},
-or \code{\link[=make_anaglyph_ineqmat]{make_anaglyph_ineqmat()}}. For other
+giving the \code{arrangement}s of \code{\link[=make_white_arrangement]{make_white_arrangement()}},
+\code{\link[=make_black_arrangement]{make_black_arrangement()}}, \code{\link[=make_gray_arrangement]{make_gray_arrangement()}}, \code{\link[=make_roth_arrangement]{make_roth_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_pastel_arrangement]{make_pastel_arrangement()}}, \code{\link[=make_rosy_arrangement]{make_rosy_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_ultraviolet_arrangement]{make_ultraviolet_arrangement()}},
+or \code{\link[=make_anaglyph_arrangement]{make_anaglyph_arrangement()}}. For other
 arrangements, this parameter accepts explicit matrices.}
 
 \item{edo}{Number of unit steps in an octave. Defaults to \code{12}.}
@@ -47,7 +47,7 @@ a given cardinality.
 from \code{\link[=signvector]{signvector()}}. \code{countsvzeroes} returns this \strong{count} of the number
 of \strong{s}ign-\strong{v}ector \strong{zeroes}, while \code{whichsvzeroes} gives a list of
 the specific hyperplanes the scale lines on (numbered according to their
-position on the given \code{ineqmat}). The specific information in \code{whichsvzeroes}
+position on the given \code{arrangement}). The specific information in \code{whichsvzeroes}
 can be useful because it determines the "flat" of the hyperplane arrangement
 that the scale lies on, which is a more general kind of scalar structure
 than color (as determined by the entire sign vector).
