@@ -4,20 +4,20 @@
 \alias{howfree}
 \title{Count a scale's degrees of freedom}
 \usage{
-howfree(set, ineqmat = NULL, edo = 12, rounder = 10)
+howfree(set, arrangement = NULL, edo = 12, rounder = 10)
 }
 \arguments{
 \item{set}{Numeric vector of pitch-classes in the set}
 
-\item{ineqmat}{Specifies which hyperplane arrangement to consider. By default (or by
+\item{arrangement}{Specifies which hyperplane arrangement to consider. By default (or by
 explicitly entering "mct") it supplies the standard "Modal Color Theory" arrangements
-of \code{\link[=getineqmat]{getineqmat()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
+of \code{\link[=getarrangement]{getarrangement()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
 "pastel", "rosy", "infrared", "ultraviolet," or "anaglyph",
-giving the \code{ineqmat}s of \code{\link[=make_white_ineqmat]{make_white_ineqmat()}},
-\code{\link[=make_black_ineqmat]{make_black_ineqmat()}}, \code{\link[=make_gray_ineqmat]{make_gray_ineqmat()}}, \code{\link[=make_roth_ineqmat]{make_roth_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_pastel_ineqmat]{make_pastel_ineqmat()}}, \code{\link[=make_rosy_ineqmat]{make_rosy_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_ultraviolet_ineqmat]{make_ultraviolet_ineqmat()}},
-or \code{\link[=make_anaglyph_ineqmat]{make_anaglyph_ineqmat()}}. For other
+giving the \code{arrangement}s of \code{\link[=make_white_arrangement]{make_white_arrangement()}},
+\code{\link[=make_black_arrangement]{make_black_arrangement()}}, \code{\link[=make_gray_arrangement]{make_gray_arrangement()}}, \code{\link[=make_roth_arrangement]{make_roth_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_pastel_arrangement]{make_pastel_arrangement()}}, \code{\link[=make_rosy_arrangement]{make_rosy_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_ultraviolet_arrangement]{make_ultraviolet_arrangement()}},
+or \code{\link[=make_anaglyph_arrangement]{make_anaglyph_arrangement()}}. For other
 arrangements, this parameter accepts explicit matrices.}
 
 \item{edo}{Number of unit steps in an octave. Defaults to \code{12}.}
@@ -45,15 +45,15 @@ The returned value is "essentialized," i.e. calculated by factoring out
 degrees of freedom that are universal to the given hyperplane arrangement.
 For instance, the set \verb{(0, 4, 8)} has absolutely no room for variation in
 the black arrangement, as none of its pitches can move at all. Unsurprisingly,
-\code{howfree(c(0, 4, 8), ineqmat="black")} returns \code{0}. But if we use the
-modal color theory arrangement, i.e. \code{howfree(c(0, 4, 8), ineqmat="mct")},
+\code{howfree(c(0, 4, 8), arrangement="black")} returns \code{0}. But if we use the
+modal color theory arrangement, i.e. \code{howfree(c(0, 4, 8), arrangement="mct")},
 the result is still \code{0} even though for this arrangement we could transpose
 the augmented triad to start on any pitch without altering its scalar structure.
 For the MCT arrangement, chromatic transposition offers a degree of freedom
 that is essentially invisible to the arrangement, so \code{howfree()} doesn't
 report it in the value it returns for that arrangement. Similarly, the
-anaglyph arrangements (see \code{\link[=make_anaglyph_ineqmat]{make_anaglyph_ineqmat()}}) factor out transposition
-of each set individually, so \code{howfree(..., inemqat="anaglyph")} ignores two
+anaglyph arrangements (see \code{\link[=make_anaglyph_arrangement]{make_anaglyph_arrangement()}}) factor out transposition
+of each set individually, so \code{howfree(..., arrangement="anaglyph")} ignores two
 degrees of freedom.
 }
 \examples{
@@ -65,9 +65,9 @@ howfree(c_melodic_minor)
 howfree(just_diatonic)
 
 howfree(c(0, 4, 7))
-howfree(c(0, 4, 7), ineqmat="white")
+howfree(c(0, 4, 7), arrangement="white")
 
-howfree(c(0, 2, 6), ineqmat="mct")
-howfree(c(0, 2, 6), ineqmat="roth")
+howfree(c(0, 2, 6), arrangement="mct")
+howfree(c(0, 2, 6), arrangement="roth")
 
 }

@@ -47,5 +47,5 @@ brightnessgraph(maj, sus2)
 
 }
 \seealso{
-\code{\link[=make_anaglyph_ineqmat]{make_anaglyph_ineqmat()}}, \code{\link[=svzero_fingerprint]{svzero_fingerprint()}}
+\code{\link[=make_anaglyph_arrangement]{make_anaglyph_arrangement()}}, \code{\link[=svzero_fingerprint]{svzero_fingerprint()}}
 }

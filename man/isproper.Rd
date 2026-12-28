@@ -52,6 +52,6 @@ has_contradiction(pythagorean_diatonic)
 
 }
 \seealso{
-\code{\link[=make_roth_ineqmat]{make_roth_ineqmat()}} creates an \code{ineqmat} for a hyperplane arrangement
+\code{\link[=make_roth_arrangement]{make_roth_arrangement()}} creates an \code{arrangement} matrix for a hyperplane arrangement
 that lets you explore propriety-related issues in finer detail.
 }

@@ -5,22 +5,22 @@
 \alias{vl_signvector}
 \title{Detect a scale's location relative to a hyperplane arrangement}
 \usage{
-signvector(set, ineqmat = NULL, edo = 12, rounder = 10)
+signvector(set, arrangement = NULL, edo = 12, rounder = 10)
 
-vl_signvector(vl, ineqmat = "infrared", edo = 12, rounder = 10)
+vl_signvector(vl, arrangement = "infrared", edo = 12, rounder = 10)
 }
 \arguments{
 \item{set}{Numeric vector of pitch-classes in the set}
 
-\item{ineqmat}{Specifies which hyperplane arrangement to consider. By default (or by
+\item{arrangement}{Specifies which hyperplane arrangement to consider. By default (or by
 explicitly entering "mct") it supplies the standard "Modal Color Theory" arrangements
-of \code{\link[=getineqmat]{getineqmat()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
+of \code{\link[=getarrangement]{getarrangement()}}, but can be set to strings "white," "black", "gray", "roth", "infrared",
 "pastel", "rosy", "infrared", "ultraviolet," or "anaglyph",
-giving the \code{ineqmat}s of \code{\link[=make_white_ineqmat]{make_white_ineqmat()}},
-\code{\link[=make_black_ineqmat]{make_black_ineqmat()}}, \code{\link[=make_gray_ineqmat]{make_gray_ineqmat()}}, \code{\link[=make_roth_ineqmat]{make_roth_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_pastel_ineqmat]{make_pastel_ineqmat()}}, \code{\link[=make_rosy_ineqmat]{make_rosy_ineqmat()}},
-\code{\link[=make_infrared_ineqmat]{make_infrared_ineqmat()}}, \code{\link[=make_ultraviolet_ineqmat]{make_ultraviolet_ineqmat()}},
-or \code{\link[=make_anaglyph_ineqmat]{make_anaglyph_ineqmat()}}. For other
+giving the \code{arrangement}s of \code{\link[=make_white_arrangement]{make_white_arrangement()}},
+\code{\link[=make_black_arrangement]{make_black_arrangement()}}, \code{\link[=make_gray_arrangement]{make_gray_arrangement()}}, \code{\link[=make_roth_arrangement]{make_roth_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_pastel_arrangement]{make_pastel_arrangement()}}, \code{\link[=make_rosy_arrangement]{make_rosy_arrangement()}},
+\code{\link[=make_infrared_arrangement]{make_infrared_arrangement()}}, \code{\link[=make_ultraviolet_arrangement]{make_ultraviolet_arrangement()}},
+or \code{\link[=make_anaglyph_arrangement]{make_anaglyph_arrangement()}}. For other
 arrangements, this parameter accepts explicit matrices.}
 
 \item{edo}{Number of unit steps in an octave. Defaults to \code{12}.}
@@ -35,7 +35,7 @@ by \code{vl_signvector()}, where it substitutes for \code{signvector()}'s \code{
 }
 \value{
 A vector whose entries are \code{0}, \code{-1}, or \code{1}. Length of vector equals the
-number of hyperplanes in \code{ineqmat}.
+number of hyperplanes in \code{arrangement}.
 }
 \description{
 As "Modal Color Theory" describes (pp. 25-26), each distinct scalar "color" is determined
@@ -48,7 +48,7 @@ sign vector is \code{1}. Two scales with identical sign vectors belong to the sa
 
 \code{vl_signvector()} is a convenience wrapper that computes the sign vector of a voice leading
 rather than a set. It applies \code{\link[=coord_from_edo]{coord_from_edo()}} to its first argument and defaults to
-"infrared" for its \code{ineqmat} argument.
+"infrared" for its \code{arrangement} argument.
 }
 \examples{
 # 037 and 016 have identical sign vectors because they belong to the same trichordal color
@@ -67,6 +67,6 @@ v7_of_a <- c(4, 8, 2, 11)
 tristan_vl <- v7_of_a - tristan_chord
 vl_signvector(tristan_vl)
 # which is identical to
-signvector(coord_from_edo(tristan_vl), ineqmat="infrared")
+signvector(coord_from_edo(tristan_vl), arrangement="infrared")
 
 }
