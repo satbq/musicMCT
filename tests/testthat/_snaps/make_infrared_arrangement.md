@@ -1,7 +1,7 @@
-# make_infrared_ineqmat works
+# make_infrared_arrangement works
 
     Code
-      make_infrared_ineqmat(5, include_wraparound = TRUE)
+      make_infrared_arrangement(5, include_wraparound = TRUE)
     Output
                   [,1]        [,2]        [,3]       [,4]       [,5] [,6]
        [1,] -1.0000000   2.0000000  -1.0000000  0.0000000  0.0000000    0
@@ -63,7 +63,7 @@
 ---
 
     Code
-      make_infrared_ineqmat(6, include_wraparound = FALSE)
+      make_infrared_arrangement(6, include_wraparound = FALSE)
     Output
             [,1]  [,2]  [,3]  [,4] [,5] [,6] [,7]
        [1,] -1.0   2.0  -1.0   0.0  0.0  0.0    0

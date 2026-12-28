@@ -1,7 +1,7 @@
-# make_ultraviolet_ineqmat works
+# make_ultraviolet_arrangement works
 
     Code
-      make_ultraviolet_ineqmat(8)
+      make_ultraviolet_arrangement(8)
     Output
             [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8]   [,9]
        [1,]    1    1    0    0    0    0    0    0 -0.125

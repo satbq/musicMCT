@@ -1,7 +1,7 @@
-# make_white_ineqmat works
+# make_white_arrangement works
 
     Code
-      make_white_ineqmat(12)
+      make_white_arrangement(12)
     Output
                   [,1]       [,2]       [,3]       [,4]       [,5]  [,6]  [,7]
        [1,] -12.000000  12.000000   0.000000   0.000000   0.000000   0.0   0.0
@@ -138,10 +138,10 @@
       [65,]   0.000000   0.000000  -6.000000   0.000000  6.000000    -1
       [66,]   0.000000   0.000000   0.000000 -12.000000 12.000000    -1
 
-# make_pastel_ineqmat works
+# make_pastel_arrangement works
 
     Code
-      make_pastel_ineqmat(6)
+      make_pastel_arrangement(6)
     Output
             [,1] [,2] [,3] [,4] [,5] [,6] [,7]
        [1,] -1.0  2.0   -1    0  0.0  0.0    0
@@ -184,10 +184,10 @@
       [38,]  0.0  0.0    0   -3  0.0  3.0   -1
       [39,]  0.0  0.0    0    0 -6.0  6.0   -1
 
-# black and gray ineqmats work
+# black and gray arrangements work
 
     Code
-      make_black_ineqmat(7)
+      make_black_arrangement(7)
     Output
            [,1] [,2] [,3] [,4] [,5] [,6] [,7]       [,8]
       [1,]    1    0    0    0    0    0    0  0.0000000
