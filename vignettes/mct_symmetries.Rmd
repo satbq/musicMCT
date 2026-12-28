@@ -1,8 +1,8 @@
 ---
-title: "Symmetries of Hyperplane Arrangements and ineqsym()"
+title: "Symmetries of Hyperplane Arrangements and colorsym()"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Symmetries of Hyperplane Arrangements and ineqsym()}
+  %\VignetteIndexEntry{Symmetries of Hyperplane Arrangements and colorsym()}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -94,12 +94,10 @@ This tells us that interval spanned by two generic steps above scale degree $\ha
 
 ## 1.3: Hyperplane arrangements
 
-For a given $n$, the hyperplane arrangement $\mathcal{M}_n$ described by Definition 6 can be accessed in R via the function `getineqmat()`. The "ineqmat" in the function's name abbreviates the phrase **ineq**uality **mat**rix. The hyperplanes of $\mathcal{M}_n$ are generally referred to as "inequalities" or `ineq`s in musicMCT because they are thought of as representing inequalities in the sizes of scalar intervals, as described on pp. 17–19 of "Modal Color Theory."
-
-For instance, the tetrachordal arrangement $\mathcal{M}_4$ is defined by the following matrix:
+For a given $n$, the hyperplane arrangement $\mathcal{M}_n$ described by Definition 6 can be accessed in R via the function `getarrangement()`. For instance, the tetrachordal arrangement $\mathcal{M}_4$ is defined by the following matrix:
 
 ```{r}
-tetrachord_arrangement <- getineqmat(4)
+tetrachord_arrangement <- getarrangement(4)
 print(tetrachord_arrangement)
 ```
 
@@ -138,32 +136,33 @@ signvector(c_major)[23]
 
 # 2: Symmetries of MCT Arrangements
 
-The symmetries of $\mathcal{M}_n$ described in this section are realized by the function `ineqsym()`. The function's name is an abbreviation of **ineq**uality-matrix **sym**metry.
+The symmetries of $\mathcal{M}_n$ described in this section are realized by the function `colorsym()`. The function's name abbreviates the fact that it allows us to use
+the **sym**metries of the **color**ful arrangements (as opposed to other hyperplane arrangements like as the Rothenberg arrangements created by `make_roth_arrangement()`).
 
-For given $a$, $b$, and $n$, we can use `ineqsym()` to realize the linear transformations defined in Definition 8. The value $n$ is specified for `ineqsym()` by the argument `card`, since it determines the **card**inality of the scales to be considered. Given inputs for its arguments `a`, `b`, and `card`, `ineqsym()` will return the permutation matrix $P_{\pi}$ corresponding to the linear transformation $\Pi$. For instance, here are the permutation matrices from Example 6:
+For given $a$, $b$, and $n$, we can use `colorsym()` to realize the linear transformations defined in Definition 8. The value $n$ is specified for `colorsym()` by the argument `card`, since it determines the **card**inality of the scales to be considered. Given inputs for its arguments `a`, `b`, and `card`, `colorsym()` will return the permutation matrix $P_{\pi}$ corresponding to the linear transformation $\Pi$. For instance, here are the permutation matrices from Example 6:
 
 ```{r}
 # P_theta:
-ineqsym(a=2, b=0, card=5)
+colorsym(a=2, b=0, card=5)
 
 # P_psi:
-ineqsym(a=2, b=1, card=5)
+colorsym(a=2, b=1, card=5)
 ```
 
-In general, we do not need to work directly with such matrices in R. `ineqsym()` can also take a scale directly as an input, with the argument `set`, returning the image of the scale under $\Pi$. For instance, here are the transformations of the pentatonic scale from Example 6:
+In general, we do not need to work directly with such matrices in R. `colorsym()` can also take a scale directly as an input, with the argument `set`, returning the image of the scale under $\Pi$. For instance, here are the transformations of the pentatonic scale from Example 6:
 
 ```{r}
 # Using the transformation Theta:
-ineqsym(set=blackkey_pentatonic, a=2, b=0)
+colorsym(set=blackkey_pentatonic, a=2, b=0)
 
 # Using the transformation Psi:
-ineqsym(set=blackkey_pentatonic, a=2, b=1)
+colorsym(set=blackkey_pentatonic, a=2, b=1)
 ```
 
-If arguments are not explicitly named, `ineqsym()` assumes that they are intended as `set`, `a`, and `b` in that order:
+If arguments are not explicitly named, `colorsym()` assumes that they are intended as `set`, `a`, and `b` in that order:
 
 ```{r}
-image_of_blues <- ineqsym(blues, 5, 0)
+image_of_blues <- colorsym(blues, 5, 0)
 
 print(image_of_blues)
 fortenum(image_of_blues)
@@ -171,18 +170,18 @@ fortenum(image_of_blues)
 
 Thus the blues scale (Forte set class 6-47) becomes, under the operation of $\sigma_{5, 0}$, an instance of set class 6-27.
 
-As suggested by Corollary 2 and its discussion, the linear transformations created by `ineqsym()` are structure-preserving symmetries of $\mathcal{M}_n$. This means that they preserve many properties of musical scales. One such property is given by the function `spectrumcount()`, which determines how many distinct sizes each generic interval takes within a scale. For instance, a scale with "Myhill's Property" has two specific sizes for each generic interval. The usual pentatonic and diatonic are two such scales:
+As suggested by Corollary 2 and its discussion, the linear transformations created by `colorsym()` are structure-preserving symmetries of $\mathcal{M}_n$. This means that they preserve many properties of musical scales. One such property is given by the function `spectrumcount()`, which determines how many distinct sizes each generic interval takes within a scale. For instance, a scale with "Myhill's Property" has two specific sizes for each generic interval. The usual pentatonic and diatonic are two such scales:
 
 ```{r}
 spectrumcount(blackkey_pentatonic)
 spectrumcount(c_major)
 ```
 
-The list of values returned by `spectrumcount()` is preserved, up to reordering, by the action of `ineqsym()`. We can see this in the following examples:
+The list of values returned by `spectrumcount()` is preserved, up to reordering, by the action of `colorsym()`. We can see this in the following examples:
 
 ```{r}
 spectrumcount(blackkey_pentatonic)
-spectrumcount(ineqsym(blackkey_pentatonic, 2, 0))
+spectrumcount(colorsym(blackkey_pentatonic, 2, 0))
 
 spectrumcount(blues)
 spectrumcount(image_of_blues)
@@ -192,7 +191,7 @@ By luck, even the *order* of the values in the above examples are preserved by t
 
 ```{r}
 melodic_minor <- c(0, 2, 3, 5, 7, 9, 11)
-melmin_image <- ineqsym(melodic_minor, 2, 0)
+melmin_image <- colorsym(melodic_minor, 2, 0)
 
 spectrumcount(melodic_minor)
 spectrumcount(melmin_image)
@@ -200,7 +199,7 @@ spectrumcount(melmin_image)
 
 The melodic minor scale has only 2 sizes of generic second and third (and their inversions: sixths and sevenths), but 3 sizes of fourth and fifth. Its image under the permutation $\sigma_{2,0}$ similarly has mostly 2 specific sizes for each generic interval, except in this case for its seconds (and sevenths), which come in 3 sizes.
 
-That `ineqsym()` preserves the values of `spectrumcount()` is a consequence of the paper's observation that the symmetries in $\mathcal{P}_n$ always map every instance of generic interval $g$ to an instance of generic interval $ag$. As described in "Symmetries," the symbol $\mathcal{H}^k_n$ denotes the subarrangement of $\mathcal{M}_n$ consisting of only the hyperplanes associated with the generic interval $k$. The function `get_relevant_rows()` allows us to define these subarrangements. The example below demonstrates this for $n=4$ and $k=2$, i.e. for generic skips in tetrachordal scales:
+That `colorsym()` preserves the values of `spectrumcount()` is a consequence of the paper's observation that the symmetries in $\mathcal{P}_n$ always map every instance of generic interval $g$ to an instance of generic interval $ag$. As described in "Symmetries," the symbol $\mathcal{H}^k_n$ denotes the subarrangement of $\mathcal{M}_n$ consisting of only the hyperplanes associated with the generic interval $k$. The function `get_relevant_rows()` allows us to define these subarrangements. The example below demonstrates this for $n=4$ and $k=2$, i.e. for generic skips in tetrachordal scales:
 
 ```{r}
 k <- 2
@@ -211,16 +210,16 @@ skip_subarrangement <- tetrachord_arrangement[rows_with_skips, ]
 print(skip_subarrangement)
 ```
 
-Finally, at the end of $\S 2$, the operation of scalar involution is mentioned. This, too, can be realized by `ineqsym()` using the `involution` argument. For instance, the matrix $-I_5$ for involutions of pentachords can be gotten by:
+Finally, at the end of $\S 2$, the operation of scalar involution is mentioned. This, too, can be realized by `colorsym()` using the `involution` argument. For instance, the matrix $-I_5$ for involutions of pentachords can be gotten by:
 
 ```{r}
-ineqsym(card=5, a=1, b=0, involution=TRUE)
+colorsym(card=5, a=1, b=0, involution=TRUE)
 ```
 
 Similarly, sets can be directly involuted:
 
 ```{r}
-blues_involution <- ineqsym(blues, involution=TRUE)
+blues_involution <- colorsym(blues, involution=TRUE)
 print(blues_involution)
 
 fortenum(blues_involution)
@@ -237,7 +236,7 @@ This shows that the scalar involution of the `blues` scale belongs to the same s
 
 The brightness graph of a scale can be sketched in musicMCT using the function `brightnessgraph()`. The diagram produced by this function is a *reduced* brightness graph, to be contrasted with the *unreduced* brightness graph of Definition 10. The former are a transitive reduction of the latter, removing arrows between nodes when a directed path between the nodes can be composed from other arrows in the graph.
 
-We can demonstrate the brightness graphs, and their preservation under `ineqsym()`, with the examples from Example 7:
+We can demonstrate the brightness graphs, and their preservation under `colorsym()`, with the examples from Example 7:
 
 ```{r, fig.width=5, fig.height=5, fig.fullwidth=TRUE}
 #| fig.alt: >
@@ -293,14 +292,14 @@ We can begin by testing Proposition 5 for the pentatonic scale and its images, f
 
 ```{r}
 iswellformed(blackkey_pentatonic)
-iswellformed(ineqsym(set=blackkey_pentatonic, a=2, b=0))
-iswellformed(ineqsym(set=blackkey_pentatonic, a=2, b=1))
+iswellformed(colorsym(set=blackkey_pentatonic, a=2, b=0))
+iswellformed(colorsym(set=blackkey_pentatonic, a=2, b=1))
 ```
 
 Functions composed this way can be annoying to read, so sometimes you might find R's "pipe" syntax (see `|>()`) convenient:
 
 ```{r}
-blackkey_pentatonic |> ineqsym(a=2, b=0) |> iswellformed()
+blackkey_pentatonic |> colorsym(a=2, b=0) |> iswellformed()
 ```
 
 The diatonic scale in 5-limit just intonation is not well-formed, but it is **pairwise well-formed** (PWF). musicMCT characterizes pairwise well-formedness as part of a broader family it calls "generalized well-formedness" (GWF for short) with 2 degrees of freedom (see "Modal Color Theory," pp. 26–7):
@@ -319,7 +318,7 @@ howfree(just_diatonic)
 spectrumcount(just_diatonic)
 ```
 
-As $\S 3.2$ shows, the values of `iswellformed(set)` and `isgwf(set) && howfree(set)==2` are preserved under `ineqsym()`.
+As $\S 3.2$ shows, the values of `iswellformed(set)` and `isgwf(set) && howfree(set)==2` are preserved under `colorsym()`.
 
 Example 8 demonstrates that two PWF scales need not have isomorphic brightness graphs:
 
@@ -376,7 +375,7 @@ Where the blues scale has a unique maximal node in its brightness graph, the `bl
 
 ## Orbits are called "Scale Palettes"
 
-The main premise of $\S 3$ is that orbits under $\mathcal{P}_n$ are meaningful equivalence classes of scale structure. It is nice, therefore, to be able to do computations on the full orbit of an scale under `ineqsym()`. This is given by the function `scale_palette()`, whose name draws on the metaphorical conceit that each scale structure is a "color," and therefore a collection of mutually consistent colors could be called a color "palette."
+The main premise of $\S 3$ is that orbits under $\mathcal{P}_n$ are meaningful equivalence classes of scale structure. It is nice, therefore, to be able to do computations on the full orbit of an scale under `colorsym()`. This is given by the function `scale_palette()`, whose name draws on the metaphorical conceit that each scale structure is a "color," and therefore a collection of mutually consistent colors could be called a color "palette."
 
 We can compute, for instance, the orbit of the black-key pentatonic scale. This orbit includes 20 distinct scales: 5 modes of 4 distinct well-formed pentatonic structures. Each scale is represented below as a column in a $5\times 20$ matrix.
 
@@ -423,19 +422,19 @@ golomb_scale <- convert(golomb_ruler, 15, 12)
 
 coord_to_edo(golomb_scale) |> round(digits=3)
 golomb_scale
-ineqsym(golomb_scale, a=4, b=3) |> round(digits=3)
+colorsym(golomb_scale, a=4, b=3) |> round(digits=3)
 
 # This computation could also be done in 15-tone equal temperament,
 # working directly with golomb_ruler and using the "edo" parameter:
 
 coord_to_edo(golomb_ruler, edo=15)
-ineqsym(golomb_ruler, a=4, b=3, edo=15)
+colorsym(golomb_ruler, a=4, b=3, edo=15)
 ```
 
 As mentioned in the discussion of this example, we can explore the scales which are fixed by a given symmetry by finding the eigenvectors of the linear map. R makes this easy. We will call the matrix $P_{\pi}$ from Example 9 simply `P` in the following code block:
 
 ```{r}
-P <- ineqsym(card=5, a=4, b=3)
+P <- colorsym(card=5, a=4, b=3)
 print(P)
 
 eigen(P)
@@ -455,7 +454,7 @@ eigenscale_involution <- coord_from_edo(-1 * (eigenvector_y + eigenvector_z))
 print(eigenscale)
 print(eigenscale_involution)
 
-ineqsym(eigenscale, a=4, b=3)
+colorsym(eigenscale, a=4, b=3)
 ```
 
 Above, the `eigenscale_involution` was defined by multiplying `eigenscale`'s coordinate vector (from the $\Phi_5$ origin) by `-1`. The involution of a scale can also be derived using the `saturate()` function, on which see "Modal Color Theory," pp. 20–1.
@@ -471,7 +470,7 @@ As $\S 4$ discusses, traditional pitch-class inversion is realizable as a combin
 ```{r}
 dorian <- c(0, 2, 3, 5, 7, 9, 10)
 
-sigma_6_0 <- ineqsym(card=7, a=6, b=0)
+sigma_6_0 <- colorsym(card=7, a=6, b=0)
 inversion <- -1 * sigma_6_0
 
 inversion %*% coord_to_edo(dorian) |> coord_from_edo() |> t() |> as.numeric()
@@ -485,14 +484,14 @@ phrygian <- c(0, 1, 3, 5, 7, 8, 10)
 inversion %*% coord_to_edo(phrygian) |> coord_from_edo() |> t() |> as.numeric()
 ```
 
-Note that these examples both use `coord_to_edo()` and `coord_from_edo()` to switch between coordinate systems. Another option, which avoids changing coordinates, is to use `ineqsym()` and `saturate()` directly on a set. For instance, we can invert the `blues` scale (which is not inversionally symmetrical) as follows:
+Note that these examples both use `coord_to_edo()` and `coord_from_edo()` to switch between coordinate systems. Another option, which avoids changing coordinates, is to use `colorsym()` and `saturate()` directly on a set. For instance, we can invert the `blues` scale (which is not inversionally symmetrical) as follows:
 
 ```{r, fig.width=5, fig.height=5, fig.fullwidth=TRUE}
 #| fig.alt: >
 #|   A so-called clockface diagram for the blues scale. A circle is labeled with
 #|   twelve numbers, from 0 to 11, along its rim like an analog clock. The numbers that
 #|   correspond to notes in the blues scale are circled.
-inverted_blues <- ineqsym(blues, a=5, b=0) |> saturate(r=-1)
+inverted_blues <- colorsym(blues, a=5, b=0) |> saturate(r=-1)
 print(inverted_blues)
 
 clockface(blues)
@@ -515,7 +514,7 @@ We all know that some sets are inversionally symmetrical. It's more surprising t
 
 ```{r}
 forza <- c(0, 2, 3, 7)
-destino <- ineqsym(forza, a=1, b=2, involution=TRUE)
+destino <- colorsym(forza, a=1, b=2, involution=TRUE)
 ```
 
 The symmetry applied above sets $a=1$, which does not permute generic intervals, and $b=2$ which will shift to a new mode of the set. It also sets `involution=TRUE`, taking the scalar involution of the `forza` tetrachord. What set does this produce?
@@ -531,7 +530,7 @@ That is, $destino = T_3(forza)$! For this set, involution combines with a mode c
 As a consequence, the `forza` tetrachord can also be inverted without involution:
 
 ```{r}
-ineqsym(forza, a=3, b=0, involution=FALSE)
+colorsym(forza, a=3, b=0, involution=FALSE)
 tni(forza, 3)
 ```
 
@@ -564,7 +563,7 @@ schbeg <- sc(6, 44)
 scale_palette(schbeg) # Only 12 entries
 
 isym(schbeg) # Not inversionally symmetrical
-ineqsym(schbeg, a=5, b=0) # Is symmetrical under this transformation
+colorsym(schbeg, a=5, b=0) # Is symmetrical under this transformation
 ```
 
 This is a different kind of symmetry from that of `forza`: recall that `forza` was fixed by involution, whereas `schbeg` is fixed by $\sigma_{5, 0}$.
@@ -582,7 +581,7 @@ fortenum(set)
 (set * 5) %% 12 |> fortenum()
 (set * 7) %% 12 |> fortenum()
 
-set_image <- ineqsym(set, a=3, b=0)
+set_image <- colorsym(set, a=3, b=0)
 print(set_image)
 fortenum(set_image)
 ```
@@ -597,7 +596,7 @@ print(just_chromatic_scale)
 Now we can apply $M_5$ to this—which in the language of "Symmetries" we could call the linear transformation induced by $\sigma_{5, 0}$:
 
 ```{r}
-adjusted_chromatic_scale <- ineqsym(just_chromatic_scale, a=5, b=0)
+adjusted_chromatic_scale <- colorsym(just_chromatic_scale, a=5, b=0)
 print(adjusted_chromatic_scale)
 ```
 
