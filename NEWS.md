@@ -24,6 +24,7 @@
   in the spirit of `make_infrared_ineqmat()`. The `ineqmat` parameter for all other functions now accepts
   `"ultraviolet"` as a choice.
 * New `chroma()` calculates the differences between intervals of the same generic size in a scale.
+* New `tits_prod()` computes the product of two faces in the Tits monoid of a hyperplane arrangement
 
 ## Bug fixes
 * `vl_rolodex()` now returns matrices when ties happen at every transposition level (@M-Colley, #5).

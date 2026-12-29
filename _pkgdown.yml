@@ -46,6 +46,7 @@ reference:
   - populate_flat
   - project_onto
   - roth_arrangements
+  - tits_prod
 
 - subtitle: Sign vectors
   desc: Work directly with the information contained in a sign vector
