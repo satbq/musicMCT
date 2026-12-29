@@ -52,6 +52,10 @@
 - New [`chroma()`](https://satbq.github.io/musicMCT/reference/chroma.md)
   calculates the differences between intervals of the same generic size
   in a scale.
+- New
+  [`tits_prod()`](https://satbq.github.io/musicMCT/reference/tits_prod.md)
+  computes the product of two faces in the Tits monoid of a hyperplane
+  arrangement
 
 ### Bug fixes
 

@@ -88,6 +88,8 @@ Define and manipulate the arrangements which characterize the spaces
   : Closest point on a given flat
 - [`roth_arrangements`](https://satbq.github.io/musicMCT/reference/roth_arrangements.md)
   : Hyperplane arrangements for Rothenberg arrangements
+- [`tits_prod()`](https://satbq.github.io/musicMCT/reference/tits_prod.md)
+  : Inflect one scale with features of another
 
 ### Sign vectors
 

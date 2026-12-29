@@ -288,4 +288,4 @@ phi(heptachord_D)
 
 ------------------------------------------------------------------------
 
-**Last updated:** 6 October 2026
+**Last updated:** 27 December 2026

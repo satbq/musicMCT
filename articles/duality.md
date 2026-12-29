@@ -295,4 +295,4 @@ vignettes, as well as its documentation for individual functions.
 
 ------------------------------------------------------------------------
 
-**Last updated:** 1 November 2026
+**Last updated:** 27 December 2026

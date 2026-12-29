@@ -1158,4 +1158,4 @@ intervals in terms of semitones.
 
 ------------------------------------------------------------------------
 
-**Last updated:** 23 May 2026
+**Last updated:** 27 December 2026
